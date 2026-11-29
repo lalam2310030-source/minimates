@@ -1,0 +1,4 @@
+# Feature: Crawler configuration.
+# How it works: Defines the public crawler directives for this installation.
+User-agent: *
+Disallow:

@@ -1,0 +1,72 @@
+# Feature: Repository hygiene.
+# How it works: Excludes secrets, dependencies, uploads, generated output and database backups from Git.
+*.log
+.DS_Store
+.env
+.env.backup
+.env.production
+.env.*
+!.env.example
+.phpactor.json
+.phpunit.result.cache
+/.fleet
+/.idea
+/.nova
+/.phpunit.cache
+/.vscode
+/.zed
+/auth.json
+/node_modules
+/public/build
+/public/hot
+/public/storage
+/storage/*.key
+/storage/pail
+/vendor
+Homestead.json
+Homestead.yaml
+Thumbs.db
+
+# Local uploads, credentials, generated output and test artifacts
+/uploads/
+/storage/app/public/*
+!/storage/app/public/.gitignore
+/storage/app/private/*
+!/storage/app/private/.gitignore
+*.zip
+*.phar
+/database/*.sqlite
+/.phpunit.cache/
+/test-results/
+/coverage/
+*.sql
+*.sql.gz
+*.sqlite*
+/database/backups/
+/project_structure.txt
+# Laravel generated cache
+/bootstrap/cache/*
+!/bootstrap/cache/.gitignore
+
+# Laravel session files
+/storage/framework/sessions/*
+!/storage/framework/sessions/.gitignore
+
+# Compiled Blade views
+/storage/framework/views/*
+!/storage/framework/views/.gitignore
+
+# Testing artifacts
+/storage/framework/testing/*
+!/storage/framework/testing/.gitignore
+
+# Laravel cache files
+/storage/framework/cache/*
+!/storage/framework/cache/.gitignore
+!/storage/framework/cache/data/
+/storage/framework/cache/data/*
+!/storage/framework/cache/data/.gitignore
+
+# Laravel logs
+/storage/logs/*
+!/storage/logs/.gitignore

@@ -1,0 +1,5 @@
+# Feature: Source protection.
+# How it works: Denies direct repository-root access; Apache should serve the public directory instead.
+# Deployment document root should point to public/ (see docs/LOCAL_SETUP.md).
+# Block source/configuration access if someone serves the repository root.
+Require all denied

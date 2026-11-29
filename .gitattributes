@@ -1,0 +1,11 @@
+# Feature: Cross-platform source control.
+# How it works: Normalizes text line endings to LF and keeps raster image files binary.
+* text=auto eol=lf
+*.php text eol=lf
+*.blade.php text eol=lf
+*.json text eol=lf
+*.sql text eol=lf
+*.jpg binary
+*.png binary
+*.webp binary
+*.ico binary

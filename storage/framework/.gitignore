@@ -1,0 +1,11 @@
+# Feature: Runtime directory protection.
+# How it works: Keeps generated or personal runtime files out of Git while retaining the directory scaffold.
+compiled.php
+config.php
+down
+events.scanned.php
+maintenance.php
+routes.php
+routes.scanned.php
+schedule-*
+services.json

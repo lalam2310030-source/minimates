@@ -1,0 +1,6 @@
+# Feature: Runtime directory protection.
+# How it works: Keeps generated or personal runtime files out of Git while retaining the directory scaffold.
+*
+!private/
+!public/
+!.gitignore
