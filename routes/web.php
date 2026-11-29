@@ -1,6 +1,7 @@
 <?php
 
 use App\Features\Catalog\CatalogController;
+use App\Features\Registration\RegistrationController;
 use Illuminate\Support\Facades\Route;
 
 // ===============================
@@ -15,12 +16,18 @@ Route::get('/', [CatalogController::class, 'home'])
 // ===============================
 
 Route::get('/login', function () {
+    if (session('registered')) {
+        return view('features.registration.success');
+    }
+
     return 'Login feature coming soon';
 })->name('login');
 
-Route::get('/register', function () {
-    return 'Registration feature coming soon';
-})->name('register');
+Route::get('/register', [RegistrationController::class, 'index'])->name('register');
+Route::post('/register', [RegistrationController::class, 'register'])
+    ->middleware('throttle:10,1')->name('register.store');
+
+Route::get('/register.php', fn () => redirect()->route('register', [], 301));
 
 // ===============================
 // Temporary Service Catalog Routes
