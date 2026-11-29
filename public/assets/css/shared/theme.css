@@ -1,0 +1,190 @@
+/*
+ * Feature: Shared cinematic theme.
+ * How it works: Applies the limestone, forest and timber appearance consistently to all feature pages.
+ */
+/* Cinematic MiniMates: limestone, forest and warm timber. */
+:root {
+  --cinematic-dark:#121d17;
+  --timber:#b57550;
+  --font-meta:'Manrope',sans-serif;
+}
+body {
+  font-weight:400;
+}
+h1,h2,h3 {
+  font-weight:400;
+}
+.eyebrow,.meta,.card-kicker,.catalog-label,.start-label,.guide-caption,.detail-category-label,.detail-step-label {
+  letter-spacing:.18em;
+  font-weight:500;
+}
+.eyebrow {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  font-size:10px;
+}
+.eyebrow:before {
+  content:'';
+  width:28px;
+  height:1px;
+  background:var(--accent);
+  flex-shrink:0;
+}
+.button {
+  border-radius:14px;
+  text-transform:uppercase;
+  letter-spacing:.14em;
+  font-size:11px;
+  font-weight:600;
+  min-height:48px;
+}
+.button-primary {
+  background:var(--timber);
+  border-color:var(--timber);
+  color:white;
+}
+.button-primary:hover {
+  background:#925735;
+  border-color:#925735;
+}
+.button-outline {
+  border-color:#a59b885e;
+}
+.brand {
+  font-size:32px;
+  letter-spacing:-.06em;
+}
+.customer-sidebar {
+  background:#ebe7df;
+  border-color:#263b2b18;
+}
+.customer-topbar {
+  background:#f4f1eaf5;
+}
+.customer-content,.dashboard-content {
+  padding-top:55px;
+}
+.welcome-row h1,.listing-heading h1 {
+  font-size:clamp(46px,5.2vw,76px);
+}
+.service-card {
+  padding:0 0 22px;
+  border-bottom:1px solid var(--line);
+}
+.service-image {
+  border-radius:18px;
+}
+.service-tag {
+  border-radius:20px;
+  padding:7px 12px;
+  background:#f4f1eae8;
+}
+.service-info h3 {
+  font-size:32px;
+}
+.filter-panel,.workspace-availability,.price-card {
+  border:1px solid #98867020;
+  background:#ede8df;
+  border-radius:16px;
+}
+.input-shell,.profile-form input,.bidding-form input,.bidding-form textarea,.bidding-form select,select {
+  border-color:#9f948338;
+  background-color:#faf7f0;
+  border-radius:8px;
+}
+.category-pill.is-selected,.category-pill:hover {
+  background:#28392e;
+  border-color:#28392e;
+}
+.detail-gallery {
+  padding:0;
+  background:transparent;
+}
+.detail-main-image {
+  overflow:hidden;
+  border-radius:20px;
+}
+.detail-thumbnails .gallery-thumbnail {
+  border-radius:8px;
+  overflow:hidden;
+}
+.dashboard-search-panel {
+  background:var(--cinematic-dark);
+  border-radius:20px;
+}
+.dashboard-search-panel .button {
+  background:var(--timber);
+  border-color:var(--timber);
+}
+.mm-auth-card {
+  border-radius:20px;
+  background:#eae5db;
+}
+.mm-welcome-panel {
+  background-image:url('../../images/minimates-hero.jpg');
+  background-position:52% center;
+}
+.mm-welcome-panel:before {
+  background:#12231965;
+}
+.mm-form-intro h1 {
+  font-size:64px;
+}
+.mm-welcome-copy h2 {
+  font-size:68px;
+}
+.mm-welcome-line {
+  background:var(--timber);
+}
+.mm-auth-page .input-shell {
+  background:#f7f4ed;
+}
+.mm-auth-page .auth-submit {
+  background:var(--timber);
+  border-color:var(--timber);
+}
+.mm-auth-page .auth-submit:hover {
+  background:#925735;
+}
+.mm-auth-page .mm-outline-button {
+  border-radius:12px;
+}
+.profile-form legend {
+  font-size:34px;
+}
+.profile-photo-placeholder {
+  background:#e8e2d5;
+}
+@media(max-width:600px) {
+  .customer-content,.dashboard-content {
+    padding-top:32px
+  }
+  .mm-form-intro h1 {
+    font-size:48px
+  }
+  .mm-welcome-copy h2 {
+    font-size:44px
+  }
+  .button {
+    font-size:10px
+  }
+}
+.form-errors {
+  color:#7d3029
+}
+.form-errors ul {
+  padding-left:20px;
+  margin-bottom:0
+}
+[aria-invalid="true"] {
+  border-color:#9b4d42!important
+}
+body {
+  --color-primary-dark:#173024
+}
+@media(prefers-reduced-motion:reduce) {
+  .form-errors:focus {
+    scroll-behavior:auto
+  }
+}

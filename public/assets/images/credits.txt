@@ -1,0 +1,16 @@
+Feature: Image sources.
+How it works: Records source URLs for the replacement photographs used by the cinematic theme.
+
+Photography used by the cinematic MiniMates theme:
+
+minimates-hero.jpg
+Image source: https://images.unsplash.com/photo-1600585154340-be6161a56a0c
+
+minimates-interior.jpg
+Image source: https://images.unsplash.com/photo-1600210492486-724fe5c67fb0
+
+minimates-car.jpg
+Image source: https://images.unsplash.com/photo-1503376780353-7e6692767b70
+
+These are replacement photographs. Reference screenshots and recordings are
+kept outside the public directory and are not embedded in the website.
