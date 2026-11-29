@@ -1,0 +1,17 @@
+<!-- Feature: Car repair illustration.
+How it works: Draws the catalog car and repair-tool details as a local vector image. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="540" viewBox="0 0 700 540">
+<rect width="700" height="540" fill="#f3ece0"/>
+<circle cx="350" cy="265" r="195" fill="#ffffff" opacity=".45"/>
+<ellipse cx="350" cy="417" rx="240" ry="25" fill="#263742" opacity=".09"/>
+<g transform="translate(480 105) rotate(25)" fill="#667681"><path d="M0 0a40 40 0 0 0 0 68v100a14 14 0 0 0 28 0V68A40 40 0 0 0 28 0v36L14 46 0 36Z"/></g>
+<path d="m187 303 49-101h206l65 101" fill="#ba8346"/>
+<path d="m244 216-34 80h118v-80Zm101 0v80h134l-47-80Z" fill="#eaf5fa"/>
+<path d="M166 293h367l28 42v62H138v-62Z" fill="#ba8346"/>
+<rect x="139" y="353" width="422" height="36" rx="12" fill="#ffffff" opacity=".16"/>
+<rect x="164" y="325" width="59" height="23" rx="8" fill="#fff4cd"/>
+<rect x="477" y="325" width="59" height="23" rx="8" fill="#fff4cd"/>
+<rect x="275" y="334" width="150" height="25" rx="10" fill="#263742" opacity=".65"/>
+<circle cx="218" cy="395" r="37" fill="#35434c"/><circle cx="218" cy="395" r="18" fill="#d5dfe4"/>
+<circle cx="486" cy="395" r="37" fill="#35434c"/><circle cx="486" cy="395" r="18" fill="#d5dfe4"/>
+</svg>
