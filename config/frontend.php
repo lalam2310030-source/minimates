@@ -8,5 +8,6 @@
 return [
     'features' => [
         'home' => ['script' => true],
+        'registration' => ['script' => true],
     ],
 ];
