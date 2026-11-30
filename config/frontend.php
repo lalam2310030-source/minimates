@@ -9,5 +9,6 @@ return [
     'features' => [
         'home' => ['script' => true],
         'registration' => ['script' => true],
+        'login' => ['script' => true],
     ],
 ];
