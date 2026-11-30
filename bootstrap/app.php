@@ -1,8 +1,11 @@
 <?php
 
+use App\Features\Auth\AccountDestination;
+use App\Http\Middleware\RoleMiddleware;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Request;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -11,7 +14,13 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->alias(['role' => RoleMiddleware::class]);
+        $middleware->redirectUsersTo(fn (Request $request) => AccountDestination::url($request->user()));
+        $middleware->redirectGuestsTo(function (Request $request) {
+            $request->session()->flash('status', 'Please log in to continue.');
+
+            return route('login');
+        });
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

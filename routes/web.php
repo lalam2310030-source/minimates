@@ -1,70 +1,35 @@
 <?php
 
+use App\Features\Auth\LogoutController;
 use App\Features\Catalog\CatalogController;
+use App\Features\Login\LoginController;
 use App\Features\Registration\RegistrationController;
 use Illuminate\Support\Facades\Route;
 
-// ===============================
-// Landing Page
-// ===============================
-
-Route::get('/', [CatalogController::class, 'home'])
-    ->name('home');
-
-// ===============================
-// Temporary Authentication Routes
-// ===============================
-
-Route::get('/login', function () {
-    if (session('registered')) {
-        return view('features.registration.success');
-    }
-
-    return 'Login feature coming soon';
-})->name('login');
-
-Route::get('/register', [RegistrationController::class, 'index'])->name('register');
-Route::post('/register', [RegistrationController::class, 'register'])
-    ->middleware('throttle:10,1')->name('register.store');
-
+Route::get('/', [CatalogController::class, 'home'])->name('home');
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [LoginController::class, 'index'])->name('login');
+    Route::post('/login', [LoginController::class, 'login'])->name('login.store');
+    Route::get('/register', [RegistrationController::class, 'index'])->name('register');
+    Route::post('/register', [RegistrationController::class, 'register'])
+        ->middleware('throttle:10,1')->name('register.store');
+});
 Route::get('/register.php', fn () => redirect()->route('register', [], 301));
+Route::post('/logout', LogoutController::class)->middleware('auth')->name('logout');
 
-// ===============================
-// Temporary Service Catalog Routes
-// ===============================
+// Preserve catalog placeholders until that feature is integrated.
+Route::get('/services', fn () => 'Service catalog coming soon')->name('services.index');
+Route::get('/services/details', fn () => 'Service details coming soon')->name('services.show');
 
-Route::get('/services', function () {
-    return 'Service catalog coming soon';
-})->name('services.index');
-
-Route::get('/services/details', function () {
-    return 'Service details coming soon';
-})->name('services.show');
-
-// ===============================
-// Temporary Customer Routes
-// ===============================
-
-Route::get('/customer/bidding-posts', function () {
-    return 'Bidding feature coming soon';
-})->name('bidding-posts.index');
-
-Route::get('/customer/dashboard', function () {
-    return 'Customer dashboard coming soon';
-})->name('dashboard');
-
-Route::get('/customer/profile', function () {
-    return 'Customer profile coming soon';
-})->name('profile.edit');
-
-// ===============================
-// Temporary Provider Routes
-// ===============================
-
-Route::get('/provider/dashboard', function () {
-    return 'Provider dashboard coming soon';
-})->name('provider.dashboard');
-
-Route::get('/provider/profile', function () {
-    return 'Provider profile coming soon';
-})->name('provider.profile.edit');
+// Minimal authenticated fallbacks; complete dashboards belong to later features.
+Route::middleware(['auth', 'role:customer'])->group(function () {
+    Route::view('/customer/dashboard', 'features.login.account', ['pageTitle' => 'Customer dashboard'])->name('dashboard');
+    Route::view('/customer/profile', 'features.login.account', ['pageTitle' => 'Customer profile'])->name('profile.edit');
+    Route::view('/customer/bidding-posts', 'features.login.account', ['pageTitle' => 'Service requests'])->name('bidding-posts.index');
+});
+Route::middleware(['auth', 'role:provider'])->group(function () {
+    Route::view('/provider/dashboard', 'features.login.account', ['pageTitle' => 'Provider dashboard'])->name('provider.dashboard');
+    Route::view('/provider/profile', 'features.login.account', ['pageTitle' => 'Provider profile'])->name('provider.profile.edit');
+});
+Route::view('/admin/dashboard', 'features.login.account', ['pageTitle' => 'Admin dashboard'])
+    ->middleware(['auth', 'role:admin'])->name('admin.dashboard');

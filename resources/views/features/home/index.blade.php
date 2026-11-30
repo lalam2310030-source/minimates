@@ -29,7 +29,13 @@ How it works: Renders configured cinematic sections and links to working catalog
 <a class="nav-link" href="#begin">Get started</a>
 </div>
             <div class="nav-actions">
+@auth
+<a class="nav-link account-link" href="{{ App\Features\Auth\AccountDestination::url(auth()->user()) }}">Your account</a>
+<form method="POST" action="{{ route('logout') }}">@csrf<button class="button button-outline button-small" type="submit">Log out</button></form>
+@else
 <a class="nav-link account-link" href="{{ route('login') }}">Your account</a>
+<a class="nav-link" href="{{ route('register') }}">Register</a>
+@endauth
 <a class="button button-outline button-small" href="{{ route('bidding-posts.index') }}">Make a request</a>
 </div>
         </div>
