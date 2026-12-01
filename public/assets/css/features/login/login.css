@@ -1,0 +1,9 @@
+/* Feature: Login. Styles specific to this form. */
+.mm-message {
+  padding:14px 18px;
+  border-left:2px solid var(--accent);
+  background:var(--surface);
+  font-size:13px;
+  margin-bottom:20px;
+  color:var(--ink)
+}

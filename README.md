@@ -1,1 +1,86 @@
+# MiniMates
+
+Laravel 12 application for exploring sample services, customer service requests,
+profile management and recorded booking activity. PHP 8.2 or newer is required.
+
+Local preview: <http://localhost:8080/minimates/>
+
+## Start here
+
+1. Run `composer install`.
+2. Run `php tools/prepare-environment.php` to create a local environment without replacing an existing key.
+3. Set database credentials in `.env`, then run `php artisan migrate`.
+4. Run Apache/MySQL in XAMPP, or use `php artisan serve`.
+
+See [local setup](docs/LOCAL_SETUP.md) for the Apache public directory and URL configuration.
+
+## Feature ownership
+
+| Feature | Backend | Views | Assets | Tests |
+| --- | --- | --- | --- | --- |
+| Home presentation | `app/Features/Catalog/CatalogController.php` | `resources/views/features/home` | `public/assets/{css,js}/features/home` | `tests/Feature/Home` |
+| Login | `app/Features/Login` | `resources/views/features/login` | `public/assets/{css,js}/features/login` | `tests/Feature/Login` |
+| Registration | `app/Features/Registration` | `resources/views/features/registration` | `public/assets/{css,js}/features/registration` | `tests/Feature/Registration` |
+| Shared authentication | `app/Features/Auth` | `resources/views/layouts/auth.blade.php` | `public/assets/{css,js}/shared/auth.*` | `tests/Feature/Auth` |
+| Service catalog | `app/Features/Catalog` | `resources/views/features/catalog` | `public/assets/{css,js}/features/catalog` | `tests/Feature/Catalog` |
+| Booking requests | `app/Features/Booking` | `resources/views/features/booking` | `public/assets/{css,js}/features/booking` | `tests/Feature/Booking` |
+| Customer dashboard | `app/Features/Dashboard` | `resources/views/features/dashboard` | `public/assets/{css,js}/features/dashboard` | `tests/Feature/Dashboard` |
+| Customer profile | `app/Features/Profile` | `resources/views/features/profile` | `public/assets/css/features/profile` | `tests/Feature/Profile` |
+| Bidding posts | `app/Features/BiddingPosts` | `resources/views/features/bidding-posts` | `public/assets/css/features/bidding-posts` | `tests/Feature/BiddingPosts` |
+| F4 bid acceptance | `app/Features/BidAcceptance` | `resources/views/features/bid-acceptance` | `public/assets/{css,js}/features/bid-acceptance` | `tests/Feature/BidAcceptance` |
+
+F4 lets task owners compare proposals and select one provider. See
+[bid acceptance](docs/BID_ACCEPTANCE.md) for the deadline policy, backup/migration
+steps, concurrency checks, browser QA and review evidence. Task progress belongs to F5.
+
+Shared code is explicit: models in `app/Models`, identity validation in `app/Rules`,
+view helpers in `app/Support`, reusable templates in `resources/views/components`,
+and shared frontend assets in `public/assets/{css,js}/shared`.
+
+## Acknowledgements
+
 thanks, Lakib
+
+## Checks
+
+```sh
+composer check
+```
+
+This runs PHP syntax/asset checks, isolated feature tests, Blade compilation and
+Laravel Pint. GitHub Actions also checks JavaScript syntax. Tests use an in-memory
+SQLite database and fake upload storage, leaving local customer records untouched.
+
+## Working on a feature
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) for the initial GitHub upload and the
+branch → pull request → merge workflow. Shared dependencies belong in the same
+pull request when a feature needs them; copying one feature folder alone is not
+a complete Laravel installation.
+
+Read [feature flows](docs/FEATURES.md), [engineering decisions](docs/ARCHITECTURE.md)
+and the [eight golden rules review](docs/UI_REVIEW.md) before making changes.
+The [file feature guide](docs/FILE_GUIDE.md) explains each source file. Follow the
+[password hashing walkthrough](docs/PASSWORD_HASHING.md) to see exactly where
+registration and profile passwords become hashes.
+
+## Current scope
+
+Implemented: customer/provider registration and login, sample catalog search,
+pending booking requests with private history/details, customer dashboard,
+contact/password/photo updates, customer-owned bidding posts, provider discovery
+and bidding, and atomic customer bid acceptance with provider selection indicators.
+
+Task progress, confirmed appointments, payments and notifications remain future
+work. Booking requests save trusted sample listing
+snapshots with pending status; they do not assign a provider or confirm availability. Personal-care categories can be
+selected for requests even when the sample catalog has no matching listing.
+
+Never upload `.env`, uploaded photos, database exports, runtime caches or `vendor/`.
+The project `.gitignore` excludes those local files. Commit `composer.lock` so
+another checkout installs the same dependencies.
+
+Follow [the new feature guide](docs/NEW_FEATURE_GUIDE.md) for file placement and review.
+The [auth separation milestone](docs/AUTH_SEPARATION.md) records the changes and verification.
+See the [F1 booking report and local test guide](docs/SERVICE_BOOKING.md) for database
+changes, the end-to-end flow, browser QA, and a ready-to-review PR description.

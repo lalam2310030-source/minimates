@@ -1,0 +1,34 @@
+/*
+ * Feature: Shared design tokens.
+ * How it works: Defines reusable colors, typefaces, spacing, corner radii and motion settings.
+ */
+:root {
+  color-scheme: light;
+  --paper: #f4f1ea;
+  --ink: #24352b;
+  --accent: #b57550;
+  --surface: #eae5db;
+  --muted: #686b61;
+  --line: rgba(30,58,46,.18);
+  --color-background: var(--paper);
+  --color-surface: var(--paper);
+  --color-card: var(--surface);
+  --color-primary: var(--ink);
+  --color-primary-light: var(--accent);
+  --color-primary-dark: #12291f;
+  --color-text: var(--ink);
+  --color-text-muted: var(--muted);
+  --color-border: var(--line);
+  --color-success: #2c6245;
+  --color-warning: #795519;
+  --font-body: 'Manrope', sans-serif;
+  --font-heading: 'Cormorant Garamond', Georgia, serif;
+  --font-meta: 'Manrope', sans-serif;
+  --radius-control: 8px;
+  --radius-card: 8px;
+  --radius-large: 24px;
+  --shadow-card: none;
+  --shadow-raised: none;
+  --motion-fast: 200ms;
+  --ease-out: cubic-bezier(.22,1,.36,1);
+}

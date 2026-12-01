@@ -1,0 +1,17 @@
+<!-- Feature: Car painting illustration.
+How it works: Draws the catalog car and spray-paint details as a local vector image. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="540" viewBox="0 0 700 540">
+<rect width="700" height="540" fill="#eeeafa"/>
+<circle cx="350" cy="265" r="195" fill="#ffffff" opacity=".45"/>
+<ellipse cx="350" cy="417" rx="240" ry="25" fill="#263742" opacity=".09"/>
+<g stroke="#755d9b" stroke-width="5" stroke-linejoin="round"><path d="M470 130h65v45h-65zM495 175v32h22v-32M483 130v-25h38v25" fill="#c5b3e1"/><path d="m457 145-24-8m24 22-27 5m27-32-22-15" fill="none" stroke-dasharray="3 9" stroke-linecap="round"/></g>
+<path d="m187 303 49-101h206l65 101" fill="#8b72b3"/>
+<path d="m244 216-34 80h118v-80Zm101 0v80h134l-47-80Z" fill="#eaf5fa"/>
+<path d="M166 293h367l28 42v62H138v-62Z" fill="#8b72b3"/>
+<rect x="139" y="353" width="422" height="36" rx="12" fill="#ffffff" opacity=".16"/>
+<rect x="164" y="325" width="59" height="23" rx="8" fill="#fff4cd"/>
+<rect x="477" y="325" width="59" height="23" rx="8" fill="#fff4cd"/>
+<rect x="275" y="334" width="150" height="25" rx="10" fill="#263742" opacity=".65"/>
+<circle cx="218" cy="395" r="37" fill="#35434c"/><circle cx="218" cy="395" r="18" fill="#d5dfe4"/>
+<circle cx="486" cy="395" r="37" fill="#35434c"/><circle cx="486" cy="395" r="18" fill="#d5dfe4"/>
+</svg>

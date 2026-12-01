@@ -1,0 +1,430 @@
+/*
+ * Feature: Service catalog styling.
+ * How it works: Styles filters, service cards, detail galleries and their responsive layouts.
+ */
+.detail-category-label, .detail-step-label {
+  display:block;
+  font:400 11px/1.6 var(--font-meta);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--muted)
+}
+.listing-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:32px;
+  padding-bottom:36px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:36px
+}
+.listing-heading p {
+  margin-top:18px;
+  max-width:640px;
+  font-size:14px
+}
+.listing-heading .eyebrow {
+  margin-bottom:18px
+}
+.filter-panel {
+  padding:25px;
+  background:var(--surface);
+  border-radius:8px
+}
+.filter-search {
+  display:flex;
+  gap:16px
+}
+.filter-search .input-shell {
+  flex:1
+}
+.filter-controls {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr)) auto;
+  gap:20px;
+  align-items:end;
+  margin-top:22px
+}
+.filter-select {
+  display:grid;
+  gap:8px;
+  font-size:12px
+}
+.filter-select>span {
+  color:var(--muted)
+}
+.category-pills {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin:28px 0 45px
+}
+.category-pill {
+  padding:7px 14px;
+  border:1px solid var(--line);
+  border-radius:30px;
+  font-size:12px
+}
+.category-pill.is-selected, .category-pill:hover {
+  background:var(--ink);
+  color:var(--paper);
+  border-color:var(--ink)
+}
+.listing-results-heading {
+  display:flex;
+  justify-content:space-between;
+  gap:25px;
+  align-items:end;
+  margin-bottom:28px
+}
+.listing-results-heading h2 {
+  font-size:36px
+}
+.listing-results-heading h2 span {
+  font:400 12px var(--font-meta);
+  vertical-align:middle;
+  color:var(--muted);
+  margin-left:12px
+}
+.listing-results-heading p {
+  font-size:12px;
+  max-width:250px
+}
+.listing-service-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:42px 24px
+}
+.service-card {
+  min-width:0;
+  background:transparent
+}
+.service-image {
+  position:relative;
+  display:block;
+  overflow:hidden
+}
+.service-image>img {
+  width:100%;
+  aspect-ratio:1.25;
+  object-fit:cover;
+  transition:transform 1.1s var(--ease-out)
+}
+.service-card:hover .service-image>img {
+  transform:scale(1.03)
+}
+.service-tag {
+  position:absolute;
+  bottom:12px;
+  left:12px;
+  background:var(--paper);
+  padding:6px 10px;
+  font:400 9px var(--font-meta);
+  text-transform:uppercase;
+  letter-spacing:.04em
+}
+.service-tag>.ui-icon {
+  display:none
+}
+.service-info {
+  padding-top:18px
+}
+.service-info h3 {
+  font-size:30px
+}
+.service-info h3 a:hover {
+  color:#85612c
+}
+.service-info>p {
+  font-size:13px;
+  margin-top:12px
+}
+.service-bottom {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:10px;
+  border-top:1px solid var(--line);
+  margin-top:22px;
+  padding-top:16px
+}
+.service-price small {
+  display:block;
+  font-size:10px;
+  color:var(--muted)
+}
+.service-price strong {
+  font:400 13px var(--font-meta)
+}
+.service-bottom .button {
+  border:0;
+  border-radius:0;
+  padding:4px 0;
+  min-height:0;
+  border-bottom:1px solid var(--ink);
+  font-size:11px
+}
+.service-bottom .button:hover {
+  background:transparent;
+  color:#85612c
+}
+.service-detail-hero {
+  display:grid;
+  grid-template-columns:1.1fr 1fr;
+  gap:40px;
+  align-items:start
+}
+.detail-gallery {
+  padding:18px;
+  background:var(--surface)
+}
+.detail-main-image img {
+  width:100%;
+  aspect-ratio:1;
+  object-fit:cover
+}
+.detail-thumbnails {
+  display:flex;
+  gap:12px;
+  margin-top:14px
+}
+.gallery-thumbnail {
+  width:76px;
+  background:none;
+  padding:3px;
+  border:1px solid transparent
+}
+.gallery-thumbnail.is-selected {
+  border-color:var(--accent)
+}
+.gallery-thumbnail img {
+  width:100%;
+  aspect-ratio:1;
+  object-fit:cover
+}
+.detail-summary {
+  padding-top:12px
+}
+.detail-category-label {
+  color:#795519
+}
+.detail-category-label>.ui-icon {
+  display:none
+}
+.detail-summary h1 {
+  font-size:clamp(42px,4.3vw,65px);
+  margin:22px 0
+}
+.detail-step-label {
+  font-size:9px
+}
+.detail-lead {
+  font-size:14px;
+  margin-top:20px
+}
+.detail-price-row {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  border-block:1px solid var(--line);
+  padding:20px 0;
+  margin-top:25px;
+  font-size:12px
+}
+.detail-price-row strong {
+  font:400 20px var(--font-meta)
+}
+.detail-price-row small {
+  display:block;
+  font:300 11px var(--font-body);
+  text-align:right;
+  margin-top:6px;
+  color:var(--muted)
+}
+.detail-book-button {
+  width:100%
+}
+.detail-safe-note {
+  font-size:11px;
+  margin-top:14px
+}
+.detail-content-grid {
+  display:grid;
+  grid-template-columns:1.7fr 1fr;
+  gap:40px;
+  margin-top:55px
+}
+.detail-side-column {
+  padding-top:0
+}
+.price-card {
+  padding:30px;
+  background:var(--surface);
+  border-radius:8px
+}
+.price-card h2 {
+  font-size:34px;
+  margin-bottom:25px
+}
+.price-card-row {
+  display:flex;
+  justify-content:space-between;
+  gap:16px;
+  border-top:1px solid var(--line);
+  padding:15px 0;
+  font-size:12px
+}
+.price-card .button {
+  margin-top:20px;
+  width:100%;
+  font-size:12px
+}
+.help-card {
+  padding:30px 0
+}
+.help-card>.ui-icon, .provider-profile-avatar {
+  display:none
+}
+.help-card h3 {
+  font-size:30px
+}
+.help-card p {
+  font-size:13px;
+  margin:14px 0
+}
+.provider-profile-detail h3 {
+  font-size:26px;
+  margin-bottom:12px
+}
+.faq-list details {
+  padding:18px 0;
+  border-top:1px solid var(--line)
+}
+.faq-list summary {
+  cursor:pointer;
+  font-size:14px;
+  font-weight:500
+}
+.faq-list p {
+  margin-top:14px
+}
+.faq-list a {
+  border-bottom:1px solid var(--ink)
+}
+@media(max-width:1150px) {
+  .listing-service-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr))
+  }
+  .filter-controls {
+    grid-template-columns:repeat(3,minmax(0,1fr))
+  }
+  .reset-filters {
+    grid-column:1/-1;
+    justify-self:start;
+    min-height:30px;
+    padding:0
+  }
+  .service-detail-hero {
+    gap:28px
+  }
+  .service-bottom {
+    flex-wrap:wrap
+  }
+  .mini-service-grid .service-info h3 {
+    font-size:26px
+  }
+}
+@media(max-width:900px) {
+  .service-detail-hero {
+    grid-template-columns:1fr 1fr
+  }
+}
+@media(max-width:640px) {
+  .listing-heading {
+    align-items:start;
+    flex-direction:column;
+    gap:20px;
+    margin-bottom:28px;
+    padding-bottom:28px
+  }
+  .listing-heading h1 {
+    font-size:48px
+  }
+  .filter-panel {
+    padding:18px
+  }
+  .filter-search {
+    flex-direction:column;
+    gap:12px
+  }
+  .filter-search .button {
+    min-height:44px
+  }
+  .filter-controls {
+    grid-template-columns:1fr;
+    gap:16px
+  }
+  .filter-select {
+    font-size:13px
+  }
+  .category-pills {
+    gap:7px;
+    margin:22px 0 32px
+  }
+  .category-pill {
+    font-size:11px;
+    padding:6px 10px
+  }
+  .listing-results-heading {
+    display:block
+  }
+  .listing-results-heading h2 {
+    font-size:34px
+  }
+  .listing-results-heading p {
+    margin-top:12px;
+    max-width:none
+  }
+  .listing-service-grid {
+    grid-template-columns:1fr;
+    gap:36px
+  }
+  .service-image>img {
+    aspect-ratio:1.35
+  }
+  .service-info h3 {
+    font-size:34px
+  }
+  .service-info>p {
+    font-size:14px
+  }
+  .service-bottom .button {
+    font-size:13px
+  }
+  .service-price strong {
+    font-size:14px
+  }
+  .service-detail-hero, .detail-content-grid {
+    grid-template-columns:1fr;
+    gap:28px
+  }
+  .detail-main-image img {
+    aspect-ratio:1.1
+  }
+  .detail-summary h1 {
+    font-size:50px
+  }
+  .detail-content-grid {
+    margin-top:35px
+  }
+}
+.filter-select {
+  font-size:14px
+}
+.service-info>p {
+  font-size:14px
+}
+.service-price strong {
+  font-size:14px
+}
