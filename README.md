@@ -37,6 +37,10 @@ Shared code is explicit: models in `app/Models`, identity validation in `app/Rul
 view helpers in `app/Support`, reusable templates in `resources/views/components`,
 and shared frontend assets in `public/assets/{css,js}/shared`.
 
+## Acknowledgements
+
+thanks, Lakib
+
 ## Checks
 
 ```sh
