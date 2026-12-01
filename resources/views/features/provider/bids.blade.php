@@ -6,7 +6,7 @@
 <p>{{ $bids->total() }} {{ Str::plural('bid', $bids->total()) }}</p>
 @forelse($bids as $bid)
 <article class="provider-panel provider-bid">
-    <div class="provider-section-heading"><h2><a href="{{ route('provider.bids.show', $bid->id) }}">{{ $bid->post?->title ?? 'Task unavailable' }}</a></h2><span class="proposal-status proposal-status-{{ $bid->status }}">{{ ucfirst($bid->status) }}</span></div>
+    <div class="provider-section-heading"><h2><a href="{{ route('provider.bids.show', $bid->id) }}">{{ $bid->post?->title ?? 'Task unavailable' }}</a></h2><span class="proposal-status proposal-status-{{ $bid->status }}">{{ $bid->selection_label }}</span></div>
     <dl class="proposal-bid-prices"><div><dt>Your bid</dt><dd>BDT {{ number_format($bid->amount, 2) }}</dd></div>@if($bid->post)<div><dt>Customer budget</dt><dd>BDT {{ number_format($bid->post->budget_min, 2) }} &ndash; {{ number_format($bid->post->budget_max, 2) }}</dd></div>@endif</dl>
     <p class="provider-description">{{ $bid->message }}</p>
     <p class="proposal-help">Submitted {{ $bid->created_at->format('d M Y, g:i a') }} &middot; Updated {{ ($bid->updated_at ?? $bid->created_at)->format('d M Y, g:i a') }} (Bangladesh)</p>

@@ -15,6 +15,7 @@ return [
         'bidding-posts' => ['script' => false],
         'provider' => ['script' => false],
         'provider-bidding' => ['script' => true, 'style_dependencies' => ['provider']],
+        'bid-acceptance' => ['script' => true, 'style_dependencies' => ['provider', 'provider-bidding']],
         'registration' => ['script' => true],
         'login' => ['script' => true],
     ],

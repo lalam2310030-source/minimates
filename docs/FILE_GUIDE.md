@@ -1,5 +1,28 @@
 # File feature guide
 
+## F4 additions and integration points
+
+| File | Purpose |
+| --- | --- |
+| `app/Features/BidAcceptance/AcceptBidRequest.php` | Customer authorization and explicit accepted confirmation. |
+| `app/Features/BidAcceptance/BidAcceptanceController.php` | Owner-only comparison, confirmation and selection pages; POST acceptance. |
+| `app/Features/BidAcceptance/BidAcceptanceService.php` | Atomic eligibility checks, row locks and one winning selection. |
+| `app/Models/TaskAssignment.php` | Authoritative selection and post/bid/provider relationships. |
+| `database/migrations/2026_12_01_000000_create_task_assignments_table.php` | Additive table, single-winner uniqueness, composite identity foreign key. |
+| `resources/views/features/bid-acceptance/{index,confirm,show,provider}.blade.php` | Comparison, no-JS confirmation, accepted details and real provider profile summary. |
+| `public/assets/css/features/bid-acceptance/bid-acceptance.css` | Responsive cards/dialog using existing provider theme. |
+| `public/assets/js/features/bid-acceptance/bid-acceptance.js` | Native accessible modal enhancement and duplicate-click feedback. |
+| `tests/Feature/BidAcceptance/BidAcceptanceTest.php` | Authorization, states, persistence, rollback, constraints and integration coverage. |
+| `tests/Browser/bid-acceptance.cjs` | Isolated MariaDB/Chrome end-to-end flow and responsive checks. |
+| `tools/backup-database.php` | Private mysqldump backup before migration; temporary credentials removed. |
+| `tools/bid-acceptance-qa.php` | Isolated MariaDB setup, independent race workers and persistence verification. |
+
+Modified integration files: `routes/web.php`, `config/frontend.php`, `Bid`,
+`BiddingPost`, `User`, customer post controller/action/views, provider dashboard and
+history controllers/views, provider bid detail controller/view and the dashboard
+regression expectation. F1–F3 source integration is recorded in a separate
+prerequisite commit; see `docs/BID_ACCEPTANCE.md` for the audit.
+
 Each source file starts with its feature name and a short explanation. JSON and binary files are described here because embedded comments would break their format.
 
 | File | Feature | How it works |
@@ -20,7 +43,7 @@ Each source file starts with its feature name and a short explanation. JSON and 
 | `app/Features/Profile/UpdateProfile.php` | Customer profile / Update | Locks the customer, verifies sensitive changes and commits profile data with upload cleanup on failure. |
 | `app/Features/Profile/UpdateProfileRequest.php` | Customer profile / Input validation | Checks contact fields, password confirmation and photo MIME, size and dimensions before updates. |
 | `app/Http/Middleware/EnsureCustomer.php` | Customer authorization | Rejects authenticated provider accounts from routes reserved for customers. |
-| `app/Models/Bid.php` | Provider offers / Data model | Defines stored offer amounts and their post/provider relationships; submission is future work. |
+| `app/Models/Bid.php` | Provider offers / Data model | Defines proposals, post/provider relationships, withdrawal eligibility and selection labels. |
 | `app/Models/BiddingPost.php` | Bidding posts / Data model | Defines request fields, date/money casts, customer/offers relationships and edit/reopen eligibility. |
 | `app/Models/Booking.php` | Booking history / Data model | Casts recorded booking dates/amounts, relates each record to its customer and hides the internal request key. |
 | `app/Models/User.php` | Shared identity | Connects authentication, profile and customer relationships; HashesPasswords supplies automatic password hashing. |

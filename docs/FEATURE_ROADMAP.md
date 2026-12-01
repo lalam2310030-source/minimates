@@ -1,0 +1,12 @@
+# Feature roadmap
+
+| Feature | Scope |
+| --- | --- |
+| F1 Booking | Existing customer booking requests and owned history retained. |
+| F2 Provider dashboard | Existing discovery, real activity counts and professional profile retained. |
+| F3 Provider bidding | Submitted/withdrawn proposals, private history and post-first locking retained. |
+| F4 Customer bid acceptance | Owner comparison, confirmation, atomic single selection, customer summary and provider indicators. |
+| F5 Assignment workflow | Future task progress, work completion and assignment management. |
+
+F4 does not record service completion, payments or provider earnings. Review the
+feature branch against `develop`; merging is a separate review action.

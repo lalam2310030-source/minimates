@@ -14,7 +14,7 @@ class BidHistoryController
             'status' => ['nullable', Rule::in(['submitted', 'withdrawn'])],
             'page' => ['nullable', 'integer', 'min:1', 'max:100000'],
         ]);
-        $bids = $request->user()->bids()->with('post.customer:id,account_type')
+        $bids = $request->user()->bids()->with('post.customer:id,account_type', 'post.selection')
             ->when($request->filled('status'), fn ($query) => $query->where('status', $filters['status']))
             ->latest('created_at')->latest('id')->paginate(12)->withQueryString();
 

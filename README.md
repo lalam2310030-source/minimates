@@ -27,6 +27,11 @@ See [local setup](docs/LOCAL_SETUP.md) for the Apache public directory and URL c
 | Customer dashboard | `app/Features/Dashboard` | `resources/views/features/dashboard` | `public/assets/{css,js}/features/dashboard` | `tests/Feature/Dashboard` |
 | Customer profile | `app/Features/Profile` | `resources/views/features/profile` | `public/assets/css/features/profile` | `tests/Feature/Profile` |
 | Bidding posts | `app/Features/BiddingPosts` | `resources/views/features/bidding-posts` | `public/assets/css/features/bidding-posts` | `tests/Feature/BiddingPosts` |
+| F4 bid acceptance | `app/Features/BidAcceptance` | `resources/views/features/bid-acceptance` | `public/assets/{css,js}/features/bid-acceptance` | `tests/Feature/BidAcceptance` |
+
+F4 lets task owners compare proposals and select one provider. See
+[bid acceptance](docs/BID_ACCEPTANCE.md) for the deadline policy, backup/migration
+steps, concurrency checks, browser QA and review evidence. Task progress belongs to F5.
 
 Shared code is explicit: models in `app/Models`, identity validation in `app/Rules`,
 view helpers in `app/Support`, reusable templates in `resources/views/components`,
@@ -59,11 +64,11 @@ registration and profile passwords become hashes.
 
 Implemented: customer/provider registration and login, sample catalog search,
 pending booking requests with private history/details, customer dashboard,
-contact/password/photo updates, and customer-owned bidding
-posts with create, edit, close, cancel and conditional reopen.
+contact/password/photo updates, customer-owned bidding posts, provider discovery
+and bidding, and atomic customer bid acceptance with provider selection indicators.
 
-Provider offers, acceptance, confirmed appointments, payments, notifications and
-provider workspaces are future work. Booking requests save trusted sample listing
+Task progress, confirmed appointments, payments and notifications remain future
+work. Booking requests save trusted sample listing
 snapshots with pending status; they do not assign a provider or confirm availability. Personal-care categories can be
 selected for requests even when the sample catalog has no matching listing.
 

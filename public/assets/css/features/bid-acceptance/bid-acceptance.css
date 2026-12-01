@@ -1,0 +1,25 @@
+.selection-content { min-width: 0; font-size: 16px; line-height: 1.6; }
+.selection-content h1 { font-size: clamp(2.125rem, 4vw, 2.625rem); }
+.selection-content h2 { font-size: 1.5rem; }
+.proposal-workspace .selection-content .eyebrow { font-size: 14px; }
+.selection-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-block: 24px; }
+.selection-card, .selection-profile, .selection-dialog { overflow-wrap: anywhere; min-width: 0; }
+.selection-card { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin: 0; }
+.selection-card .button { margin-top: auto; }
+.selection-provider { display: flex; gap: 12px; align-items: center; }
+.selection-provider img, .selection-profile img { border-radius: 50%; object-fit: cover; }
+.selection-profile { padding: 24px; margin-block: 24px; background: var(--surface, #111c30); border: 1px solid #26364f; border-radius: 16px; }
+.selection-dialog { background: #111c30; color: #f8fafc; border: 1px solid #38bdf8; border-radius: 20px; padding: 28px; width: min(560px, calc(100% - 32px)); max-height: calc(100dvh - 32px); box-sizing: border-box; }
+.selection-dialog::backdrop { background: rgb(7 11 20 / 85%); }
+.selection-dialog dd { margin: 0 0 12px; }
+.selection-dialog dt { color: #94a3b8; }
+.selection-content .button { white-space: normal; text-align: center; font-size: 16px; }
+.selection-content :focus-visible { outline: 3px solid #38bdf8; outline-offset: 4px; }
+.selection-content select { max-width: 100%; min-width: 0; }
+.selection-content .provider-bid-filter { flex-wrap: wrap; align-items: center; }
+.selection-content .provider-bid-filter label { min-width: 0; font-size: 16px; }
+.selection-content .provider-bid-filter select { width: auto; flex: 1; }
+.selection-content .provider-bid-filter .button { flex-shrink: 0; }
+@media (max-width: 768px) { .selection-grid { grid-template-columns: minmax(0, 1fr); } .selection-content .proposal-actions { flex-wrap: wrap; } }
+@media (max-width: 390px) { .selection-dialog { padding: 18px; } .selection-content .provider-panel { padding: 18px; } }
+@media (prefers-reduced-motion: reduce) { .selection-content *, .selection-dialog * { transition: none !important; animation: none !important; } }

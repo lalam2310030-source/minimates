@@ -1,0 +1,3 @@
+<section id="selected-provider" class="selection-profile" aria-label="Provider profile"><h2>{{ $provider->name }}</h2>
+@if($provider->photo_url)<img src="{{ $provider->photo_url }}" alt="" width="64" height="64">@endif
+@if($provider->providerProfile)<h3>{{ $provider->providerProfile->headline }}</h3><p class="provider-description">{{ $provider->providerProfile->bio }}</p><p>{{ $provider->providerProfile->years_experience }} years of experience · {{ $provider->providerProfile->service_area }}</p><p>Skills: {{ collect($provider->providerProfile->categories)->map(fn ($category) => config('tasks.categories.'.$category, $category))->join(', ') }}</p>@else<p>This provider has not added a professional profile.</p>@endif</section>

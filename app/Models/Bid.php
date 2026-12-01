@@ -35,4 +35,13 @@ class Bid extends Model
         // Explicit submitted/open checks also deny any future accepted/assigned statuses.
         return $this->status === 'submitted' && ($this->post?->canReceiveBids() ?? false);
     }
+
+    public function getSelectionLabelAttribute(): string
+    {
+        if ($this->post?->selection?->accepted_bid_id === $this->id) {
+            return 'Accepted';
+        }
+
+        return $this->status === 'submitted' && $this->post?->selection ? 'Not Selected' : ucfirst($this->status);
+    }
 }

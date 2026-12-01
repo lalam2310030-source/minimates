@@ -23,6 +23,9 @@ class ManageBiddingPost
                 ? $customer->biddingPosts()->lockForUpdate()->findOrFail($data['post_id'])
                 : new BiddingPost;
 
+            if ($post->exists && $post->selection()->exists()) {
+                throw ValidationException::withMessages(['post_id' => 'A provider has been selected. This task can no longer be edited, reopened or cancelled here.']);
+            }
             // Step 2: enforce the state transition again inside the lock; never trust hidden form fields.
             if ($data['action'] === 'reopen') {
                 if (! $post->canReopen()) {

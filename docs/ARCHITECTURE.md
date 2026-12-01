@@ -1,5 +1,26 @@
 # Engineering boundaries
 
+## F4 selection boundary
+
+`BidAcceptanceService` locks the owned post, then its bid, then the provider in
+one retried transaction. It rechecks ownership, open state, current service date,
+absence of a selection, submitted bid and provider account type before inserting
+`task_assignments` and closing the post. F3 submit/withdraw and customer changes
+also lock the post first. Database unique keys prevent multiple selections and a
+composite foreign key enforces bid/post/provider identity. Submitted/withdrawn bid
+states remain unchanged; the selection relationship is authoritative.
+
+`BiddingPost::selection()` and `User::selections()` expose the assignment record;
+`TaskAssignment` belongs to its post, accepted bid and provider. Selection is
+allowed after the bidding deadline while the post is open and the preferred date
+has not passed in Asia/Dhaka. Selected posts cannot receive bids, be edited,
+cancelled or reopened through customer CRUD. Selected bids cannot be withdrawn.
+No booking, earnings, payment, progress or completion is created by F4.
+
+Customer routes use `auth` and `role:customer`, owner-scoped lookups, numeric route
+parameters, CSRF and an explicit confirmation. Provider details remain scoped to
+the bid owner. See [F4 verification](BID_ACCEPTANCE.md).
+
 ## Request flow
 
 `routes/web.php → role middleware → feature FormRequest → controller → action/model → Blade view`
@@ -21,7 +42,7 @@ Client-side validation improves feedback; it never replaces server checks.
 
 1. Authentication uses Laravel sessions and password hashing. Login/signup are rate-limited; login/logout rotate session state.
 2. Customer routes require authentication and the customer role. Customer IDs are derived from the session, never accepted as ownership input.
-3. Bidding writes acquire the owned parent row inside a transaction before checking edit/reopen eligibility. A future provider endpoint must lock that same row before accepting offers.
+3. Bidding writes acquire the parent post row inside a transaction before checking eligibility. Provider submission/withdrawal and customer acceptance lock that same row before changing proposals or selection.
 4. Profile writes lock the customer. Email/password changes require the current hash. Shared rules enforce phone formatting and bcrypt byte limits.
 5. Photo uploads use MIME/image/size/dimension checks and random filenames. New files are removed if the database write fails; superseded files are removed after commit.
 6. Escaped output, whitelisted inputs, CSRF tokens and parameterized Eloquent queries remain in place. Passwords are not flashed back to forms.

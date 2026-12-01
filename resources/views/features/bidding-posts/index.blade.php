@@ -70,7 +70,7 @@ How it works: Renders create/edit fields, owned post history and eligible close/
 <p>You have no bidding posts yet. Create your first request above.</p>
 </div><?php endif; ?>
                 <?php foreach ($posts as $post): ?>
-                    <?php $expired = $post['bidding_deadline'] <= now()->format('Y-m-d H:i:s'); $status = $post['status'] === 'open' && $expired ? 'expired' : $post['status']; ?>
+                    <?php $expired = $post['bidding_deadline'] <= now()->format('Y-m-d H:i:s'); $status = $post['selection'] ? 'selected' : ($post['status'] === 'open' && $expired ? 'expired' : $post['status']); ?>
                     <article class="detail-card bidding-section">
                         <div class="bidding-post-heading">
 <h3>#<?= (int) $post['id'] ?> &middot; <?= mmEscape($post['title']) ?>
@@ -123,7 +123,8 @@ How it works: Renders create/edit fields, owned post history and eligible close/
 </div>
                         </dl>
                         <a class="button button-outline button-small" href="{{ route('bidding-posts.show', $post['id']) }}">View received proposals</a>
-                        <?php if ($post['status'] === 'open'): ?>
+                        @if($post['selection'])<p>Selected provider: {{ $post['selection']->provider->name }} <a href="{{ route('customer.bids.selection', $post['id']) }}">View accepted selection</a></p>@endif
+                        <?php if ($post['status'] === 'open' && !$post['selection']): ?>
                             <div class="bidding-actions">
                                 <?php if (!$expired && (int) $post['bid_count'] === 0): ?>
 <a class="button button-outline button-small" href="?edit=<?= (int) $post['id'] ?>#post-form">Edit post</a><?php endif; ?>
