@@ -17,10 +17,15 @@ class ProviderDashboardController
             'Submitted bids' => $user->bids()->where('status', 'submitted')->count(),
             'Withdrawn bids' => $user->bids()->where('status', 'withdrawn')->count(),
             'Accepted selections' => $user->selections()->count(),
+            'Total Assignments' => $user->selections()->count(),
+            'Awaiting Acknowledgement' => $user->selections()->where('status', 'selected')->count(),
+            'Acknowledged Assignments' => $user->selections()->where('status', 'acknowledged')->count(),
         ];
 
         return view('features.provider.dashboard', [
             'stats' => $stats, 'profile' => $user->providerProfile,
+            'recentAssignments' => $user->selections()->with('post.customer:id,name,account_type', 'acceptedBid', 'provider:id,name,account_type')->latest('selected_at')->latest('id')->limit(3)->get(),
+            'feature' => 'task-assignment',
             'tasks' => BiddingPost::available()->latest('created_at')->latest('id')->limit(4)->get(),
             'recentBids' => $user->bids()->with('post.selection')->latest('created_at')->latest('id')->limit(3)->get(),
             'categories' => config('tasks.categories'), 'activePage' => 'dashboard', 'pageLabel' => 'Provider dashboard',

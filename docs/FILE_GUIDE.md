@@ -178,3 +178,20 @@ Raster photographs in `public/assets/images/` are media, not executable source. 
 | `tests/Browser/service-booking.cjs` | XAMPP browser workflow, responsive layouts, retries and no-JavaScript insertion. |
 | `tools/booking-browser-fixtures.php` | Explicit local-only demo account setup, inspection and guarded cleanup. |
 | `docs/SERVICE_BOOKING.md` | Implementation report, database backup/migration evidence, tests, local walkthrough and PR description. |
+
+## F5 task assignment files
+
+- `app/Features/TaskAssignment/ProviderAssignmentController.php`: owned, filtered, paginated lists; provider detail and receipt actions.
+- `CustomerAssignmentController.php` in that directory: customer assignment detail.
+- `AcknowledgeAssignmentRequest.php`: policy authorization and receipt confirmation.
+- `TaskAssignmentService.php`: locked, idempotent receipt transaction.
+- `app/Policies/TaskAssignmentPolicy.php`: provider/customer ownership rules.
+- `database/migrations/2026_12_01_000001_extend_task_assignments_for_acknowledgement.php`: additive receipt field/index.
+- `resources/views/features/task-assignment/`: provider list/detail, customer detail, task, timeline and confirmation form partials.
+- `public/assets/{css,js}/features/task-assignment/`: scoped responsive styles and submit feedback, registered in `config/frontend.php`.
+- `tests/Feature/TaskAssignment/`: isolated SQLite integration and authorization tests with shared fixtures.
+- `tests/Browser/task-assignment.cjs`, `tools/task-assignment-qa.php`: isolated MariaDB and Chrome end-to-end/concurrency checks.
+- `docs/TASK_ASSIGNMENT.md`: installation, route map, lifecycle and QA procedure.
+
+Existing provider/customer dashboards, provider navigation, bidding-post details,
+F4 selection summary and accepted proposal views link to this workflow.

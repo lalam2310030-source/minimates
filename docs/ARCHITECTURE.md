@@ -123,3 +123,19 @@ to 2,000 characters and addresses to 255. Views escape customer-entered text. Le
 snapshots do not require a catalog entry to still exist.
 
 See [SERVICE_BOOKING.md](SERVICE_BOOKING.md) for migration, verification and local QA.
+
+## F5 assignment management
+
+`app/Features/TaskAssignment` extends F4 rather than creating a second selection
+system. Controllers query assignments through the existing `User::selections()`
+and `BiddingPost::selection()` relationships. `Bid::selectedAssignment()` supplies
+the reverse accepted-bid relationship. Lists paginate eager-loaded records;
+provider/customer dashboards scope every assignment query to its owner.
+
+Laravel discovers `TaskAssignmentPolicy` by its standard model/policy name.
+Role middleware, policy checks and a FormRequest protect routes. The service
+rechecks identity, winner integrity and eligibility inside a retryable transaction
+with task -> bid -> provider -> assignment locks, matching F3/F4 lock order.
+Status and receipt timestamp are written together. Repeats return the existing
+receipt; they never insert assignments or update the original timestamp.
+See [Task assignments](TASK_ASSIGNMENT.md) for the lifecycle and verification.

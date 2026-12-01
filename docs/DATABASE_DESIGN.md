@@ -28,3 +28,19 @@ without modifying old migrations or existing rows. Rollback refuses to discard
 saved selections. Back up using `php tools/backup-database.php` before
 `php artisan migrate`. Backup SQL stays under ignored `storage/app/private`.
 No working database reset is part of installation or QA.
+
+## F5 additive extension
+
+`2026_12_01_000001_extend_task_assignments_for_acknowledgement` adds nullable
+`acknowledged_at` and an index on `(provider_id, status, selected_at)`.
+Existing selections keep `selected` with a null receipt timestamp. The original
+F4 migration, unique task/bid constraints and composite foreign key are retained.
+`status` is the authoritative lifecycle value: `selected` -> `acknowledged`.
+`acknowledged_at` records the first receipt time and is set atomically with status.
+Invalid status/timestamp combinations are rejected rather than silently repaired.
+Rollback refuses to discard saved acknowledgements. There is no enum alteration.
+
+F5 never changes post or bid statuses, selected provider, accepted bid or selection
+time. Dates in the past do not hide historical assignments or prevent receipt.
+No progress, completion, payment or earnings state is inferred from acknowledgement.
+F6 must define its own transitions and extend the same row with history as needed.

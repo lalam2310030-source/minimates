@@ -80,3 +80,16 @@ Follow [the new feature guide](docs/NEW_FEATURE_GUIDE.md) for file placement and
 The [auth separation milestone](docs/AUTH_SEPARATION.md) records the changes and verification.
 See the [F1 booking report and local test guide](docs/SERVICE_BOOKING.md) for database
 changes, the end-to-end flow, browser QA, and a ready-to-review PR description.
+
+## F5 task assignments
+
+F4 selections now appear under **My Assignments** for the selected provider.
+Providers confirm receipt using a protected form; customers see the saved state
+on their task, selection, assignment details and dashboard after reload.
+The existing `task_assignments` row remains the single winning record.
+
+Back up with `php tools/backup-database.php`, then run `php artisan migrate`.
+Only a nullable receipt timestamp and a provider/state index are added.
+Run `php artisan test --filter=TaskAssignment` and `composer check`.
+See [F5 implementation and QA](docs/TASK_ASSIGNMENT.md) for routes, security,
+MariaDB concurrency checks and browser instructions. F6 work progress is separate.
