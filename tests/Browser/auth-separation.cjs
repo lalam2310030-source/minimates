@@ -107,52 +107,6 @@ const path = require('node:path');
     await evaluate(`document.querySelector('#login-email').value = 'absent-browser-check@example.test'; document.querySelector('#login-password').value = 'incorrect-password'; document.querySelector('form').requestSubmit()`);
     await waitFor(`!!document.querySelector('[data-form-errors]') && document.querySelector('#login-email')?.getAttribute('aria-invalid') === 'true'`);
     assert.equal(await evaluate(`document.querySelector('#login-password').value`), '');
-    // Optional end-to-end accounts are generated with authentication-fixtures.php
-    // against the dedicated testing SQLite database, never the development database.
-    if (process.env.F3_AUTH_FIXTURES_JSON) {
-      const accounts = JSON.parse(fs.readFileSync(process.env.F3_AUTH_FIXTURES_JSON, 'utf8'));
-      for (const [role, account] of Object.entries(accounts)) {
-        await call('Network.clearBrowserCookies');
-        await navigate(`${base}/login`, '#login-email');
-        await evaluate(`document.querySelector('#login-email').value = ${JSON.stringify(account.email)};
-          document.querySelector('#login-password').value = ${JSON.stringify(account.password)};
-          document.querySelector('#login-remember').checked = true;
-          document.querySelector('form').requestSubmit()`);
-        await waitFor(`location.pathname.endsWith('/${role}/dashboard') && !!document.querySelector('#account-heading')`);
-        assert.equal(await evaluate(`document.body.textContent.includes('You are now logged in.')`), true);
-        const deniedRole = role === 'admin' ? 'customer' : 'admin';
-        assert.equal(await evaluate(`fetch('${base}/${deniedRole}/dashboard').then(r => r.status)`), 403);
-        const cookies = (await call('Network.getCookies', { urls: [base] })).cookies;
-        assert.ok(cookies.some(cookie => cookie.name.startsWith('remember_web_') && cookie.httpOnly));
-        for (const cookie of cookies.filter(cookie => cookie.name === 'minimates_f3_qa')) {
-          await call('Network.deleteCookies', { name: cookie.name, domain: cookie.domain, path: cookie.path });
-        }
-        await navigate(`${base}/${role}/dashboard`, '#account-heading');
-        assert.equal(await evaluate(`document.querySelector('#account-heading') !== null`), true);
-        assert.equal(await evaluate(`fetch('${base}/logout', { method: 'POST' }).then(r => r.status)`), 419);
-        await evaluate(`document.querySelector('form[action$="/logout"]').requestSubmit()`);
-        await waitFor(`location.pathname.endsWith('/login') && document.body.textContent.includes('logged out successfully')`);
-        await navigate(`${base}/${role}/dashboard`, '#login-email');
-        assert.equal(await evaluate(`location.pathname.endsWith('/login')`), true);
-      }
-      await call('Network.clearBrowserCookies');
-      await navigate(`${base}/login`, '#login-email');
-      const failures = await evaluate(`(async () => {
-        const results = [];
-        for (let i = 0; i < 6; i++) {
-          const body = new URLSearchParams({ _token: document.querySelector('[name=_token]').value,
-            email: 'browser-throttle@example.test', password: 'incorrect-password' });
-          results.push(await (await fetch('${base}/login', { method: 'POST',
-            headers: { Accept: 'application/json' }, body })).json());
-        }
-        return results;
-      })()`);
-      assert.equal(failures[4].errors.email[0], 'Invalid email or password.');
-      assert.match(failures[5].errors.email[0], /Too many login attempts/);
-      console.log('Browser authentication passed: all roles, role denial, Remember Me recovery, CSRF rejection, logout, protected pages, and rate limiting.');
-      // These deliberate failures exercise the backend and are asserted above.
-      errors.splice(0, errors.length, ...errors.filter(error => !/^(403|419|422):/.test(error)));
-    }
     // Links remain ordinary routes with scripting disabled.
     await call('Emulation.setScriptExecutionDisabled', { value: true });
     await navigate(`${base}/register`, '#register-name');

@@ -1,0 +1,110 @@
+/*
+ * Feature: Bidding posts styling.
+ * How it works: Styles request fields, budget/date inputs, state actions and saved-post metadata.
+ */
+.bidding-section {
+  margin-top:32px
+}
+.bidding-form {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:24px;
+  margin-top:30px
+}
+.bidding-form label {
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+  font-size:14px;
+  font-weight:400
+}
+.bidding-form input,.bidding-form select,.bidding-form textarea {
+  width:100%;
+  min-width:0;
+  padding:12px 14px;
+  border:1px solid var(--line);
+  border-radius:6px;
+  background-color:#f4f1e6;
+  color:var(--ink);
+  font:inherit
+}
+.bidding-form select {
+  padding-right:36px
+}
+.bidding-form textarea {
+  resize:vertical
+}
+.bidding-form :is(input,select,textarea):focus-visible {
+  outline:2px solid var(--accent);
+  outline-offset:3px
+}
+.bidding-wide {
+  grid-column:1/-1
+}
+.bidding-actions,.bidding-post-heading {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:12px
+}
+.bidding-post-heading {
+  justify-content:space-between
+}
+.bidding-post-heading h3 {
+  margin:0;
+  overflow-wrap:anywhere;
+  font-size:32px;
+  max-width:75%
+}
+.bidding-description {
+  overflow-wrap:anywhere;
+  margin-top:20px
+}
+.bidding-meta {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0 30px;
+  margin:26px 0
+}
+.bidding-meta>div {
+  border-top:1px solid var(--line);
+  padding:14px 0
+}
+.bidding-meta dt {
+  font:400 10px/1.7 var(--font-meta);
+  text-transform:uppercase;
+  color:var(--muted)
+}
+.bidding-meta dd {
+  margin:6px 0 0;
+  overflow-wrap:anywhere;
+  font-size:14px
+}
+.bidding-errors {
+  color:#8b3e34
+}
+.bidding-errors ul {
+  padding-left:20px
+}
+.bidding-actions {
+  margin-top:16px
+}
+.bidding-section>p:last-child {
+  font-size:13px;
+  margin-top:25px
+}
+@media(max-width:640px) {
+  .bidding-form,.bidding-meta {
+    grid-template-columns:1fr
+  }
+  .bidding-post-heading {
+    align-items:start
+  }
+  .bidding-post-heading h3 {
+    max-width:100%;
+    font-size:30px
+  }
+  .bidding-form input[type=date],.bidding-form input[type=datetime-local] {
+    min-height:48px
+  }
+}

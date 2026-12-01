@@ -18,11 +18,6 @@ class LoginRequest extends FormRequest
 
     public function rules(): array
     {
-        return ['email' => ['required', 'email', 'max:150'], 'password' => ['required', 'string'], 'remember' => ['sometimes', 'boolean']];
-    }
-
-    public function throttleKey(): string
-    {
-        return 'login:'.hash('sha256', $this->validated('email').'|'.$this->ip());
+        return ['email' => ['required', 'email', 'max:150'], 'password' => ['required', 'string']];
     }
 }

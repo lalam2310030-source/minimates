@@ -21,7 +21,7 @@
                             <label class="account-type-card">
                                 <input type="radio" name="account_type" value="customer" @checked(old('account_type', 'customer') === 'customer')>
                                 <span class="account-type-inner">
-<span class="account-type-icon account-customer" aria-hidden="true">{!! mmIcon('home') !!}</span>
+<span class="account-type-icon account-customer" aria-hidden="true">âŒ‚</span>
 <span>
 <strong>Customer</strong>
 <small>Find help for your home</small>
@@ -33,7 +33,7 @@
                             <label class="account-type-card">
                                 <input type="radio" name="account_type" value="provider" @checked(old('account_type') === 'provider')>
                                 <span class="account-type-inner">
-<span class="account-type-icon account-provider" aria-hidden="true">{!! mmIcon('user') !!}</span>
+<span class="account-type-icon account-provider" aria-hidden="true">âœ¦</span>
 <span>
 <strong>Service Provider</strong>
 <small>Share your skills with others</small>

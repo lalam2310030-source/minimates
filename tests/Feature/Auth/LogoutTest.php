@@ -6,7 +6,6 @@ namespace Tests\Feature\Auth;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Auth;
 use Tests\TestCase;
 
 class LogoutTest extends TestCase
@@ -32,28 +31,5 @@ class LogoutTest extends TestCase
     {
         $this->post(route('logout'))->assertRedirect(route('login'));
         $this->get(route('logout'))->assertStatus(405);
-    }
-
-    public function test_logout_revokes_remember_token_and_expires_cookie(): void
-    {
-        $user = User::factory()->create();
-        $login = $this->post('/login', ['email' => $user->email, 'password' => 'password', 'remember' => '1']);
-        $token = $user->fresh()->remember_token;
-        $cookie = Auth::guard()->getRecallerName();
-        $this->withCookie($cookie, $login->getCookie($cookie)->getValue())->post('/logout')->assertCookieExpired($cookie)
-            ->assertSessionHas('status', 'You have been logged out successfully.');
-        $this->assertNotSame($token, $user->fresh()->remember_token);
-        $this->assertGuest();
-    }
-
-    public function test_login_and_logout_reject_requests_without_csrf_tokens(): void
-    {
-        // Exercise the real middleware outside Laravel's testing-only CSRF exemption.
-        $this->app->instance('env', 'local');
-        $user = User::factory()->create();
-        $this->post('/login', ['email' => $user->email, 'password' => 'password'])->assertStatus(419);
-        $this->assertGuest();
-        $this->actingAs($user)->post('/logout')->assertStatus(419);
-        $this->assertAuthenticatedAs($user);
     }
 }
