@@ -4,12 +4,9 @@
 
 namespace App\Features\Login;
 
-use App\Features\Auth\AccountDestination;
-use App\Models\User;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\ValidationException;
 
 class LoginController
@@ -21,29 +18,26 @@ class LoginController
 
     public function login(LoginRequest $request): RedirectResponse
     {
-        $key = $request->throttleKey();
-        if (RateLimiter::tooManyAttempts($key, 5)) {
-            throw ValidationException::withMessages([
-                'email' => 'Too many login attempts. Please try again in '.RateLimiter::availableIn($key).' seconds.',
-            ]);
-        }
-        if (! Auth::attemptWhen(
-            $request->safe()->only(['email', 'password']),
-            fn (User $user) => in_array($user->account_type, ['customer', 'provider', 'admin'], true),
-            $request->boolean('remember'),
-        )) {
-            RateLimiter::hit($key, 60);
+        // Login step 1: verify credentials using the shared hashed-password policy.
+        if (! Auth::attempt($request->safe()->only(['email', 'password']))) {
             throw ValidationException::withMessages(['email' => 'Invalid email or password.']);
         }
-        RateLimiter::clear($key);
+        // Login step 2: rotate the session ID before redirecting to the intended page.
         $request->session()->regenerate();
 
-        $fallback = AccountDestination::url($request->user());
-        $intended = $request->session()->pull('url.intended');
-        // Only known, same-role routes can become post-login destinations.
-        $allowed = AccountDestination::allowedUrls($request->user());
+        $provider = $request->user()->account_type === 'provider';
+        $fallback = route($provider ? 'provider.dashboard' : 'dashboard');
+        $intended = $request->session()->get('url.intended');
+        // Drop external destinations and destinations reserved for the other account role.
+        if (is_string($intended)) {
+            $path = parse_url($intended, PHP_URL_PATH) ?: '/';
+            $basePath = rtrim(parse_url(url('/'), PHP_URL_PATH) ?: '', '/');
+            $otherRole = $basePath.($provider ? '/customer/' : '/provider/');
+            if (! str_starts_with($intended, rtrim(url('/'), '/').'/') || str_starts_with($path.'/', $otherRole)) {
+                $request->session()->forget('url.intended');
+            }
+        }
 
-        return redirect()->to(is_string($intended) && in_array($intended, $allowed, true) ? $intended : $fallback)
-            ->with('status', 'You are now logged in.');
+        return redirect()->intended($fallback);
     }
 }

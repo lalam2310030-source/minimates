@@ -33,6 +33,11 @@ class User extends Authenticatable
         return $this->hasMany(Bid::class, 'provider_id');
     }
 
+    public function selections(): HasMany
+    {
+        return $this->hasMany(TaskAssignment::class, 'provider_id');
+    }
+
     public function providerProfile(): HasOne
     {
         return $this->hasOne(ProviderProfile::class);

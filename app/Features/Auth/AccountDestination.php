@@ -15,7 +15,7 @@ class AccountDestination
     {
         $routes = match ($user->account_type) {
             'customer' => ['dashboard', 'profile.edit', 'bidding-posts.index'],
-            'provider' => ['provider.dashboard', 'provider.profile.edit'],
+            'provider' => ['provider.dashboard', 'provider.profile.edit', 'provider.tasks.index', 'provider.bids.index'],
             'admin' => ['admin.dashboard'],
             default => abort(403, 'You are not authorized to access this page.'),
         };

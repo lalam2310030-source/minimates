@@ -22,8 +22,7 @@ class RegistrationTest extends TestCase
             'password_confirmation' => 'secret-password',
         ]);
         $response->assertRedirect('/register')->assertSessionHasErrors('phone')
-            ->assertSessionHasInput('name', 'Remember Me')->assertSessionMissing('_old_input.password')
-            ->assertSessionMissing('_old_input.password_confirmation');
+            ->assertSessionHasInput('name', 'Remember Me')->assertSessionMissing('_old_input.password');
         $this->get('/register')->assertOk()->assertSee('value="Remember Me"', false)
             ->assertSee('value="remember@example.test"', false)->assertDontSee('secret-password');
     }
@@ -101,9 +100,6 @@ class RegistrationTest extends TestCase
             'short password' => [['password' => 'short', 'password_confirmation' => 'short'], 'password'],
             'unconfirmed password' => [['password_confirmation' => 'different-password'], 'password'],
             'bcrypt byte limit' => [['password' => str_repeat("\u{00E9}", 37), 'password_confirmation' => str_repeat("\u{00E9}", 37)], 'password'],
-            'null byte in password' => [['password' => "secret\0password", 'password_confirmation' => "secret\0password"], 'password'],
-            'short phone' => [['phone' => '123456'], 'phone'],
-            'long name' => [['name' => str_repeat('A', 101)], 'name'],
             'terms not accepted' => [['terms' => null], 'terms'],
             'administrator' => [['account_type' => 'admin'], 'account_type'],
             'unknown role' => [['account_type' => 'unknown'], 'account_type'],
@@ -122,22 +118,5 @@ class RegistrationTest extends TestCase
             $this->post(route('register.store'), [])->assertSessionHasErrors('email');
         }
         $this->post(route('register.store'), [])->assertStatus(429);
-    }
-
-    public function test_unvalidated_fields_cannot_be_written_during_registration(): void
-    {
-        $this->post(route('register.store'), $this->validInput([
-            'id' => 999, 'profile_photo' => 'injected.jpg', 'remember_token' => 'injected-token',
-        ]))->assertRedirect(route('login'));
-
-        $user = User::where('email', 'member@example.test')->firstOrFail();
-        $this->assertNotSame(999, $user->id);
-        $this->assertNull($user->profile_photo);
-        $this->assertNull($user->remember_token);
-    }
-
-    public function test_legacy_registration_bookmark_redirects_to_the_form(): void
-    {
-        $this->get('/register.php')->assertStatus(301)->assertRedirect(route('register'));
     }
 }

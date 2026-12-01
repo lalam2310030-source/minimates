@@ -7,23 +7,3 @@
   margin-bottom:20px;
   color:var(--ink)
 }
-.remember-label { margin: 8px 0 20px; display: flex; gap: 10px; align-items: center; cursor: pointer; }
-.mm-auth-page .mm-login-panel .input-shell > svg { display: block; flex-shrink: 0; }
-.mm-auth-card.is-login { animation: login-enter .4s ease both; }
-.remember-label input { accent-color: var(--accent); width: 18px; height: 18px; }
-.field-error { color: #9c2828; font-size: 13px; margin: -8px 0 16px; }
-.mm-login-panel .auth-submit { transition: transform .2s ease, opacity .2s ease; }
-.mm-login-panel .auth-submit:hover { transform: translateY(-2px); }
-.mm-login-panel .auth-submit:disabled { cursor: wait; opacity: .7; }
-.mm-login-panel .input-shell { transition: box-shadow .2s ease; }
-.mm-login-panel .input-shell:focus-within { box-shadow: 0 2px 0 var(--accent); }
-.mm-auth-page .mm-brand { animation: brand-appear .5s ease both; }
-.password-toggle { transition: color .2s ease; }
-@keyframes brand-appear { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes login-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-@media (prefers-reduced-motion: reduce) {
-  .mm-auth-card.is-login { animation: none; }
-  .mm-auth-page .mm-brand { animation: none; }
-  .mm-login-panel .auth-submit, .mm-login-panel .input-shell, .password-toggle { transition: none; }
-  .mm-login-panel .auth-submit:hover { transform: none; }
-}
