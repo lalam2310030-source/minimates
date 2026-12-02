@@ -64,3 +64,20 @@ First start time never resets. Current submission time clears on correction;
 every prior submission time/note remains in history. Final completion time is
 written only by owner confirmation. The migration refuses rollback when history
 or lifecycle data exists. See [F6 guide](TASK_PROGRESS.md).
+
+## F7 administrator identity audit
+
+The actual MariaDB 10.4.32 users schema already has
+`account_type ENUM('customer','provider','admin')`, added by
+`2026_11_30_000000_allow_admin_account_type` (applied batch 5).
+F7 reuses that schema, unique `email VARCHAR(150)`, `password VARCHAR(255)` and
+required `phone VARCHAR(20)`. No additional migration, admin table or password
+store is needed. No existing role, record or password hash is rewritten.
+
+The existing enum migration deliberately does not narrow the enum on rollback;
+removing admin would invalidate stored identities. Keep this non-destructive
+behavior. Fresh installations should apply existing migrations with `artisan migrate`
+after a backup; never reset a working database to install F7.
+New administrators are created only by the trusted CLI command. The User hashed
+cast retains its explicit Laravel-generated hash without hashing it twice.
+See [Admin authentication](ADMIN_AUTH.md) for provisioning and isolated QA.

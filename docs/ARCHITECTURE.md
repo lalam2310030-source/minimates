@@ -155,3 +155,23 @@ The activity timeline uses `TaskStatusHistory`; progress events reference
 an event in the same transaction. Legacy selection/receipt timestamps appear in
 the timeline without inventing historical actors. No ordinary edit/delete history
 endpoints exist. See [F6 details](TASK_PROGRESS.md) for transitions and QA.
+
+## F7 administrator authentication
+
+`AdminAuth` shares the `users` provider and `web` session guard with customer and
+provider login. `LoginSession` centralizes Laravel credential verification, session
+rotation and redirect selection. Admin portal attempts add the server-controlled
+admin role to the credentials before authentication; wrong roles receive the same
+generic error as invalid credentials. Both login routes retain the six-per-minute
+Laravel throttle. `AccountDestination` resolves intended local GET routes and
+checks their role middleware, preventing cross-role, external and login-loop redirects.
+
+The `admin` alias maps to `EnsureAdmin`; every admin entry route is inside an
+`auth` + `admin` group. No global policy override exists. Shared logout invalidates
+the session and rotates CSRF, returning admins to their portal and other roles to
+standard login. `User` provides `isCustomer()`, `isProvider()` and `isAdmin()` helpers.
+
+`minimates:admin-create` is an interactive CLI-only provisioning command with hidden
+password input, validation and unique-email enforcement; it always inserts a new
+admin and never promotes an existing user. F8 operations must add explicit policies
+and tests inside the admin route group. See [Admin authentication](ADMIN_AUTH.md).

@@ -23,6 +23,21 @@ class User extends Authenticatable
 
     protected $hidden = ['password', 'remember_token'];
 
+    public function isCustomer(): bool
+    {
+        return $this->account_type === 'customer';
+    }
+
+    public function isProvider(): bool
+    {
+        return $this->account_type === 'provider';
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->account_type === 'admin';
+    }
+
     public function bookings(): HasMany
     {
         return $this->hasMany(Booking::class, 'customer_id');

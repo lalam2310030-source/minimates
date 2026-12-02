@@ -1,5 +1,7 @@
 <?php
 
+use App\Features\AdminAuth\AdminHomeController;
+use App\Features\AdminAuth\AdminLoginController;
 use App\Features\Auth\LogoutController;
 use App\Features\BidAcceptance\BidAcceptanceController;
 use App\Features\BiddingPosts\BiddingPostController;
@@ -35,6 +37,8 @@ Route::middleware(['auth', 'role:customer'])->prefix('customer/assignments/{assi
 
 Route::get('/', [CatalogController::class, 'home'])->name('home');
 Route::middleware('guest')->group(function () {
+    Route::get('/admin/login', [AdminLoginController::class, 'showLoginForm'])->name('admin.login');
+    Route::post('/admin/login', [AdminLoginController::class, 'login'])->middleware('throttle:6,1')->name('admin.login.submit');
     Route::get('/login', [LoginController::class, 'index'])->name('login');
     Route::post('/login', [LoginController::class, 'login'])->middleware('throttle:6,1')->name('login.store');
     Route::get('/register', [RegistrationController::class, 'index'])->name('register');
@@ -84,5 +88,8 @@ Route::middleware(['auth', 'role:provider'])->group(function () {
     Route::get('/provider/bids/{bid}', [ProviderBidController::class, 'show'])->whereNumber('bid')->name('provider.bids.show');
     Route::patch('/provider/bids/{bid}/withdraw', [ProviderBidController::class, 'withdraw'])->whereNumber('bid')->name('provider.bids.withdraw');
 });
-Route::view('/admin/dashboard', 'features.login.account', ['pageTitle' => 'Admin dashboard'])
-    ->middleware(['auth', 'role:admin'])->name('admin.dashboard');
+Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
+    Route::get('/', [AdminHomeController::class, 'index'])->name('admin.home');
+    // Keep the earlier named URL as a protected entry alias for existing links.
+    Route::get('/dashboard', [AdminHomeController::class, 'index'])->name('admin.dashboard');
+});
