@@ -195,3 +195,15 @@ Raster photographs in `public/assets/images/` are media, not executable source. 
 
 Existing provider/customer dashboards, provider navigation, bidding-post details,
 F4 selection summary and accepted proposal views link to this workflow.
+
+## F6 task progress
+
+- `app/Features/TaskProgress/`: provider/customer controllers, validated action request and transactional service.
+- `app/Models/TaskProgressUpdate.php`, `TaskStatusHistory.php`: progress and activity relationships.
+- `app/Policies/TaskAssignmentPolicy.php`: shared F5/F6 participant authorization.
+- `database/migrations/2026_12_02_000000_add_task_progress_tracking.php`: additive lifecycle/history schema.
+- `resources/views/features/task-progress/show.blade.php`: shared participant view with role-specific forms.
+- `public/assets/{css,js}/features/task-progress/`: scoped responsive styles and accessible confirmation enhancement; registered in `config/frontend.php`.
+- `tests/Feature/TaskProgress/`: lifecycle, authorization, completion and integrity tests.
+- `tests/Browser/task-progress.cjs`, `tools/task-progress-qa.php`: real-browser and isolated MariaDB concurrency verification.
+- `docs/TASK_PROGRESS.md`: transitions, route map, setup and QA instructions.

@@ -7,6 +7,36 @@ use App\Models\User;
 
 class TaskAssignmentPolicy
 {
+    public function start(User $user, TaskAssignment $assignment): bool
+    {
+        return $this->viewAsProvider($user, $assignment);
+    }
+
+    public function addProgress(User $user, TaskAssignment $assignment): bool
+    {
+        return $this->viewAsProvider($user, $assignment);
+    }
+
+    public function submitCompletion(User $user, TaskAssignment $assignment): bool
+    {
+        return $this->viewAsProvider($user, $assignment);
+    }
+
+    public function reviewCompletion(User $user, TaskAssignment $assignment): bool
+    {
+        return $this->viewAsCustomer($user, $assignment);
+    }
+
+    public function confirmCompletion(User $user, TaskAssignment $assignment): bool
+    {
+        return $this->viewAsCustomer($user, $assignment);
+    }
+
+    public function requestRevision(User $user, TaskAssignment $assignment): bool
+    {
+        return $this->viewAsCustomer($user, $assignment);
+    }
+
     public function viewAsProvider(User $user, TaskAssignment $assignment): bool
     {
         return $user->account_type === 'provider' && $assignment->provider_id === $user->id;

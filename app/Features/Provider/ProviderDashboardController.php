@@ -20,6 +20,9 @@ class ProviderDashboardController
             'Total Assignments' => $user->selections()->count(),
             'Awaiting Acknowledgement' => $user->selections()->where('status', 'selected')->count(),
             'Acknowledged Assignments' => $user->selections()->where('status', 'acknowledged')->count(),
+            'In Progress' => $user->selections()->where('status', 'in_progress')->count(),
+            'Awaiting Customer Confirmation' => $user->selections()->where('status', 'completion_submitted')->count(),
+            'Completed Tasks' => $user->selections()->where('status', 'completed')->count(),
         ];
 
         return view('features.provider.dashboard', [

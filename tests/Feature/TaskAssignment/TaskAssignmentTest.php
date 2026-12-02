@@ -113,7 +113,7 @@ class TaskAssignmentTest extends TestCase
         $this->get(route('provider.assignments.index', ['category' => 'cleaning', 'status' => 'acknowledged']))->assertViewHas('assignments', fn ($rows) => $rows->total() === 1);
         $this->get(route('provider.dashboard'))->assertOk()->assertSee('Recent Assignments')
             ->assertViewHas('stats', fn ($stats) => $stats['Total Assignments'] === 11 && $stats['Acknowledged Assignments'] === 1 && $stats['Total bids'] === 11 && $stats['Available tasks'] === 0);
-        foreach (['status' => 'completed', 'search' => ['array'], 'category' => 'invalid', 'page' => 0] as $key => $value) {
+        foreach (['status' => 'unknown', 'search' => ['array'], 'category' => 'invalid', 'page' => 0] as $key => $value) {
             $this->get(route('provider.assignments.index', [$key => $value]))->assertSessionHasErrors($key);
         }
     }

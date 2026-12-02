@@ -44,3 +44,23 @@ F5 never changes post or bid statuses, selected provider, accepted bid or select
 time. Dates in the past do not hide historical assignments or prevent receipt.
 No progress, completion, payment or earnings state is inferred from acknowledgement.
 F6 must define its own transitions and extend the same row with history as needed.
+
+## F6 additive extension
+
+`2026_12_02_000000_add_task_progress_tracking` adds nullable `started_at`,
+`completion_submitted_at`, `completed_at` and unsigned `progress_version` (default 0)
+to `task_assignments`. Its existing VARCHAR(24) status needs no enum alteration.
+States extend to `in_progress`, `completion_submitted`, `completed`; existing
+selected/acknowledged and any terminal values are preserved.
+
+`task_progress_updates` stores an assignment FK, signed INT provider FK matching
+the existing users schema, message and timestamps. `task_status_history` stores
+assignment, authenticated actor, action, old/new status, optional note, optional
+unique progress-update reference and creation timestamp. Assignment references
+are unsigned BIGINT; all history FKs restrict deletion. Assignment/id indexes
+support ordered history. No history is removed on completion.
+
+First start time never resets. Current submission time clears on correction;
+every prior submission time/note remains in history. Final completion time is
+written only by owner confirmation. The migration refuses rollback when history
+or lifecycle data exists. See [F6 guide](TASK_PROGRESS.md).

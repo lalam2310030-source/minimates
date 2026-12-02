@@ -42,6 +42,10 @@ class TaskAssignmentService
                     throw ValidationException::withMessages(['assignment' => 'This assignment cannot be acknowledged in its current state.']);
                 }
                 $assignment->forceFill(['status' => 'acknowledged', 'acknowledged_at' => now()])->save();
+                $assignment->statusHistory()->create([
+                    'actor_id' => $identity->id, 'action' => 'assignment_acknowledged',
+                    'old_status' => 'selected', 'new_status' => 'acknowledged',
+                ]);
 
                 return $assignment;
             }, 3);
