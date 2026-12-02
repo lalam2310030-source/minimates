@@ -54,6 +54,12 @@ command after updating the code. Windows password entry now displays stars.
 
 ## Authentication and routes
 
+For the audited local XAMPP setup, open
+[http://localhost:8080/minimates/admin/login](http://localhost:8080/minimates/admin/login).
+Apache listens on port 8080 and the application is mounted at `/minimates`.
+Omitting `:8080` reaches a different local server and may return 404. Other
+deployments should use their own application base URL followed by `/admin/login`.
+
 | Method | URL | Name | Protection |
 | --- | --- | --- | --- |
 | GET | /admin/login | admin.login | guest |
