@@ -71,8 +71,8 @@ pending booking requests with private history/details, customer dashboard,
 contact/password/photo updates, customer-owned bidding posts, provider discovery
 and bidding, and atomic customer bid acceptance with provider selection indicators.
 
-Task progress, confirmed appointments, payments and notifications remain future
-work. Booking requests save trusted sample listing
+Task progress and customer-confirmed completion are implemented for bidding assignments.
+Confirmed appointments, payments and notifications remain future work. Booking requests save trusted sample listing
 snapshots with pending status; they do not assign a provider or confirm availability. Personal-care categories can be
 selected for requests even when the sample catalog has no matching listing.
 
@@ -97,3 +97,15 @@ Only a nullable receipt timestamp and a provider/state index are added.
 Run `php artisan test --filter=TaskAssignment` and `composer check`.
 See [F5 implementation and QA](docs/TASK_ASSIGNMENT.md) for routes, security,
 MariaDB concurrency checks and browser instructions. F6 work progress is separate.
+
+## F6 task progress and completion
+
+Assigned providers can start acknowledged work, post saved progress notes and
+submit completion. The task owner reviews the submission, confirms completion,
+or requests a correction. Corrections reopen work while preserving prior submissions.
+Both dashboards link to progress; completed assignments retain read-only history.
+
+Back up with `php tools/backup-database.php`, then run `php artisan migrate`.
+F6 adds lifecycle timestamps/version and two history tables, reusing the F4/F5 row.
+Run `php artisan test --filter=TaskProgress` and `composer check`.
+See [F6 architecture, routes and verification](docs/TASK_PROGRESS.md).

@@ -15,7 +15,7 @@ class ProviderAssignmentController
     {
         $filters = $request->validate([
             'search' => ['nullable', 'string', 'max:150'],
-            'status' => ['nullable', Rule::in(['selected', 'acknowledged'])],
+            'status' => ['nullable', Rule::in(['selected', 'acknowledged', 'in_progress', 'completion_submitted', 'completed'])],
             'category' => ['nullable', Rule::in(array_keys(config('tasks.categories')))],
             'page' => ['nullable', 'integer', 'min:1', 'max:100000'],
         ]);

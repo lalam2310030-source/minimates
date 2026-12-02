@@ -7,7 +7,7 @@
 | F3 Provider bidding | Submitted/withdrawn proposals, private history and post-first locking retained. |
 | F4 Customer bid acceptance | Owner comparison, confirmation, atomic single selection, customer summary and provider indicators. |
 | F5 Assignment workflow | Provider assignment lists/details, secure receipt acknowledgement, customer visibility and dashboard integration. |
-| F6 Work progress (planned) | Start work, progress history, completion submission and customer confirmation. |
+| F6 Work progress | Start acknowledged work, persistent progress/history, completion submission, owner confirmation and corrections. |
 
 F4 does not record service completion, payments or provider earnings. Review the
 feature branch against `develop`; merging is a separate review action.

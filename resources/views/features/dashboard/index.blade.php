@@ -300,7 +300,7 @@ How it works: Displays owned booking totals/history, status filtering and catalo
 
 
 <section class="dashboard-section" aria-labelledby="customer-assignments-title"><div class="dashboard-section-heading"><h2 id="customer-assignments-title">Task assignments</h2></div>
-    @forelse($recentAssignments as $assignment)<article class="dashboard-assignment"><h3>{{ $assignment->post->title }}</h3><p>{{ $assignment->provider->name }} &middot; BDT {{ number_format($assignment->acceptedBid->amount, 2) }}</p><p>{{ $assignment->state_label }}</p><a class="button button-outline" href="{{ route('customer.assignments.show', $assignment->id) }}">View Assignment Details</a></article>
+    @forelse($recentAssignments as $assignment)<article class="dashboard-assignment"><h3>{{ $assignment->post->title }}</h3><p>{{ $assignment->provider->name }} &middot; BDT {{ number_format($assignment->acceptedBid->amount, 2) }}</p><p>{{ $assignment->state_label }}</p><a class="button button-outline" href="{{ route('customer.assignments.show', $assignment->id) }}">View Assignment Details</a><a class="button button-outline" href="{{ route('customer.task-progress.show', $assignment->id) }}">Task Progress</a></article>
     @empty<p>No task assignments yet. Your selected providers will appear here.</p>@endforelse
 </section>
 

@@ -139,3 +139,19 @@ with task -> bid -> provider -> assignment locks, matching F3/F4 lock order.
 Status and receipt timestamp are written together. Repeats return the existing
 receipt; they never insert assignments or update the original timestamp.
 See [Task assignments](TASK_ASSIGNMENT.md) for the lifecycle and verification.
+
+## F6 progress and completion
+
+`app/Features/TaskProgress` keeps controllers small and writes through
+`TaskProgressService`. Existing assignment policies authorize the provider or
+task owner; the service rechecks persisted identities and selection eligibility
+inside a transaction with task -> bid -> provider -> customer -> assignment locks.
+An incrementing version rejects stale forms, including confirmations for an older
+completion submission. Every successful mutation and its activity event commit
+together. Retryable transactions handle deadlocks; invalid actions return validation errors.
+
+The activity timeline uses `TaskStatusHistory`; progress events reference
+`TaskProgressUpdate` instead of duplicating messages. F5 acknowledgement now writes
+an event in the same transaction. Legacy selection/receipt timestamps appear in
+the timeline without inventing historical actors. No ordinary edit/delete history
+endpoints exist. See [F6 details](TASK_PROGRESS.md) for transitions and QA.

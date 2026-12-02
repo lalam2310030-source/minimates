@@ -20,7 +20,7 @@
     @empty <div class="provider-empty"><p>You have no recorded bids yet. Your bid history will appear here.</p></div>@endforelse
 </section>
 <section class="assignment-page" aria-labelledby="recent-assignments"><div class="provider-section-heading"><h2 id="recent-assignments">Recent Assignments</h2><a href="{{ route('provider.assignments.index') }}">My Assignments</a></div>
-    @forelse($recentAssignments as $assignment)<article class="provider-panel assignment-card"><h3>{{ $assignment->post->title }}</h3><p>{{ $assignment->state_label }}</p><p>BDT {{ number_format($assignment->acceptedBid->amount, 2) }}</p><a class="button button-outline" href="{{ route('provider.assignments.show', $assignment->id) }}">View Assignment</a>@include('features.task-assignment.acknowledge')</article>
+    @forelse($recentAssignments as $assignment)<article class="provider-panel assignment-card"><h3>{{ $assignment->post->title }}</h3><p>{{ $assignment->state_label }}</p><p>BDT {{ number_format($assignment->acceptedBid->amount, 2) }}</p><a class="button button-outline" href="{{ route('provider.assignments.show', $assignment->id) }}">View Assignment</a><a class="button button-outline" href="{{ route('provider.task-progress.show', $assignment->id) }}">Task Progress</a>@include('features.task-assignment.acknowledge')</article>
     @empty<div class="provider-empty"><p>No assignments yet. Customer selections will appear here.</p></div>@endforelse
 </section>
 @endsection

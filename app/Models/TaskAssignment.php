@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class TaskAssignment extends Model
 {
@@ -11,7 +12,8 @@ class TaskAssignment extends Model
 
     protected function casts(): array
     {
-        return ['selected_at' => 'datetime', 'acknowledged_at' => 'datetime'];
+        return ['selected_at' => 'datetime', 'acknowledged_at' => 'datetime', 'started_at' => 'datetime',
+            'completion_submitted_at' => 'datetime', 'completed_at' => 'datetime', 'progress_version' => 'integer'];
     }
 
     public function getStateLabelAttribute(): string
@@ -19,6 +21,9 @@ class TaskAssignment extends Model
         return match ($this->status) {
             'selected' => 'Awaiting Provider Acknowledgement',
             'acknowledged' => 'Provider Acknowledged',
+            'in_progress' => 'In Progress',
+            'completion_submitted' => 'Awaiting Customer Confirmation',
+            'completed' => 'Completed',
             default => ucfirst(str_replace('_', ' ', $this->status)),
         };
     }
@@ -37,6 +42,16 @@ class TaskAssignment extends Model
     public function post(): BelongsTo
     {
         return $this->belongsTo(BiddingPost::class, 'post_id');
+    }
+
+    public function progressUpdates(): HasMany
+    {
+        return $this->hasMany(TaskProgressUpdate::class)->orderBy('id');
+    }
+
+    public function statusHistory(): HasMany
+    {
+        return $this->hasMany(TaskStatusHistory::class)->orderBy('id');
     }
 
     public function acceptedBid(): BelongsTo

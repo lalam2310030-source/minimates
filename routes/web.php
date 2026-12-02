@@ -16,8 +16,22 @@ use App\Features\ProviderBidding\ProviderBidController;
 use App\Features\Registration\RegistrationController;
 use App\Features\TaskAssignment\CustomerAssignmentController;
 use App\Features\TaskAssignment\ProviderAssignmentController;
+use App\Features\TaskProgress\CustomerCompletionController;
+use App\Features\TaskProgress\TaskProgressController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+
+Route::middleware(['auth', 'role:provider'])->prefix('provider/assignments/{assignment}')->whereNumber('assignment')->group(function () {
+    Route::get('/progress', [TaskProgressController::class, 'show'])->name('provider.task-progress.show');
+    Route::post('/start', [TaskProgressController::class, 'start'])->defaults('progressAction', 'start')->name('provider.task-progress.start');
+    Route::post('/progress', [TaskProgressController::class, 'storeUpdate'])->defaults('progressAction', 'addProgress')->name('provider.task-progress.update');
+    Route::post('/completion', [TaskProgressController::class, 'submitCompletion'])->defaults('progressAction', 'submitCompletion')->name('provider.task-progress.completion');
+});
+Route::middleware(['auth', 'role:customer'])->prefix('customer/assignments/{assignment}')->whereNumber('assignment')->group(function () {
+    Route::get('/progress', [CustomerCompletionController::class, 'show'])->name('customer.task-progress.show');
+    Route::post('/confirm-completion', [CustomerCompletionController::class, 'confirm'])->defaults('progressAction', 'confirmCompletion')->name('customer.task-progress.confirm');
+    Route::post('/request-revision', [CustomerCompletionController::class, 'requestRevision'])->defaults('progressAction', 'requestRevision')->name('customer.task-progress.revision');
+});
 
 Route::get('/', [CatalogController::class, 'home'])->name('home');
 Route::middleware('guest')->group(function () {
