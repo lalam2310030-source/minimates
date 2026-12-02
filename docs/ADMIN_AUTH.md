@@ -35,8 +35,11 @@ fails without modifying the existing customer, provider or admin. Concurrent ins
 are also protected by the unique index.
 
 Passwords require at least 12 characters, upper/lowercase letters, a number and a
-symbol, with at most 72 bytes and no null bytes. Hidden prompts preserve password
-spaces and prohibit echo fallback. The command fails if hidden input is unavailable,
+symbol, with at most 72 bytes and no null bytes. On Windows, a PowerShell secure
+prompt shows stars and returns the exact password through a private pipe. This
+avoids Symfony's Windows hidden-input executable, which added an extra character
+in a real terminal test. Password spaces are preserved and echo fallback is prohibited.
+Other platforms retain Symfony's hidden prompt. The command fails if secure input is unavailable,
 and rejects `--no-interaction`. There are no password command-line options, default
 credentials or password-bearing success messages. Laravel `Hash::make` and the
 existing hashed model cast store one password hash.
@@ -45,6 +48,9 @@ Use a terminal supporting hidden input; provision production accounts only throu
 operators with trusted OS and deployment access. Protect CLI/database credentials.
 No real administrator was created in the working database during implementation;
 the demonstration administrator exists only in the isolated QA database.
+
+If an old password prompt is still running, cancel it with Ctrl+C and rerun the
+command after updating the code. Windows password entry now displays stars.
 
 ## Authentication and routes
 
@@ -169,14 +175,15 @@ overflow and saves representative screenshots to ignored private storage.
 - Browser regression checks passed for both dashboards and F1-F6 booking, task, bid, selection, assignment and progress pages.
 - No horizontal overflow at 1440/1024/768/390/320px, no JS/asset errors; representative desktop/mobile screenshots visually inspected.
 - New JavaScript syntax and Git whitespace checks passed. No new migration or working database reset/write was required.
+- Windows terminal follow-up: reproduced an extra character from the old reader, replaced it with secure masked input, and successfully provisioned through the real terminal. The saved hash matched the exact entered QA password; the temporary account was rolled back.
 
 Logs, generated QA credentials and screenshots remain in ignored private storage.
 
 ## Known limits and review
 
 The implementation was verified with automated feature tests, real MariaDB
-provisioning and browser demonstrations. This does not represent a separate human
-acceptance test of the hidden terminal prompts or deployment configuration.
+provisioning, an actual Windows terminal provisioning run and browser demonstrations.
+This does not represent separate human acceptance of deployment configuration.
 No MFA, password-reset flow, admin role-editing interface, permission management
 UI or full F8 dashboard is included. Provision an actual administrator through the
 trusted command after deployment. GitHub review and merge remain separate steps.

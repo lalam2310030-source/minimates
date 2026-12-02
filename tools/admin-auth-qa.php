@@ -12,8 +12,10 @@ use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Schema;
+use Symfony\Component\Console\Input\ArgvInput;
 use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Output\BufferedOutput;
+use Symfony\Component\Console\Output\ConsoleOutput;
 use Symfony\Component\Console\Question\Question;
 
 require dirname(__DIR__).'/vendor/autoload.php';
@@ -64,6 +66,7 @@ if ($mode === 'init') {
     // Scripted console IO runs the real command and validation against MariaDB.
     // Answers stay in memory; the harness verifies hidden password question settings.
     $input = new ArrayInput([]);
+    $input->setStream(fopen('php://memory', 'r+'));
     $input->setInteractive(true);
     $buffer = new BufferedOutput;
     $output = new class($input, $buffer) extends OutputStyle
@@ -119,6 +122,19 @@ if ($mode === 'init') {
         throw new RuntimeException('Role/hash preservation verification failed.');
     }
     echo 'PASS: MariaDB admin role/hash, one administrator, unchanged customer/provider roles and unchanged working user records/password hashes.'.PHP_EOL;
+} elseif ($mode === 'console-check') {
+    // Real terminal IO, including Windows masked input; roll back the disposable user.
+    DB::beginTransaction();
+    try {
+        $result = Artisan::all()['minimates:admin-create']->run(new ArgvInput(['artisan']), new ConsoleOutput);
+        $admin = User::where('email', 'terminal-check@f7.example.test')->first();
+        if ($result !== 0 || ! $admin?->isAdmin() || ! Hash::check($context['accounts']['admin']['password'], $admin->password)) {
+            throw new RuntimeException('Interactive provisioning did not preserve the entered password.');
+        }
+        echo 'PASS: real terminal provisioning saved an exact matching password hash; disposable user rolled back.'.PHP_EOL;
+    } finally {
+        DB::rollBack();
+    }
 } elseif ($mode === 'reset-qa-cache') {
     // Only the verified random QA database; permits independent browser scenarios.
     DB::table('cache')->delete();
@@ -131,5 +147,5 @@ if ($mode === 'init') {
     config(['app.url' => 'http://127.0.0.1:8097', 'session.driver' => 'file', 'cache.default' => 'database']);
     Artisan::call('serve', ['--host' => '127.0.0.1', '--port' => 8097, '--no-reload' => true]);
 } else {
-    throw new InvalidArgumentException('Use init, verify, reset-qa-cache or serve.');
+    throw new InvalidArgumentException('Use init, verify, console-check, reset-qa-cache or serve.');
 }

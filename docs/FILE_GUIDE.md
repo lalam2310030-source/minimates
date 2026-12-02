@@ -211,6 +211,7 @@ F4 selection summary and accepted proposal views link to this workflow.
 ## F7 admin authentication
 
 - `app/Console/Commands/CreateAdminUser.php`: trusted interactive provisioning with hidden passwords and no account promotion.
+- `app/Features/AdminAuth/WindowsConsolePassword.php`, `tools/read-console-password.ps1`: Windows masked terminal input using a private password pipe.
 - `app/Features/AdminAuth/`: dedicated login request/controller and protected entry controller.
 - `app/Features/Auth/LoginSession.php`: shared Laravel credential verification and session rotation.
 - `app/Features/Auth/AccountDestination.php`: role-specific fallback and authorized local intended redirects.

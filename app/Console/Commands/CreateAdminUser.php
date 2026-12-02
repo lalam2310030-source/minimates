@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Features\AdminAuth\WindowsConsolePassword;
 use App\Models\User;
 use App\Rules\PasswordBytes;
 use App\Rules\PhoneNumber;
@@ -11,6 +12,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
+use Symfony\Component\Console\Input\StreamableInputInterface;
 use Symfony\Component\Console\Question\Question;
 
 class CreateAdminUser extends Command
@@ -74,6 +76,10 @@ class CreateAdminUser extends Command
 
     private function passwordQuestion(string $prompt): mixed
     {
+        $scriptedInput = $this->input instanceof StreamableInputInterface && is_resource($this->input->getStream());
+        if (PHP_OS_FAMILY === 'Windows' && ! $this->laravel->runningUnitTests() && ! $scriptedInput) {
+            return $this->laravel->make(WindowsConsolePassword::class)->read($prompt);
+        }
         $question = (new Question($prompt))->setHidden(true)->setHiddenFallback(false)->setTrimmable(false);
 
         return $this->output->askQuestion($question);
