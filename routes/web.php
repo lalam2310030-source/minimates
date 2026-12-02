@@ -14,6 +14,8 @@ use App\Features\Provider\ProviderProfileController;
 use App\Features\Provider\TaskDiscoveryController;
 use App\Features\ProviderBidding\ProviderBidController;
 use App\Features\Registration\RegistrationController;
+use App\Features\TaskAssignment\CustomerAssignmentController;
+use App\Features\TaskAssignment\ProviderAssignmentController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -37,6 +39,7 @@ Route::get('/customer/profile.php', fn () => redirect()->route('profile.edit', [
 
 // Customer workspace and owner-scoped task selection.
 Route::middleware(['auth', 'role:customer'])->group(function () {
+    Route::get('/customer/assignments/{assignment}', [CustomerAssignmentController::class, 'show'])->whereNumber('assignment')->name('customer.assignments.show');
     Route::get('/customer/bidding-posts/{post}/bids', [BidAcceptanceController::class, 'index'])->whereNumber('post')->name('customer.bids.index');
     Route::get('/customer/bidding-posts/{post}/bids/{bid}/confirm', [BidAcceptanceController::class, 'confirm'])->whereNumber(['post', 'bid'])->name('customer.bids.confirm');
     Route::post('/customer/bidding-posts/{post}/bids/{bid}/accept', [BidAcceptanceController::class, 'accept'])->whereNumber(['post', 'bid'])->name('customer.bids.accept');
@@ -53,6 +56,9 @@ Route::middleware(['auth', 'role:customer'])->group(function () {
     Route::get('/customer/bookings/{booking}', [BookingController::class, 'show'])->name('bookings.show');
 });
 Route::middleware(['auth', 'role:provider'])->group(function () {
+    Route::get('/provider/assignments', [ProviderAssignmentController::class, 'index'])->name('provider.assignments.index');
+    Route::get('/provider/assignments/{assignment}', [ProviderAssignmentController::class, 'show'])->whereNumber('assignment')->name('provider.assignments.show');
+    Route::post('/provider/assignments/{assignment}/acknowledge', [ProviderAssignmentController::class, 'acknowledge'])->whereNumber('assignment')->name('provider.assignments.acknowledge');
     Route::get('/provider/dashboard', ProviderDashboardController::class)->name('provider.dashboard');
     Route::get('/provider/profile', [ProviderProfileController::class, 'edit'])->name('provider.profile.edit');
     Route::put('/provider/profile', [ProviderProfileController::class, 'update'])->name('provider.profile.update');

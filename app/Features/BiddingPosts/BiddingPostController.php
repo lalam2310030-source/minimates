@@ -61,7 +61,7 @@ class BiddingPostController
     public function show(Request $request, int $post): View
     {
         $request->validate(['page' => ['nullable', 'integer', 'min:1', 'max:100000']]);
-        $task = $request->user()->biddingPosts()->with('selection.provider')->withCount([
+        $task = $request->user()->biddingPosts()->with('selection.provider', 'selection.acceptedBid')->withCount([
             'bids as submitted_bids_count' => fn ($query) => $query->where('status', 'submitted'),
         ])->findOrFail($post);
         $bids = $task->bids()->with('provider:id,name', 'post.selection')->latest('created_at')->latest('id')

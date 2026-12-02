@@ -90,6 +90,7 @@ class ProviderDashboardTest extends TestCase
         $this->task(['bidding_deadline' => now()]);
         $this->actingAs($provider)->get('/provider/dashboard')->assertOk()->assertViewHas('stats', [
             'Available tasks' => 1, 'Total bids' => 2, 'Submitted bids' => 1, 'Withdrawn bids' => 1, 'Accepted selections' => 0,
+            'Total Assignments' => 0, 'Awaiting Acknowledgement' => 0, 'Acknowledged Assignments' => 0,
         ])->assertSee('Create profile')->assertDontSee('Private competitor bid');
     }
 
