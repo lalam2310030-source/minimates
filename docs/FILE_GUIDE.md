@@ -207,3 +207,16 @@ F4 selection summary and accepted proposal views link to this workflow.
 - `tests/Feature/TaskProgress/`: lifecycle, authorization, completion and integrity tests.
 - `tests/Browser/task-progress.cjs`, `tools/task-progress-qa.php`: real-browser and isolated MariaDB concurrency verification.
 - `docs/TASK_PROGRESS.md`: transitions, route map, setup and QA instructions.
+
+## F7 admin authentication
+
+- `app/Console/Commands/CreateAdminUser.php`: trusted interactive provisioning with hidden passwords and no account promotion.
+- `app/Features/AdminAuth/`: dedicated login request/controller and protected entry controller.
+- `app/Features/Auth/LoginSession.php`: shared Laravel credential verification and session rotation.
+- `app/Features/Auth/AccountDestination.php`: role-specific fallback and authorized local intended redirects.
+- `app/Http/Middleware/EnsureAdmin.php`, `bootstrap/app.php`: admin middleware and guest routing.
+- `resources/views/features/admin-auth/`: login using the shared auth layout, plus introductory Admin Home.
+- `public/assets/{css,js}/features/admin-auth/`, `config/frontend.php`: scoped dark styles and shared password-toggle initialization.
+- `tests/Feature/AdminAuth/`: authentication, authorization, provisioning and privilege-escalation tests.
+- `tests/Browser/admin-auth.cjs`, `tools/admin-auth-qa.php`: isolated MariaDB provisioning and real-browser regression/security checks.
+- `docs/ADMIN_AUTH.md`: installation, route map, role boundaries, verification and F8 scope.

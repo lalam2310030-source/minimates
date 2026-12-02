@@ -7,6 +7,7 @@
 
 return [
     'features' => [
+        'admin-auth' => ['script' => true],
         'task-progress' => ['script' => true, 'style_dependencies' => ['provider', 'task-assignment']],
         'home' => ['script' => true],
         'catalog' => ['script' => true],

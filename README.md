@@ -109,3 +109,16 @@ Back up with `php tools/backup-database.php`, then run `php artisan migrate`.
 F6 adds lifecycle timestamps/version and two history tables, reusing the F4/F5 row.
 Run `php artisan test --filter=TaskProgress` and `composer check`.
 See [F6 architecture, routes and verification](docs/TASK_PROGRESS.md).
+
+## F7 administrator access
+
+Open `/admin/login` for the Administration Portal. Provision a new administrator
+from a trusted interactive terminal with `php artisan minimates:admin-create`.
+The command asks for name, email, phone and a hidden, confirmed strong password;
+it never promotes an existing account. No default administrator is seeded.
+
+The existing users table and Laravel session guard are shared by all three roles.
+The applied role migration already supports admin, so F7 needs no new migration.
+Admins reach `/admin`; customer/provider routes keep their existing restrictions.
+Admin Home is an authenticated entry page; full management remains planned for F8.
+See [F7 setup, security, routes and verification](docs/ADMIN_AUTH.md).
