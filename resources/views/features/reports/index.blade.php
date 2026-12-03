@@ -12,4 +12,5 @@
     </article>@empty<p>No reports submitted.</p>@endforelse
     @include('features.admin-dashboard.pagination', ['paginator' => $reports])
 </div>
+<p>Reports cover account and task concerns. Service cases are available under <a href="{{ route('disputes.index') }}">Disputes</a>.</p>
 @endsection

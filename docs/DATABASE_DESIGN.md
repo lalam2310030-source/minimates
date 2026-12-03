@@ -106,3 +106,16 @@ preserve historical records. Existing audit metadata records before/after/reason
 inside each business transaction; no duplicate audit table is introduced.
 Rollback refuses lossy removal once management/audit data exists.
 See [F8.1 constraints, relationships and deployment](ADMIN_MANAGEMENT.md).
+
+## F8.2 service case schema
+
+Migration `2026_12_03_000003_create_dispute_management.php` adds disputes,
+dispute_messages, dispute_evidence and dispute_status_history. Exactly one real
+booking/assignment reference and generated unique open-context keys protect service
+integrity. Case parties derive from existing work; booking respondents may be null.
+FKs restrict deletion, versions prevent stale decisions and per-case/queue indexes
+support pagination. Internal messages and private paths are access-controlled.
+Existing Reports/audit tables are reused without duplication or schema replacement.
+All eleven existing tables retained their values after a full private backup and
+batch 11 migration. Populated cases prevent destructive rollback.
+See [F8.2 constraints, models and rollback policy](DISPUTES.md).

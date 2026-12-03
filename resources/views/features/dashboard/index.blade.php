@@ -304,7 +304,8 @@ How it works: Displays owned booking totals/history, status filtering and catalo
     @empty<p>No task assignments yet. Your selected providers will appear here.</p>@endforelse
 </section>
 
-                <footer class="customer-footer">
+                @include('features.disputes.recent')
+<footer class="customer-footer">
 <span>&copy; <?= date('Y') ?> MiniMates</span>
 <span>Everyday Services, Made Easier.</span>
 </footer>

@@ -13,4 +13,7 @@
     </div>
 </div>
 <p><a href="{{ route('reports.create', ['target_type' => 'user', 'target_id' => $assignment->post->customer_id]) }}">Report customer</a></p>
+@if(($assignment->completed_at ?? $assignment->selected_at)->gte(now()->subDays(180)))
+<p><a class="button button-outline" href="{{ route('disputes.create', ['service_type' => 'assignment', 'service_id' => $assignment->id]) }}">Open a service dispute</a></p>
+@else<p>New service cases must be opened within 180 days of assignment selection or recorded completion.</p>@endif
 @endsection

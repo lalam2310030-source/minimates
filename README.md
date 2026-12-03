@@ -154,3 +154,17 @@ Every admin decision is transactional and audited.
 Back up the database, review the additive F8.1 migration, then run `php artisan migrate`.
 Keep private evidence and backups outside Git. Run `composer check` and the admin tests.
 See [F8.1 implementation, routes, security and QA](docs/ADMIN_MANAGEMENT.md).
+
+## F8.2 complaints and dispute resolution
+
+Customers and assigned providers can open private service cases from booking or
+assignment details. Both parties can respond and submit private PDF/image evidence.
+Administrators investigate, request responses, escalate and record justified final
+decisions, with version checks, immutable history and transactional audit events.
+Booking complaints without an assigned worker remain platform cases with no
+invented respondent. F8.1 account/task Reports remain separate and fully available.
+
+The existing light admin/member layouts now include My Disputes, the admin queue,
+real case KPIs and recent outcomes. Decisions do not execute refunds or alter
+original work. Back up before the additive four-table migration, then run
+`php artisan migrate`. See [F8.2 rules, routes, evidence security and QA](docs/DISPUTES.md).
