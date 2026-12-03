@@ -12,6 +12,7 @@ use App\Features\Payments\PaymentService;
 use App\Features\Payments\SettlementMath;
 use App\Features\ProviderBidding\BidService;
 use App\Features\Refunds\RefundService;
+use App\Features\TaskProgress\TaskProgressService;
 use App\Models\AdminAuditLog;
 use App\Models\CommissionSettlement;
 use App\Models\FinancialLedgerEntry;
@@ -34,12 +35,13 @@ class MiniPayPaymentTest extends TestCase
 
     private function obligation(string $amount = '12000.00', ?User $customer = null, int $rate = 1000, int $policyId = 1): Payment
     {
-        $a = $this->ready('completed');
+        $a = $this->ready('completion_submitted', $amount);
         $a->acceptedBid->forceFill(['amount' => $amount, 'commission_bps' => $rate, 'commission_policy_id' => $policyId])->save();
         $a->forceFill(['commission_bps' => $rate, 'commission_policy_id' => $policyId])->save();
         if ($customer) {
             $a->post->forceFill(['customer_id' => $customer->id])->save();
         }
+        app(TaskProgressService::class)->perform($a->fresh()->post->customer, $a->id, 'confirmCompletion', 2);
 
         return app(PaymentService::class)->initiate($a->fresh()->post->customer, $a->id);
     }

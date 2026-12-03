@@ -9,6 +9,11 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class TaskAssignment extends Model
 {
+    public function commissionObligation(): HasOne
+    {
+        return $this->hasOne(ProviderCommissionObligation::class);
+    }
+
     public function payment(): HasOne
     {
         return $this->hasOne(Payment::class);

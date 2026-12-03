@@ -4,8 +4,10 @@ namespace App\Features\AdminDisputes;
 
 use App\Features\AdminManagement\ManagementService;
 use App\Features\Disputes\DisputeService;
+use App\Features\ProviderCommission\CommissionService;
 use App\Models\Dispute;
 use App\Models\DisputeMessage;
+use App\Models\TaskAssignment;
 use App\Models\User;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\ValidationException;
@@ -15,7 +17,11 @@ class AdminDisputeService
     public function act(User $admin, int $id, string $action, array $data): void
     {
         ManagementService::authorize($admin);
-        ManagementService::transaction(function () use ($admin, $id, $action, $data) {
+        $reference = Dispute::findOrFail($id);
+        ManagementService::transaction(function () use ($admin, $id, $action, $data, $reference) {
+            if ($reference->task_assignment_id) {
+                TaskAssignment::lockForUpdate()->findOrFail($reference->task_assignment_id);
+            }
             $dispute = Dispute::lockForUpdate()->findOrFail($id);
             Gate::forUser($admin)->authorize(in_array($action, ['resolve', 'dismiss', 'escalate'], true) ? $action : 'investigate', $dispute);
             DisputeService::expectVersion($dispute, (int) $data['expected_version']);
@@ -57,6 +63,9 @@ class AdminDisputeService
             $event = 'dispute_'.str_replace('-', '_', $action);
             DisputeService::history($dispute, $admin, $event, $before, $dispute->status, $summary);
             ManagementService::audit($admin, $event, 'dispute', $id, $before, $dispute->status, $summary);
+            if ($dispute->task_assignment_id) {
+                CommissionService::refresh($dispute->task_assignment_id, $admin, $event);
+            }
         });
     }
 }

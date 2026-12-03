@@ -17,7 +17,7 @@ class EarningsController
             $query->whereIn('id', CashMonitoring::awaitingProvider($request->user()->id)->select('task_assignment_id'));
         }
 
-        return view('features.provider-earnings.index', ['assignments' => $query->with(['post', 'acceptedBid', 'payment.payout', 'payment.commissionSettlement'])->latest('id')->paginate(15)->withQueryString(), 'activePage' => 'earnings', 'pageLabel' => 'Simulated earnings', 'feature' => 'payments']);
+        return view('features.provider-earnings.index', ['assignments' => $query->with(['post', 'acceptedBid', 'payment.payout', 'payment.commissionSettlement', 'commissionObligation'])->latest('id')->paginate(15)->withQueryString(), 'activePage' => 'earnings', 'pageLabel' => 'Simulated earnings', 'feature' => 'payments']);
     }
 
     public function show(Request $request, Payment $payment)

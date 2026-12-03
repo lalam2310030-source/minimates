@@ -11,9 +11,9 @@ trait ProgressFixtures
 {
     use AssignmentFixtures;
 
-    private function ready(string $state = 'acknowledged'): TaskAssignment
+    private function ready(string $state = 'acknowledged', string $amount = '950.25'): TaskAssignment
     {
-        $assignment = $this->assignment();
+        $assignment = $this->assignment(null, 'Repair kitchen plumbing', $amount);
         if ($state === 'selected') {
             return $assignment;
         }

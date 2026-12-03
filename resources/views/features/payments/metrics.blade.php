@@ -3,3 +3,5 @@
 <div><dt>{{ $label }}</dt><dd>{{ in_array($key,['pending','failed','refund_pending','refund_approved'],true)?number_format($financialStats[$key]):\App\Features\Payments\Money::displayCents($financialStats[$key]) }}</dd></div>@endforeach</dl>
 </section>
 @include('features.admin-finance.cash-overview')
+
+<section class="admin-panel admin-detail"><h2>Provider Commission Management</h2><p>Mandatory commission settlement and financial closure are tracked independently of work completion.</p><a href="{{ route('admin.commissions.index') }}">All obligations</a> &middot; <a href="{{ route('admin.commission-wallet') }}">Simulated Commission Wallet / Ledger</a> &middot; <a href="{{ route('admin.unsettled-assignments') }}">Unsettled completed assignments</a></section>

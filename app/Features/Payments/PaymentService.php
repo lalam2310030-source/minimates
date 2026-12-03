@@ -4,6 +4,7 @@ namespace App\Features\Payments;
 
 use App\Features\AdminManagement\ManagementService;
 use App\Features\PaymentOffers\OfferService;
+use App\Features\ProviderCommission\CommissionService;
 use App\Models\Payment;
 use App\Models\PaymentOffer;
 use App\Models\PaymentOfferRedemption;
@@ -26,6 +27,8 @@ class PaymentService
             FinanceLocks::validate($assignment);
             $existing = Payment::where('task_assignment_id', $assignmentId)->lockForUpdate()->first();
             if ($existing) {
+                CommissionService::syncLocked($assignment, $identity);
+
                 return $existing;
             }
             $payment = new Payment;
@@ -35,6 +38,7 @@ class PaymentService
                 'commission_amount' => Money::decimal(SettlementMath::rate(Money::cents($assignment->acceptedBid->amount), $assignment->commission_bps ?? 0)),
                 'provider_net_entitlement' => Money::decimal(Money::cents($assignment->acceptedBid->amount) - SettlementMath::rate(Money::cents($assignment->acceptedBid->amount), $assignment->commission_bps ?? 0)),
                 'customer_discount_amount' => '0.00', 'customer_payable_amount' => $assignment->acceptedBid->amount])->save();
+            CommissionService::syncLocked($assignment, $identity, 'customer_payment_requested');
 
             return $payment;
         });
@@ -84,6 +88,7 @@ class PaymentService
                     'gross_amount' => $payment->amount, 'platform_fee' => Money::decimal(SettlementMath::commission($payment)), 'payout_amount' => Money::decimal(SettlementMath::net($payment)), 'status' => SettlementMath::net($payment) === 0 ? 'cancelled' : 'pending'])->save();
             }
             $payment->save();
+            CommissionService::refresh($payment->task_assignment_id, $identity, 'customer_payment_attempt_recorded');
 
             return $transaction;
         });

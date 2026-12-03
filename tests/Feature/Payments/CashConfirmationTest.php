@@ -8,6 +8,7 @@ use App\Features\PaymentMethods\CashMonitoring;
 use App\Features\PaymentMethods\CashReviewService;
 use App\Features\PaymentMethods\CashService;
 use App\Features\Payments\PaymentService;
+use App\Features\TaskProgress\TaskProgressService;
 use App\Models\CashPaymentConfirmation;
 use App\Models\DisputeStatusHistory;
 use App\Models\Payment;
@@ -22,9 +23,10 @@ class CashConfirmationTest extends TestCase
 
     private function pendingCash(bool $customerAcknowledged = true): Payment
     {
-        $a = $this->ready('completed');
+        $a = $this->ready('completion_submitted');
         $a->acceptedBid->forceFill(['commission_bps' => 1000, 'commission_policy_id' => 1])->save();
         $a->forceFill(['commission_bps' => 1000, 'commission_policy_id' => 1])->save();
+        app(TaskProgressService::class)->perform($a->post->customer, $a->id, 'confirmCompletion', 2);
         $p = app(PaymentService::class)->initiate($a->post->customer, $a->id);
         app(CashService::class)->arrange($p->customer, $p->id);
         if ($customerAcknowledged) {

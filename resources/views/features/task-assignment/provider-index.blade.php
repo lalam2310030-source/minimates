@@ -18,6 +18,7 @@
             <dl class="assignment-facts"><div><dt>Agreed offer</dt><dd>BDT {{ number_format($assignment->acceptedBid->amount, 2) }}</dd></div><div><dt>Preferred service date</dt><dd>{{ $assignment->post->preferred_date->format('d M Y') }}</dd></div><div><dt>Selected</dt><dd>{{ $assignment->selected_at->format('d M Y, g:i a') }} (Bangladesh)</dd></div></dl>
             <a class="button button-outline" href="{{ route('provider.assignments.show', $assignment->id) }}">View Details</a>
             <a class="button button-outline" href="{{ route('provider.task-progress.show', $assignment->id) }}">Task Progress</a>
+            @include('features.provider-commission.assignment-status')
         </article>
     @empty<div class="provider-empty"><h2>No assignments found.</h2><p>Assignments appear here after a customer selects your bid. Try adjusting your filters.</p><a href="{{ route('provider.tasks.index') }}">Find available tasks</a></div>@endforelse</div>
     @include('features.provider.pagination', ['paginator' => $assignments])
