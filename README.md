@@ -193,3 +193,7 @@ Providers see agreed fees/net and settlement status. Refunds reconcile actual
 customer payable, promotion cost and provider entitlement. Legacy agreements remain.
 **Simulation Only:** no funds, credentials or stored wallet. Back up before the
 additive migration. See [F8.3.1 report](docs/MINIPAY.md).
+
+Cash confirmations are visible directly on the Provider Dashboard; admin finance
+links Cash Payment Monitoring with conflicting-claim cases and decision history.
+See [cash confirmation workflow](docs/CASH_CONFIRMATIONS.md).

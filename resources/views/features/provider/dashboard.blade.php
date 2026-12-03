@@ -5,9 +5,16 @@
     <div><span class="eyebrow">YOUR NEXT OPPORTUNITY</span><h1>Welcome, {{ explode(' ', auth()->user()->name)[0] }}.</h1><p>A little skill. A big difference. Find the work that fits you.</p></div>
     <a class="button button-primary" href="{{ route('provider.tasks.index') }}">Find tasks <span aria-hidden="true">↗</span></a>
 </section>
+<section aria-labelledby="cash-confirmations"><div class="provider-section-heading"><h2 id="cash-confirmations">Cash Payments Awaiting Confirmation</h2><a href="{{ route('provider.earnings.index',['cash'=>'awaiting']) }}">View all ({{ $cashAwaitingCount }})</a></div>
+<p>Review the customer's statement and independently confirm receipt or dispute the claimed handover. MiniMates cannot verify physical cash.</p>
+@forelse($cashPayments as $cashPayment)
+@php($customerPosition=$cashPayment->cashConfirmations->firstWhere('party','customer'))
+<article class="provider-panel"><h3>{{ $cashPayment->assignment->post->title }}</h3><p>Customer: {{ $cashPayment->customer->name }}</p><p>Agreed amount: {{ \App\Features\Payments\Money::format($cashPayment->amount) }}</p><p>Customer acknowledgement: {{ $customerPosition?->position ?? 'Not yet recorded' }} @if($customerPosition) &middot; {{ $customerPosition->created_at->format('d M Y, H:i') }} @endif</p><a class="button button-primary" href="{{ route('provider.earnings.show',$cashPayment->id) }}">Review / Confirm Cash Receipt</a> <a class="button button-outline" href="{{ route('provider.assignments.show',$cashPayment->task_assignment_id) }}">View Assignment</a></article>
+@empty<div class="provider-empty"><p>No cash payments need your confirmation.</p></div>@endforelse</section>
 <section class="provider-stats" aria-label="Dashboard statistics">
     @foreach($stats as $label => $value)<article class="provider-stat"><span>{{ $label }}</span><strong>{{ number_format($value) }}</strong></article>@endforeach
 </section>
+
 <section class="provider-profile-callout">
     <div><span class="eyebrow">YOUR PROFESSIONAL PROFILE</span><h2>{{ $profile ? $profile->headline : 'Let your experience speak.' }}</h2><p>{{ $profile ? $profile->service_area.' · '.$profile->years_experience.' years of experience' : 'Add your skills, experience and service area to build your professional profile.' }}</p></div>
     <a class="button button-outline" href="{{ route('provider.profile.edit') }}">{{ $profile ? 'Update profile' : 'Create profile' }}</a>

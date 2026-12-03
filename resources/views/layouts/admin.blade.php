@@ -18,7 +18,7 @@
                 @php($active = $key === 'home' ? request()->routeIs('admin.home', 'admin.dashboard') : request()->routeIs('admin.'.explode('.', $key)[0].'.*'))
                 <a href="{{ route('admin.'.$key) }}" @if($active) aria-current="page" @endif>{!! mmIcon($icon) !!}{{ $label }}</a>
             @endforeach
-            @foreach(['minipay'=>'MiniPay', 'minipay.offers'=>'Payment offers', 'commission'=>'Commission settings', 'cash-payments'=>'Cash monitoring', 'commission-settlements'=>'Commission settlements'] as $key=>$label)
+            @foreach(['minipay'=>'MiniPay', 'minipay.offers'=>'Payment offers', 'commission'=>'Commission settings', 'cash-payments'=>'Cash Payment Monitoring', 'commission-settlements'=>'Commission settlements'] as $key=>$label)
             <a href="{{ route('admin.finance.'.$key) }}" @if(request()->routeIs('admin.finance.'.$key)) aria-current="page" @endif>{!! mmIcon('calendar') !!}{{ $label }}</a>
             @endforeach
         </nav>

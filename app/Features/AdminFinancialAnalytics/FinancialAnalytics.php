@@ -2,6 +2,7 @@
 
 namespace App\Features\AdminFinancialAnalytics;
 
+use App\Features\PaymentMethods\CashMonitoring;
 use App\Models\CommissionSettlement;
 use App\Models\Payment;
 use App\Models\PaymentTransaction;
@@ -45,6 +46,7 @@ class FinancialAnalytics
             'commission' => $commission, 'commission_receivable' => $cashCommission, 'commission_settled' => $settled, 'commission_collected_simulated' => $commission - $cashCommission,
             'cash_return_total' => self::total(RefundTransaction::whereHas('payment', fn ($q) => $q->where('payment_method', 'cash')), 'amount'),
             'promotion_cost' => self::total(clone $recognized, 'customer_discount_amount') - self::total(clone $recognized, 'promotion_reversed'),
-            'cash_acknowledged' => self::total(Payment::where('payment_method', 'cash')->whereNotNull('paid_at'), 'amount'), 'method_commission' => $methods];
+            'cash_acknowledged' => self::total(Payment::where('payment_method', 'cash')->whereNotNull('paid_at'), 'amount'), 'method_commission' => $methods,
+            'cash_monitoring' => CashMonitoring::counts()];
     }
 }

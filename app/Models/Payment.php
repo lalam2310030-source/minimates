@@ -40,6 +40,11 @@ class Payment extends Model
         return $this->hasOne(CommissionSettlement::class);
     }
 
+    public function cashReconciliations(): HasMany
+    {
+        return $this->hasMany(CashReconciliation::class);
+    }
+
     public function customer(): BelongsTo
     {
         return $this->belongsTo(User::class, 'customer_id');

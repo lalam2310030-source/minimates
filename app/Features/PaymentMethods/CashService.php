@@ -79,6 +79,9 @@ class CashService
             }
             $confirmation = new CashPaymentConfirmation;
             $confirmation->forceFill(['payment_id' => $id, 'refund_request_id' => $refundId, 'scope' => $scope, 'party' => $party, 'actor_id' => $actor->id, 'position' => $data['position'], 'idempotency_key' => $key])->save();
+            if ($data['position'] === 'disputed') {
+                CashReviewService::open($payment, $actor, $refundId);
+            }
             if (! $refundId && self::confirmed($payment)) {
                 self::complete($payment);
             }
@@ -118,6 +121,7 @@ class CashService
                 self::complete($payment);
             }
             ManagementService::audit($admin, 'cash_reconciled', 'payment', $id, $before, $payment->status, $data['reason']);
+            CashReviewService::recordDecision($payment, $admin, $refundId, $data['reason']);
         });
     }
 

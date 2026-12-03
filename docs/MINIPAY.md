@@ -386,3 +386,10 @@ Created files:
 - `tests/Browser/minipay.cjs`
 - `tests/Feature/Payments/MiniPayPaymentTest.php`
 - `tools/minipay-qa.php`
+
+## Cash confirmation discoverability and review follow-up
+
+Provider dashboard now has a prominent cash confirmation queue. Admin cash
+monitoring has independent statement filters, automatic service-case review for
+disputed claims and historical reconciliation decisions. See
+[repair workflow and verification](CASH_CONFIRMATIONS.md).

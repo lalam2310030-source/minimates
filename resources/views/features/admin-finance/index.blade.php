@@ -3,7 +3,7 @@
 @section('content')
 <div class="finance-workspace">@include('features.payments.notice')
 <nav class="management-tabs" aria-label="Financial configuration">@foreach(['minipay'=>'MiniPay','minipay.offers'=>'Offers','commission'=>'Commission','cash-payments'=>'Cash monitoring','commission-settlements'=>'Settlements'] as $key=>$label)<a href="{{ route('admin.finance.'.$key) }}">{{ $label }}</a> @endforeach</nav>
-@include('features.payments.metrics')
+@if($section==='cash-payments') @include('features.admin-finance.cash-overview') @else @include('features.payments.metrics') @endif
 @if($section==='commission')
 <section class="admin-panel"><h2>Future proposal commission</h2><p>Current policy #{{ $policy->id }}: {{ \App\Features\Payments\Money::decimal($policy->rate_bps) }}%. The initial 10% is a demonstration assumption. New proposals snapshot the displayed policy; existing proposals, assignments and payments retain their terms. No retroactive changes.</p>
 <form method="post" action="{{ route('admin.commission.update') }}" class="management-form">@csrf @method('PATCH')<input type="hidden" name="expected_version" value="{{ $policy->id }}"><label>New rate (%)<input name="rate" inputmode="decimal" required pattern="[0-9]{1,3}(\.[0-9]{1,2})?" value="{{ \App\Features\Payments\Money::decimal($policy->rate_bps) }}"></label><label>Reason<textarea name="reason" minlength="20" maxlength="2000" required></textarea></label><label><input type="checkbox" name="confirmed" value="1" required> Apply to future provider proposals only.</label><button class="admin-button" type="submit">Create commission policy</button></form></section>
@@ -17,6 +17,8 @@
 <section class="admin-panel"><h2>Successful redemption history</h2>@forelse($redemptions as $redemption)<p>Offer #{{ $redemption->offer_id }} &middot; <a href="{{ route('admin.payments.show',$redemption->payment_id) }}">Payment #{{ $redemption->payment_id }}</a> &middot; Customer #{{ $redemption->customer_id }} &middot; {{ \App\Features\Payments\Money::format($redemption->discount_amount) }} &middot; {{ $redemption->created_at->format('d M Y, H:i') }}</p>@empty<p>No offers redeemed.</p>@endforelse @include('features.admin-dashboard.pagination',['paginator'=>$redemptions,'label'=>'Redemption pages'])</section>
 @elseif($section==='commission-settlements')
 <section class="admin-panel"><h2>Commission settlement records</h2><p>These are simulated acknowledgements only. Cash handover does not collect platform commission. Record an eligible outstanding amount from its payment detail page.</p>@forelse($settlements as $item)<p>{{ $item->reference }} &middot; <a href="{{ route('admin.payments.show',$item->payment_id) }}">Payment #{{ $item->payment_id }}</a> &middot; {{ \App\Features\Payments\Money::format($item->amount) }} &middot; Simulation Only &middot; {{ $item->created_at->format('d M Y, H:i') }}</p><p>{{ $item->reason }}</p>@empty<p>No simulated commission settlements.</p>@endforelse @include('features.admin-dashboard.pagination',['paginator'=>$settlements,'label'=>'Commission settlement pages'])</section>
+@elseif($section==='cash-payments')
+@include('features.admin-finance.cash-monitoring')
 @else
 <section class="admin-panel"><h2>{{ $section==='cash-payments'?'Claimed cash arrangements':'MiniPay payments' }}</h2>@include('features.payments.table',['admin'=>true])</section>
 @endif
