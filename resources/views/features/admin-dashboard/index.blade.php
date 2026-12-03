@@ -1,0 +1,9 @@
+@extends('layouts.admin')
+@section('title', 'Platform overview')
+@section('intro', 'People, requests, and work in progress. All in one place.')
+@section('content')
+<section class="admin-welcome"><div><span class="admin-eyebrow">YOUR COMMUNITY AT A GLANCE</span><h2>Good services start with<br>a well cared for community.</h2><p>Welcome, {{ auth()->user()->name }}. Here is the latest across MiniMates.</p><a class="admin-button" href="{{ route('admin.analytics.index') }}">Explore analytics &rarr;</a></div><div class="admin-welcome-mark" aria-hidden="true">{!! mmIcon('home') !!}<span>LOCAL CARE,<br>CONNECTED.</span></div></section>
+<section class="admin-kpis" aria-label="Platform statistics">@foreach($stats as $label => $count)<article class="admin-kpi"><span>{{ $label }}</span><strong>{{ number_format($count) }}</strong><small>Live database count @if($label === 'Completed tasks') · customer confirmed @endif</small></article>@endforeach</section>
+<section class="admin-panel"><div class="admin-panel-heading"><div><span class="admin-eyebrow">LATEST RECORDS</span><h2>Community activity</h2></div><span class="admin-pill">Most recent 15</span></div><ul class="admin-activity">@forelse($activity as $item)<li><span class="admin-activity-icon">{!! mmIcon('clock') !!}</span><div><strong>{{ $item['label'] }}</strong><a href="{{ $item['url'] }}">{{ $item['description'] }}</a></div><time datetime="{{ $item['at']->toIso8601String() }}">{{ $item['at']->format('d M Y, H:i') }}</time></li>@empty<li class="admin-empty">No activity yet. New community records will appear here.</li>@endforelse</ul></section>
+<p class="admin-note">Submitted bids retain their original status after selection. Assignments identify the selected offer. Agreed amounts represent service agreements; payment and revenue tracking are unavailable.</p>
+@endsection

@@ -33,7 +33,7 @@ class AdminAuthenticationTest extends TestCase
         $this->assertAuthenticatedAs($admin);
         $this->assertNotSame($oldId, $session->getId());
         $this->assertNotSame($oldToken, $session->token());
-        $this->get(route('admin.home'))->assertOk()->assertSee($admin->name)->assertSee('Full platform management arrives in F8.')
+        $this->get(route('admin.home'))->assertOk()->assertSee($admin->name)->assertSee('Platform overview')
             ->assertHeader('Cache-Control', 'no-store, private');
     }
 

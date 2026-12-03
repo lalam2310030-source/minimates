@@ -124,5 +124,18 @@ running, press Ctrl+C and rerun the command to use the corrected secure reader.
 The existing users table and Laravel session guard are shared by all three roles.
 The applied role migration already supports admin, so F7 needs no new migration.
 Admins reach `/admin`; customer/provider routes keep their existing restrictions.
-Admin Home is an authenticated entry page; full management remains planned for F8.
+Admin Home now opens the F8 monitoring dashboard described below.
 See [F7 setup, security, routes and verification](docs/ADMIN_AUTH.md).
+
+## F8 admin dashboard and platform monitoring
+
+Open [the dashboard](http://localhost:8080/minimates/admin) after F7 login.
+Administrators can inspect live statistics, customers, providers, bookings, posts,
+bids, assignments, F6 progress/corrections, analytics and audit logs. Search,
+filters and pagination run on the server. Management is read-only; suspension,
+deletion, role changes and administrative completion overrides are deferred.
+
+F8 adds an audit foundation and monitoring indexes through two additive migrations.
+Back up before `php artisan migrate`. Run `php artisan test --filter=Admin` and
+`composer check`. See [F8 files, routes, migrations and verified scenarios](docs/ADMIN_DASHBOARD.md)
+and [branch integration](docs/GITHUB_BRANCHING_PLAN.md).

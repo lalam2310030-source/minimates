@@ -221,3 +221,14 @@ F4 selection summary and accepted proposal views link to this workflow.
 - `tests/Feature/AdminAuth/`: authentication, authorization, provisioning and privilege-escalation tests.
 - `tests/Browser/admin-auth.cjs`, `tools/admin-auth-qa.php`: isolated MariaDB provisioning and real-browser regression/security checks.
 - `docs/ADMIN_AUTH.md`: installation, route map, role boundaries, verification and F8 scope.
+
+## F8 admin dashboard
+
+- `app/Features/Admin{Dashboard,Users,Bookings,Tasks,Assignments,Analytics}/`: controllers/filters.
+- `app/Models/AdminAuditLog.php`: guarded audit model and actor relationship.
+- `resources/views/layouts/admin.blade.php`, `resources/views/features/admin-*/`: responsive views/components.
+- `public/assets/{css,js}/features/admin-dashboard/`: shared styles/mobile navigation.
+- `database/migrations/2026_12_03_*`: audit table/monitoring indexes.
+- `tests/Feature/AdminDashboard/`, `tests/Browser/admin-dashboard.cjs`: automated/browser verification.
+- `tools/admin-dashboard-qa.php`: isolated MariaDB QA and backup/migration checks.
+- `docs/ADMIN_DASHBOARD.md`: complete file map, route list, data semantics and results.

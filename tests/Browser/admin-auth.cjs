@@ -99,7 +99,7 @@ const path = require('node:path');
     await call('Emulation.setScriptExecutionDisabled', { value: true });
     await login('admin');
     await responsive('admin-home-no-js');
-    assert.ok(await evaluate(`document.body.textContent.includes('Administrator F7 QA') && document.body.textContent.includes('Full platform management arrives in F8.')`));
+    assert.ok(await evaluate(`document.body.textContent.includes('Administrator F7 QA') && document.body.textContent.includes('Platform overview')`));
     assert.equal(await status(base + '/customer/dashboard'), 403);
     assert.equal(await status(base + '/provider/dashboard'), 403);
     const cookies = (await call('Network.getCookies', { urls: [base] })).cookies;
