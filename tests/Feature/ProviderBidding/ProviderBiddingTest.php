@@ -5,6 +5,7 @@ namespace Tests\Feature\ProviderBidding;
 use App\Features\ProviderBidding\BidService;
 use App\Models\Bid;
 use App\Models\BiddingPost;
+use App\Models\PlatformCommissionSetting;
 use App\Models\User;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -36,7 +37,7 @@ class ProviderBiddingTest extends TestCase
 
     private function input(array $overrides = []): array
     {
-        return array_replace(['amount' => '1250.50', 'message' => 'I will bring the tools and repair your kitchen plumbing.'], $overrides);
+        return array_replace(['commission_policy_id' => PlatformCommissionSetting::latest('id')->value('id'), 'amount' => '1250.50', 'message' => 'I will bring the tools and repair your kitchen plumbing.'], $overrides);
     }
 
     private function submit(User $provider, BiddingPost $task, array $overrides = []): Bid

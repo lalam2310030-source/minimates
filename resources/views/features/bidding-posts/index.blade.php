@@ -123,7 +123,7 @@ How it works: Renders create/edit fields, owned post history and eligible close/
 </div>
                         </dl>
                         <a class="button button-outline button-small" href="{{ route('bidding-posts.show', $post['id']) }}">View received proposals</a>
-                        @if($post['selection'])<p>Selected provider: {{ $post['selection']->provider->name }} <a href="{{ route('customer.bids.selection', $post['id']) }}">View accepted selection</a></p>@endif
+                        @if($post['selection'])@include('features.provider-commission.assignment-status',['assignment'=>$post['selection']])<p>Selected provider: {{ $post['selection']->provider->name }} <a href="{{ route('customer.bids.selection', $post['id']) }}">View accepted selection</a></p>@endif
                         <?php if ($post['status'] === 'open' && !$post['selection']): ?>
                             <div class="bidding-actions">
                                 <?php if (!$expired && (int) $post['bid_count'] === 0): ?>

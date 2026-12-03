@@ -15,7 +15,7 @@
         <button class="menu-toggle workspace-menu-toggle" type="button" aria-expanded="false" aria-controls="workspace-menu" data-menu-toggle>Menu</button>
         <span class="sidebar-label">PROVIDER WORKSPACE</span>
         <nav class="sidebar-nav" id="workspace-menu" aria-label="Provider navigation">
-            @foreach(['dashboard' => ['provider.dashboard', 'Overview'], 'tasks' => ['provider.tasks.index', 'Find tasks'], 'bids' => ['provider.bids.index', 'My bids'], 'profile' => ['provider.profile.edit', 'Professional profile']] as $key => [$routeName, $label])
+            @foreach(['dashboard' => ['provider.dashboard', 'Overview'], 'tasks' => ['provider.tasks.index', 'Find tasks'], 'bids' => ['provider.bids.index', 'My bids'], 'assignments' => ['provider.assignments.index', 'My Assignments'], 'profile' => ['provider.profile.edit', 'Professional profile'], 'verification' => ['provider.verification.index', 'Verification'], 'reports' => ['reports.index', 'My reports'], 'disputes' => ['disputes.index', 'My Disputes'], 'commissions' => ['provider.commissions.index', 'Pay Commission / History'], 'earnings' => ['provider.earnings.index', 'Earnings / Cash'], 'payouts' => ['provider.payouts.index', 'Simulated payouts']] as $key => [$routeName, $label])
                 <a class="sidebar-link {{ $activePage === $key ? 'is-active' : '' }}" href="{{ route($routeName) }}" @if($activePage === $key) aria-current="page" @endif>{{ $label }}</a>
             @endforeach
             <a class="sidebar-link" href="{{ route('home') }}">Back to home</a>
