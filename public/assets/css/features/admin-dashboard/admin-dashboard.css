@@ -178,6 +178,10 @@
   margin-bottom:26px;
   overflow:hidden
 }
+.admin-welcome > :first-child {
+  flex:1;
+  min-width:0
+}
 .admin-welcome h2 {
   font-family:var(--font-heading);
   font-size:36px;
@@ -194,20 +198,22 @@
 .admin-welcome-mark {
   display:grid;
   align-content:center;
+  align-self:center;
   justify-items:center;
-  min-width:160px;
-  gap:18px;
+  flex:0 0 128px;
+  width:128px;
+  gap:12px;
   color:#6b7b5c;
-  font-size:11px;
+  font-size:10px;
   line-height:1.6;
-  letter-spacing:3px;
-  text-align:center;
-  transform:rotate(-6deg)
+  letter-spacing:2px;
+  text-align:center
 }
 .admin-welcome-mark .ui-icon {
-  height:90px;
-  width:90px;
-  stroke-width:.7
+  display:block;
+  height:64px;
+  width:64px;
+  stroke-width:1.2
 }
 .admin-button,.admin-menu {
   display:inline-flex;
@@ -598,7 +604,8 @@
   padding:28px
 }
 .admin-welcome-mark {
-  min-width:110px
+  flex-basis:104px;
+  width:104px
 }
 .admin-facts {
   grid-template-columns:repeat(2,minmax(0,1fr))
