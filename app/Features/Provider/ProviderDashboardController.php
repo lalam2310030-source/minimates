@@ -5,6 +5,7 @@ namespace App\Features\Provider;
 use App\Features\PaymentMethods\CashMonitoring;
 use App\Models\BiddingPost;
 use App\Models\Dispute;
+use App\Models\ProviderCommissionObligation;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 
@@ -28,11 +29,12 @@ class ProviderDashboardController
         ];
 
         return view('features.provider.dashboard', [
+            'commissionRecords' => ProviderCommissionObligation::where('provider_id', $user->id)->where('financial_status', '!=', 'financially_closed')->with('assignment.post', 'assignment.commissionObligation')->oldest('id')->limit(5)->get(),
             'cashPayments' => CashMonitoring::awaitingProvider($user->id)->with(['customer:id,name', 'assignment.post', 'cashConfirmations' => fn ($q) => $q->where('scope', 'handover')])->oldest('id')->limit(5)->get(),
             'cashAwaitingCount' => CashMonitoring::awaitingProvider($user->id)->count(),
             'recentDisputes' => Dispute::forParticipant($user)->latest('updated_at')->latest('id')->limit(5)->get(),
             'stats' => $stats, 'profile' => $user->providerProfile,
-            'recentAssignments' => $user->selections()->with('post.customer:id,name,account_type', 'acceptedBid', 'provider:id,name,account_type')->latest('selected_at')->latest('id')->limit(3)->get(),
+            'recentAssignments' => $user->selections()->with('post.customer:id,name,account_type', 'acceptedBid', 'provider:id,name,account_type', 'commissionObligation')->latest('selected_at')->latest('id')->limit(3)->get(),
             'feature' => 'task-assignment',
             'tasks' => BiddingPost::available()->latest('created_at')->latest('id')->limit(4)->get(),
             'recentBids' => $user->bids()->with('post.selection')->latest('created_at')->latest('id')->limit(3)->get(),

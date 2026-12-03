@@ -7,6 +7,7 @@ use App\Features\Payments\FinanceLocks;
 use App\Features\Payments\LedgerService;
 use App\Features\Payments\Money;
 use App\Features\Payments\SettlementMath;
+use App\Features\ProviderCommission\CommissionService;
 use App\Models\CashPaymentConfirmation;
 use App\Models\CashReconciliation;
 use App\Models\CommissionSettlement;
@@ -34,6 +35,7 @@ class CashService
                 throw ValidationException::withMessages(['payment' => 'This obligation cannot start another payment arrangement.']);
             }
             $payment->forceFill(['payment_method' => 'cash', 'status' => 'pending_cash_confirmation'])->save();
+            CommissionService::refresh($payment->task_assignment_id, $actor, 'cash_arrangement_recorded');
         });
     }
 
@@ -85,6 +87,7 @@ class CashService
             if (! $refundId && self::confirmed($payment)) {
                 self::complete($payment);
             }
+            CommissionService::refresh($payment->task_assignment_id, $actor, 'cash_statement_recorded');
         });
     }
 
@@ -122,6 +125,7 @@ class CashService
             }
             ManagementService::audit($admin, 'cash_reconciled', 'payment', $id, $before, $payment->status, $data['reason']);
             CashReviewService::recordDecision($payment, $admin, $refundId, $data['reason']);
+            CommissionService::refresh($payment->task_assignment_id, $admin, 'cash_reconciliation_recorded');
         });
     }
 
@@ -135,7 +139,7 @@ class CashService
             ManagementService::expect($payment->status, $data['expected_status']);
             if ($payment->payment_method !== 'cash' || ! in_array($payment->status, ['cash_acknowledged', 'partially_refunded'], true)
                 || $payment->commissionSettlement()->lockForUpdate()->first() || $payment->refunds()->whereIn('status', ['submitted', 'under_review', 'approved'])->lockForUpdate()->first()
-                || Dispute::where('task_assignment_id', $payment->task_assignment_id)->whereNotIn('status', ['resolved', 'dismissed'])->lockForUpdate()->first()
+                || Dispute::where('task_assignment_id', $payment->task_assignment_id)->holdingSettlement()->lockForUpdate()->first()
                 || ! $provider->isActive()) {
                 throw ValidationException::withMessages(['commission' => 'Commission settlement is blocked by state, hold, account or previous settlement.']);
             }
@@ -147,6 +151,7 @@ class CashService
             $settlement->forceFill(['payment_id' => $id, 'reference' => 'SIM-COM-'.Str::ulid(), 'amount' => Money::decimal($amount), 'admin_id' => $admin->id, 'reason' => $data['reason']])->save();
             LedgerService::legs($payment, $settlement->reference, 'commission_settlement_id', $settlement->id, ['simulated_cash' => $amount], ['commission_receivable' => $amount]);
             ManagementService::audit($admin, 'commission_settled_simulated', 'payment', $id, 'outstanding', 'simulated_settled', $data['reason']);
+            CommissionService::refresh($payment->task_assignment_id, $admin, 'admin_simulated_settlement_recorded');
         });
     }
 }

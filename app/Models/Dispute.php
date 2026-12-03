@@ -39,6 +39,18 @@ class Dispute extends Model
         return $query->where(fn ($q) => $q->where('complainant_id', $user->id)->orWhere('respondent_id', $user->id));
     }
 
+    public function scopeHoldingSettlement(Builder $query): Builder
+    {
+        return $query->where(fn ($cases) => $cases->whereNotIn('status', ['resolved', 'dismissed'])
+            ->orWhere(fn ($review) => $review->where('status', 'resolved')->where('resolution_type', 'manual_financial_review')
+                ->whereDoesntHave('financialReviews', fn ($refund) => $refund->whereIn('status', ['processed', 'rejected']))));
+    }
+
+    public function financialReviews(): HasMany
+    {
+        return $this->hasMany(RefundRequest::class, 'dispute_id');
+    }
+
     public function complainant(): BelongsTo
     {
         return $this->belongsTo(User::class, 'complainant_id');

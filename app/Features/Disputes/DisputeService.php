@@ -3,6 +3,7 @@
 namespace App\Features\Disputes;
 
 use App\Features\AdminManagement\ManagementService;
+use App\Features\ProviderCommission\CommissionService;
 use App\Models\Dispute;
 use App\Models\DisputeEvidence;
 use App\Models\DisputeMessage;
@@ -36,6 +37,9 @@ class DisputeService
                 self::history($dispute, $identity, 'case_submitted', null, 'submitted', 'Service complaint submitted.');
                 if ($file) {
                     $this->saveEvidence($dispute, $identity, $file, $path);
+                }
+                if ($context['task_assignment_id']) {
+                    CommissionService::refresh($context['task_assignment_id'], $identity, 'financial_dispute_opened');
                 }
 
                 return $dispute;

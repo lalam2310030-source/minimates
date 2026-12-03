@@ -197,3 +197,18 @@ additive migration. See [F8.3.1 report](docs/MINIPAY.md).
 Cash confirmations are visible directly on the Provider Dashboard; admin finance
 links Cash Payment Monitoring with conflicting-claim cases and decision history.
 See [cash confirmation workflow](docs/CASH_CONFIRMATIONS.md).
+
+## F8.3.2 mandatory provider commission settlement
+
+Customer-confirmed work now has a separate commission obligation and financial
+closure state. Cash leaves commission due; the assigned provider initiates Digital
+Payment or Card simulation, then records a separate simulator result. Electronic
+customer payments retain the agreed fee through withholding, so the provider is
+never charged again. Final closure also checks customer payment, refunds, disputes
+and any required provider payout. Original F6 completion timestamps remain intact.
+
+Provider commissions/history and the admin simulated commission wallet expose
+stored attempts, exact amounts, ledger entries and closure history. All balances
+are **Simulation Only**. Customer Cash/Digital/Card/MiniPay remain available.
+Back up before the additive migration, then run `php artisan migrate` and
+`php artisan commissions:sync`. See [F8.3.2 policy, deployment and verification](docs/PROVIDER_COMMISSION.md).

@@ -21,8 +21,7 @@ trait FinanceFixtures
 
     private function paid(string $amount = '950.25'): Payment
     {
-        $a = $this->ready('completed');
-        $a->acceptedBid->forceFill(['amount' => $amount])->save();
+        $a = $this->ready('completed', $amount);
         $payment = app(PaymentService::class)->initiate($a->post->customer, $a->id);
         app(PaymentService::class)->attempt($a->post->customer, $payment->id, (string) Str::uuid(), true);
 

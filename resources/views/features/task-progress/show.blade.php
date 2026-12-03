@@ -58,5 +58,6 @@
         </aside>
     </div>
 </div>
+@if(auth()->user()->account_type==='provider') @include('features.provider-commission.assignment-status') @endif
 @if(auth()->user()->account_type==='customer') @include('features.payments.pay-now') @endif
 @endsection

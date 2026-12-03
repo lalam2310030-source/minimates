@@ -21,7 +21,7 @@ class DashboardController
         $customerName = $request->user()->name;
         $recentDisputes = Dispute::forParticipant($request->user())->latest('updated_at')->latest('id')->limit(5)->get();
         $recentAssignments = TaskAssignment::whereHas('post', fn ($query) => $query->where('customer_id', $request->user()->id))
-            ->with('post', 'provider:id,name', 'acceptedBid')->latest('selected_at')->latest('id')->limit(5)->get();
+            ->with('post', 'provider:id,name', 'acceptedBid', 'commissionObligation')->latest('selected_at')->latest('id')->limit(5)->get();
         $customerFirstName = explode(' ', $customerName)[0];
         $stats = $request->user()->bookings()->selectRaw("COUNT(*) AS total, COALESCE(SUM(CASE WHEN status = 'completed' THEN 1 ELSE 0 END), 0) AS completed, COALESCE(SUM(CASE WHEN status = 'pending' THEN 1 ELSE 0 END), 0) AS pending, COALESCE(SUM(CASE WHEN status = 'cancelled' THEN 1 ELSE 0 END), 0) AS cancelled")->first()->getAttributes();
         // Dashboard step 2: cap the visible history at five; browser filtering never fetches other users.

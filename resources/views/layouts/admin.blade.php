@@ -21,6 +21,9 @@
             @foreach(['minipay'=>'MiniPay', 'minipay.offers'=>'Payment offers', 'commission'=>'Commission settings', 'cash-payments'=>'Cash Payment Monitoring', 'commission-settlements'=>'Commission settlements'] as $key=>$label)
             <a href="{{ route('admin.finance.'.$key) }}" @if(request()->routeIs('admin.finance.'.$key)) aria-current="page" @endif>{!! mmIcon('calendar') !!}{{ $label }}</a>
             @endforeach
+            <a href="{{ route('admin.commissions.index') }}">{!! mmIcon('calendar') !!}Provider Commission Management</a>
+            <a href="{{ route('admin.commission-wallet') }}">{!! mmIcon('grid') !!}Simulated Commission Wallet</a>
+            <a href="{{ route('admin.unsettled-assignments') }}">{!! mmIcon('clock') !!}Unsettled Assignments</a>
         </nav>
         <div class="admin-sidebar-foot"><span class="admin-dot"></span> Platform monitoring<p>Thoughtful care. Clear oversight.</p><a href="{{ route('home') }}">Visit marketplace &rarr;</a></div>
     </aside>

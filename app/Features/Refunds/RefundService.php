@@ -8,6 +8,7 @@ use App\Features\Payments\FinanceLocks;
 use App\Features\Payments\LedgerService;
 use App\Features\Payments\Money;
 use App\Features\Payments\SettlementMath;
+use App\Features\ProviderCommission\CommissionService;
 use App\Models\Dispute;
 use App\Models\Payment;
 use App\Models\ProviderPayout;
@@ -55,6 +56,7 @@ class RefundService
             $refund = new RefundRequest;
             $refund->forceFill(['reference' => 'SIM-REQ-'.Str::ulid(), 'payment_id' => $id, 'customer_id' => $identity->id, 'requested_amount' => Money::decimal($amount),
                 'reason' => $data['reason'], 'status' => 'submitted', 'dispute_id' => $disputeId])->save();
+            CommissionService::refresh($payment->task_assignment_id, $identity, 'customer_refund_requested');
 
             return $refund;
         });
@@ -123,6 +125,7 @@ class RefundService
             $refund->forceFill(['status' => $next, 'reviewed_by' => $admin->id, 'reviewed_at' => now(), 'decision_reason' => $data['reason']])->save();
             $event = ['review' => 'refund_under_review', 'approve' => 'refund_approved', 'reject' => 'refund_rejected', 'process' => 'refund_processed'][$action];
             ManagementService::audit($admin, $event, 'refund_request', $refund->id, $before, $next, $data['reason']);
+            CommissionService::refresh($payment->task_assignment_id, $admin, $event);
         });
     }
 }

@@ -2,6 +2,7 @@
 
 namespace App\Features\TaskProgress;
 
+use App\Features\ProviderCommission\CommissionService;
 use App\Models\BiddingPost;
 use App\Models\TaskAssignment;
 use App\Models\User;
@@ -82,6 +83,10 @@ class TaskProgressService
                 'actor_id' => $identity->id, 'action' => $event, 'old_status' => $from, 'new_status' => $to,
                 'note' => $update ? null : $note, 'task_progress_update_id' => $update?->id,
             ]);
+
+            if ($action === 'confirmCompletion') {
+                CommissionService::syncLocked($assignment, $identity, 'work_completion_confirmed');
+            }
 
             return $assignment;
         }, 3);

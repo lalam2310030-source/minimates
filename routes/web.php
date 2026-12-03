@@ -5,6 +5,7 @@ use App\Features\AdminAssignments\AdminAssignmentController;
 use App\Features\AdminAuth\AdminLoginController;
 use App\Features\AdminBookings\AdminBookingController;
 use App\Features\AdminCommission\AdminFinanceController;
+use App\Features\AdminCommission\CommissionManagementController;
 use App\Features\AdminDashboard\AdminAuditController;
 use App\Features\AdminDashboard\AdminDashboardController;
 use App\Features\AdminDisputes\AdminDisputeController;
@@ -37,6 +38,7 @@ use App\Features\Provider\ProviderDashboardController;
 use App\Features\Provider\ProviderProfileController;
 use App\Features\Provider\TaskDiscoveryController;
 use App\Features\ProviderBidding\ProviderBidController;
+use App\Features\ProviderCommission\CommissionController;
 use App\Features\ProviderEarnings\EarningsController;
 use App\Features\ProviderPayouts\ProviderPayoutController;
 use App\Features\ProviderVerification\ProviderVerificationController;
@@ -88,6 +90,16 @@ Route::middleware(['auth', 'role:customer'])->group(function () {
     Route::get('/refunds/{refund}', [RefundController::class, 'show'])->whereNumber('refund')->name('refunds.show');
 });
 Route::middleware(['auth', 'role:provider'])->group(function () {
+    Route::get('/provider/commissions', [CommissionController::class, 'index'])->name('provider.commissions.index');
+    Route::get('/provider/commissions/{obligation}', [CommissionController::class, 'show'])->whereNumber('obligation')->name('provider.commissions.show');
+    Route::get('/provider/commissions/{obligation}/checkout', [CommissionController::class, 'show'])->whereNumber('obligation')->name('provider.commissions.checkout');
+    Route::get('/provider/commissions/{obligation}/receipt', [CommissionController::class, 'show'])->whereNumber('obligation')->name('provider.commissions.receipt');
+    Route::post('/provider/commissions/{obligation}/initiate', [CommissionController::class, 'initiate'])->whereNumber('obligation')->middleware('throttle:provider-commission')->name('provider.commissions.initiate');
+    Route::get('/provider/commissions/{obligation}/attempts/{attempt}', [CommissionController::class, 'attempt'])->whereNumber(['obligation', 'attempt'])->name('provider.commissions.attempt');
+    foreach (['success', 'failure'] as $result) {
+        Route::post('/provider/commissions/{obligation}/attempts/{attempt}/simulate-'.$result, [CommissionController::class, 'verify'])->whereNumber(['obligation', 'attempt'])->defaults('commissionResult', $result)->middleware('throttle:provider-commission')->name('provider.commissions.simulate-'.$result);
+    }
+
     Route::get('/provider/earnings', [EarningsController::class, 'index'])->name('provider.earnings.index');
     Route::get('/provider/earnings/{payment}', [EarningsController::class, 'show'])->whereNumber('payment')->name('provider.earnings.show');
     Route::get('/provider/payouts', [ProviderPayoutController::class, 'index'])->name('provider.payouts.index');
@@ -158,6 +170,11 @@ Route::middleware(['auth', 'role:provider'])->group(function () {
     Route::patch('/provider/bids/{bid}/withdraw', [ProviderBidController::class, 'withdraw'])->whereNumber('bid')->name('provider.bids.withdraw');
 });
 Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
+    Route::get('/commissions', [CommissionManagementController::class, 'index'])->name('admin.commissions.index');
+    Route::get('/commissions/{obligation}', [CommissionManagementController::class, 'show'])->whereNumber('obligation')->name('admin.commissions.show');
+    Route::get('/commission-wallet', [CommissionManagementController::class, 'wallet'])->name('admin.commission-wallet');
+    Route::get('/unsettled-assignments', [CommissionManagementController::class, 'index'])->name('admin.unsettled-assignments');
+
     foreach (['minipay', 'minipay/offers', 'commission', 'cash-payments', 'commission-settlements'] as $section) {
         Route::get('/'.$section, [AdminFinanceController::class, 'index'])->defaults('financeSection', $section)->name('admin.finance.'.str_replace('/', '.', $section));
     }

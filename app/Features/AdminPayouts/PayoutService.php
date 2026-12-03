@@ -7,6 +7,7 @@ use App\Features\Payments\FinanceLocks;
 use App\Features\Payments\LedgerService;
 use App\Features\Payments\Money;
 use App\Features\Payments\SettlementMath;
+use App\Features\ProviderCommission\CommissionService;
 use App\Features\Refunds\RefundService;
 use App\Models\Dispute;
 use App\Models\ProviderPayout;
@@ -34,7 +35,7 @@ class PayoutService
         if ($locked ? $refunds->lockForUpdate()->first() !== null : $refunds->exists()) {
             return 'An unresolved refund request holds settlement.';
         }
-        $disputes = Dispute::where('task_assignment_id', $payment->task_assignment_id)->whereNotIn('status', ['resolved', 'dismissed']);
+        $disputes = Dispute::where('task_assignment_id', $payment->task_assignment_id)->holdingSettlement();
         if ($locked ? $disputes->lockForUpdate()->first() !== null : $disputes->exists()) {
             return 'An open service dispute holds settlement.';
         }
@@ -63,6 +64,7 @@ class PayoutService
             $payout->forceFill(['status' => 'processed', 'processed_by' => $admin->id, 'processed_at' => now()])->save();
             LedgerService::post($payment, $payout->reference, 'provider_payout_id', $payout->id, $amount, false);
             ManagementService::audit($admin, 'payout_recorded', 'provider_payout', $payout->id, 'pending', 'processed', $data['reason']);
+            CommissionService::refresh($payment->task_assignment_id, $admin, 'provider_payout_recorded');
         });
     }
 }
