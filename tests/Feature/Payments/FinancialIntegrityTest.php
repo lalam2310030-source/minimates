@@ -5,7 +5,6 @@ namespace Tests\Feature\Payments;
 use App\Features\AdminFinancialAnalytics\FinancialAnalytics;
 use App\Features\AdminPayouts\PayoutService;
 use App\Features\Payments\Money;
-use App\Features\Payments\PaymentService;
 use App\Features\Refunds\RefundService;
 use App\Models\FinancialLedgerEntry;
 use App\Models\PaymentTransaction;
@@ -122,7 +121,8 @@ class FinancialIntegrityTest extends TestCase
         $migration->down();
         $migration->up();
         $this->assertSame($before, $a->fresh()->getRawOriginal());
-        app(PaymentService::class)->initiate($a->post->customer, $a->id);
+        // Exercise the historical F8.3 schema alone, without newer service fields.
+        DB::table('payments')->insert(['reference' => 'SIM-LEGACY-ROLLBACK', 'customer_id' => $a->post->customer_id, 'provider_id' => $a->provider_id, 'accepted_bid_id' => $a->accepted_bid_id, 'task_assignment_id' => $a->id, 'amount' => '950.25']);
         $this->expectException(\RuntimeException::class);
         $migration->down();
     }

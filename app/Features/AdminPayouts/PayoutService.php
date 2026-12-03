@@ -6,6 +6,7 @@ use App\Features\AdminManagement\ManagementService;
 use App\Features\Payments\FinanceLocks;
 use App\Features\Payments\LedgerService;
 use App\Features\Payments\Money;
+use App\Features\Payments\SettlementMath;
 use App\Features\Refunds\RefundService;
 use App\Models\Dispute;
 use App\Models\ProviderPayout;
@@ -25,6 +26,9 @@ class PayoutService
         }
         if (! $payout->provider?->isActive()) {
             return 'Provider account access is suspended.';
+        }
+        if (SettlementMath::net($payment) > RefundService::available($payment)) {
+            return 'The platform-funded offer exceeds retained commission. Additional simulated subsidy funding must be reconciled before payout; provider entitlement is preserved.';
         }
         $refunds = $payment->refunds()->whereIn('status', ['submitted', 'under_review', 'approved']);
         if ($locked ? $refunds->lockForUpdate()->first() !== null : $refunds->exists()) {
@@ -52,8 +56,8 @@ class PayoutService
             if ($hold) {
                 throw ValidationException::withMessages(['payout' => $hold]);
             }
-            $amount = RefundService::available($payment);
-            if ($payout->provider_id !== $payment->provider_id || $payout->task_assignment_id !== $payment->task_assignment_id || Money::cents($payout->gross_amount) !== Money::cents($payment->amount) || Money::cents($payout->platform_fee) !== 0 || Money::cents($payout->payout_amount) !== $amount) {
+            $amount = SettlementMath::net($payment);
+            if ($payment->payment_method === 'cash' || $amount <= 0 || $payout->provider_id !== $payment->provider_id || $payout->task_assignment_id !== $payment->task_assignment_id || Money::cents($payout->gross_amount) !== Money::cents($payment->amount) || Money::cents($payout->platform_fee) !== SettlementMath::commission($payment) || Money::cents($payout->payout_amount) !== $amount) {
                 throw ValidationException::withMessages(['payout' => 'Settlement identity or amount is inconsistent.']);
             }
             $payout->forceFill(['status' => 'processed', 'processed_by' => $admin->id, 'processed_at' => now()])->save();

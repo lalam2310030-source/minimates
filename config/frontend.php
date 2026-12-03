@@ -7,7 +7,7 @@
 
 return [
     'features' => [
-        'payments' => ['script' => false, 'style_dependencies' => ['provider', 'admin-management']],
+        'payments' => ['script' => true, 'style_dependencies' => ['provider', 'admin-management']],
         'disputes' => ['script' => false, 'style_dependencies' => ['provider', 'admin-management']],
         'admin-management' => ['script' => false, 'style_dependencies' => ['provider']],
         'admin-dashboard' => ['script' => true, 'style_dependencies' => ['admin-management', 'payments']],

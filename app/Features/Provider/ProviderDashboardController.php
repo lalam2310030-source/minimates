@@ -2,6 +2,7 @@
 
 namespace App\Features\Provider;
 
+use App\Features\PaymentMethods\CashMonitoring;
 use App\Models\BiddingPost;
 use App\Models\Dispute;
 use Illuminate\Contracts\View\View;
@@ -27,6 +28,8 @@ class ProviderDashboardController
         ];
 
         return view('features.provider.dashboard', [
+            'cashPayments' => CashMonitoring::awaitingProvider($user->id)->with(['customer:id,name', 'assignment.post', 'cashConfirmations' => fn ($q) => $q->where('scope', 'handover')])->oldest('id')->limit(5)->get(),
+            'cashAwaitingCount' => CashMonitoring::awaitingProvider($user->id)->count(),
             'recentDisputes' => Dispute::forParticipant($user)->latest('updated_at')->latest('id')->limit(5)->get(),
             'stats' => $stats, 'profile' => $user->providerProfile,
             'recentAssignments' => $user->selections()->with('post.customer:id,name,account_type', 'acceptedBid', 'provider:id,name,account_type')->latest('selected_at')->latest('id')->limit(3)->get(),

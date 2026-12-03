@@ -11,6 +11,6 @@ class CheckoutRequest extends FinancialRequest
 
     public function rules(): array
     {
-        return ['idempotency_key' => ['required', 'uuid'], 'confirmed' => ['accepted']];
+        return ['idempotency_key' => ['required', 'uuid'], 'confirmed' => ['accepted'], 'payment_method' => ['nullable', 'in:cash,digital,card,minipay'], 'promo_code' => ['nullable', 'string', 'max:40', 'regex:/^[A-Za-z0-9_-]+$/']];
     }
 }

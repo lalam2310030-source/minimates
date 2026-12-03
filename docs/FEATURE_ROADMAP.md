@@ -23,3 +23,10 @@ payments/refunds/payouts. Real payment processing, post-payout adjustments,
 automatic sanctions and case reopening remain future work.
 See [F8](ADMIN_DASHBOARD.md), [F8.1](ADMIN_MANAGEMENT.md), [F8.2](DISPUTES.md)
 and [F8.3](PAYMENTS.md). All F8.3 operations are Simulation Only.
+
+## F8.3.1 payment upgrade
+
+State-aware Pay Now, Cash/Digital/Card/MiniPay, platform-funded offers, agreed future
+provider commission, earnings and cash reconciliation extend the common simulation.
+Live payments, verified cash, post-settlement adjustments and additional subsidy
+funding remain future work. See [F8.3.1](MINIPAY.md).

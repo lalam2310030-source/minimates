@@ -1,5 +1,9 @@
 # F8.3 simulated payments and financial administration
 
+This is the original zero-fee F8.3 report. [F8.3.1](MINIPAY.md) adds four methods,
+disclosed future-proposal commission, offers and cash accounting. Historical
+F8.3 agreements and records retain their original terms.
+
 Implemented on `feature/admin-payments` from merged F8.2 PR #14, `develop`
 commit `b70ac16ef4dd9fa2cda303bf31e0cc4a8fe9e364`. Remote:
 `https://github.com/lalam2310030-source/minimates.git`. Review target: `develop`.

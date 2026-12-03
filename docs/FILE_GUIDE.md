@@ -273,3 +273,18 @@ F4 selection summary and accepted proposal views link to this workflow.
 - `tests/Feature/{Payments,Refunds,ProviderPayouts}/`, `tests/Browser/payments.cjs`: integrity, authorization and browser regressions.
 - `tools/payments-qa.php`: isolated MariaDB, concurrency, guarded migration and data-preservation verification.
 - `docs/PAYMENTS.md`: complete report and source manifest.
+
+## F8.3.1 methods and MiniPay
+
+- `app/Features/PaymentMethods/`: independent cash statements, reconciliation and commission settlement.
+- `app/Features/PaymentOffers/`: server quote and locked redemption eligibility.
+- `app/Features/AdminCommission/`: future commission policy and audited offer administration.
+- `app/Features/ProviderEarnings/`: owned completed jobs and financial detail.
+- `app/Features/Payments/SettlementMath.php`: exact cumulative allocation and legacy compatibility.
+- Six models mirror policy, offers/redemptions, cash statements/reconciliation and settlements.
+- `database/migrations/2026_12_03_000005_upgrade_payment_methods.php`: additive schema/constraints.
+- `resources/views/features/{admin-finance,provider-earnings}/`: configuration and earnings; shared payments views supply method/confirmation forms.
+- `public/assets/js/features/payments/payments.js`: optional server-preview navigation.
+- `tests/Feature/Payments/MiniPayPaymentTest.php`, `tests/Browser/minipay.cjs`: upgrade/security/regression/browser coverage.
+- `tools/minipay-qa.php`: guarded MariaDB migration/races, fixtures, backup and data verification.
+- `docs/MINIPAY.md`: full rules, routes, limits, QA and source manifest.

@@ -32,3 +32,10 @@ refund approval/execution separation, payout holds, composite FKs and audit/jour
 atomicity. Run full project checks plus isolated MariaDB races and responsive
 browser scenarios. Push only the feature branch, request teammate review and wait
 for Actions; no force-push or automatic merge. See [F8.3 report](PAYMENTS.md).
+
+F8.3.1 starts on `feature/admin-payments` at `7cf75ab` while PR #15 awaits review.
+`feature/minipay-payment-upgrade` is explicitly stacked on that commit; its requested
+`develop` PR includes the prerequisite until #15 merges. Review the upgrade against
+its F8.3 parent. Normal integration is authorized only after repository checks and
+required human/dependency approvals. Leave the PR open while review is pending;
+never bypass protection or change `main`. See [F8.3.1](MINIPAY.md).

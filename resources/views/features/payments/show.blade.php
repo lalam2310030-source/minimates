@@ -1,16 +1,24 @@
 @extends('layouts.customer')
-@section('title','Simulated checkout and receipt')
+@section('title','Checkout and payment details')
 @section('content')
-<div class="management-member-content finance-workspace"><a href="{{ route('payments.index') }}">&larr; Payment history</a><h1>Simulated checkout &amp; receipt</h1>
+<div class="management-member-content finance-workspace"><a href="{{ route('payments.index') }}">&larr; Payment history</a><h1>Checkout &amp; payment details</h1>
 @include('features.payments.notice') @include('components.form-errors')
 @if(session('status'))<p class="management-success" role="status">{{ session('status') }}</p>@endif
 @if(in_array($payment->status,['pending','failed'],true))
-<section class="admin-panel"><h2>Run a payment simulation</h2><p>Amount is fixed by the accepted bid: {{ \App\Features\Payments\Money::format($payment->amount) }}.</p>
-@foreach(['success'=>'Simulate successful payment','failure'=>'Simulate failed payment'] as $result=>$label)
-<form method="post" action="{{ route('payments.simulate-'.$result,$payment->id) }}" class="management-form">@csrf<input type="hidden" name="idempotency_key" value="{{ $key }}"><label class="management-confirm"><input type="checkbox" name="confirmed" value="1" required> I understand this is a simulation with no real transfer.</label><button class="admin-button" type="submit">{{ $label }}</button></form>
-@endforeach</section>
-@elseif(in_array($payment->status,['paid','partially_refunded'],true) && $payment->payout?->status !== 'processed')<p><a class="admin-button" href="{{ route('refunds.create',$payment->id) }}">Request simulated refund</a></p>
-@elseif($payment->payout?->status === 'processed')<p>Simulated settlement has been recorded. Further refunds require a future settlement adjustment process.</p>@endif
-@include('features.payments.detail')
-</div>
+<section class="admin-panel"><h2>Choose how to pay</h2><p>{{ $payment->assignment->post->title }} &middot; {{ $payment->provider->name }} &middot; {{ \App\Features\Payments\Money::format($payment->amount) }}</p>
+<form method="get" action="{{ route('payments.show',$payment->id) }}" class="management-form" data-payment-preview><fieldset class="payment-methods"><legend>Payment method</legend>
+@foreach(['cash'=>['Cash','Pay your service provider directly.','Cash handover confirmation required.'],'digital'=>['Digital Payment','Mobile or online payment - simulation.','No wallet credentials required.'],'card'=>['Card','Debit/Credit Card - simulation.','Never enter real card details.'],'minipay'=>['MiniPay','Exclusive MiniMates offers.','MiniMates simulated checkout; no stored wallet balance.']] as $value=>[$label,$description,$hint])
+<label class="payment-method {{ $method===$value?'selected':'' }}"><input type="radio" name="method" value="{{ $value }}" @checked($method===$value)><span class="payment-method-icon" aria-hidden="true">@include('features.payments.method-icon',['icon'=>$value])</span><strong>{{ $label }}</strong><span>{{ $description }}</span><small>{{ $hint }}</small>@if($value==='minipay')<span class="payment-offer-badge">Platform-funded offers</span>@endif</label>
+@endforeach</fieldset><label for="promo-code">Promo code (electronic methods only)</label><input id="promo-code" name="promo_code" maxlength="40" value="{{ request('promo_code','') }}" autocomplete="off"><button class="admin-button secondary" type="submit">Review method &amp; offer</button><p>Review before confirming. The server recalculates offers at submission.</p></form>
+@if($quoteError)<p class="finance-hold" role="alert">{{ $quoteError }}</p>@endif
+@foreach($offers as $offer)<p class="payment-offer-badge">{{ $offer->title }} &middot; {{ $offer->code }} &middot; {{ $offer->discount_type==='percentage'?$offer->discount_value.'%':\App\Features\Payments\Money::format($offer->discount_value) }} off; maximum {{ \App\Features\Payments\Money::format($offer->maximum_discount) }}; minimum {{ \App\Features\Payments\Money::format($offer->minimum_order) }}. Ends {{ $offer->ends_at->format('d M Y, H:i') }}. Eligibility and limits apply.</p>@endforeach
+<div class="payment-order"><h3>{{ ['cash'=>'Cash arrangement','digital'=>'Digital Payment simulator','card'=>'Card simulator','minipay'=>'MiniPay checkout'][$method] }}</h3><dl class="finance-facts"><div><dt>Agreed price</dt><dd>{{ \App\Features\Payments\Money::format($payment->amount) }}</dd></div><div><dt>Platform-funded discount</dt><dd>{{ \App\Features\Payments\Money::displayCents($quote[1] ?? 0) }}</dd></div><div><dt>Final customer payable</dt><dd><strong>{{ \App\Features\Payments\Money::displayCents(\App\Features\Payments\Money::cents($payment->amount)-($quote[1] ?? 0)) }}</strong></dd></div></dl></div>
+@if($method==='cash')<p>Choosing Cash does not mean money was received. Both participants must acknowledge a claimed cash handover. MiniMates does not hold this service amount and cannot independently verify physical cash.</p><form method="post" action="{{ route('payments.cash-arrangement',$payment->id) }}" class="management-form">@csrf<input type="hidden" name="payment_method" value="cash"><input type="hidden" name="idempotency_key" value="{{ $key }}"><label><input type="checkbox" name="confirmed" value="1" required> I understand this records an arrangement only.</label><button class="admin-button" type="submit">Confirm Cash Payment Arrangement</button></form>
+@else
+@foreach(['success'=>'Simulate successful payment','failure'=>'Simulate failed payment'] as $result=>$label)<form method="post" action="{{ route('payments.simulate-'.$result,$payment->id) }}" class="management-form">@csrf<input type="hidden" name="idempotency_key" value="{{ $key }}"><input type="hidden" name="payment_method" value="{{ $method }}"><input type="hidden" name="promo_code" value="{{ request('promo_code','') }}"><label class="management-confirm"><input type="checkbox" name="confirmed" value="1" required> I understand this is a simulation with no real transfer.</label><button class="admin-button" type="submit" @disabled($quoteError)>{{ $label }}</button></form>@endforeach
+@endif</section>
+@elseif($payment->status==='pending_cash_confirmation')<section class="admin-panel"><h2>Awaiting Cash Confirmation</h2>@include('features.payments.cash-position',['refundId'=>null])</section>
+@elseif(in_array($payment->status,['paid','cash_acknowledged','partially_refunded'],true) && $payment->payout?->status !== 'processed' && ! $payment->commissionSettlement)<p><a class="admin-button" href="{{ route('refunds.create',$payment->id) }}">Request simulated refund</a></p>
+@elseif($payment->payout?->status === 'processed' || $payment->commissionSettlement)<p>Simulated settlement has been recorded. Further refunds require a future settlement adjustment process.</p>@endif
+@include('features.payments.detail')</div>
 @endsection

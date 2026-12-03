@@ -36,11 +36,11 @@ class ManagementService
         }
     }
 
-    public static function audit(User $actor, string $action, string $type, int $id, string $before, string $after, string $reason): void
+    public static function audit(User $actor, string $action, string $type, int $id, string $before, string $after, string $reason, array $details = []): void
     {
         // Caller holds the business-row lock inside the same database transaction.
         $log = new AdminAuditLog;
         $log->forceFill(['admin_id' => $actor->id, 'action' => $action, 'target_type' => $type, 'target_id' => $id,
-            'metadata' => ['previous_state' => $before, 'new_state' => $after, 'reason' => $reason]])->save();
+            'metadata' => ['previous_state' => $before, 'new_state' => $after, 'reason' => $reason] + $details])->save();
     }
 }

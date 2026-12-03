@@ -12,8 +12,11 @@ class AdminPaymentController
     public function index(Request $request)
     {
         $statuses = Payment::STATUSES;
-        $filters = AdminFilters::read($request, $statuses);
+        $filters = AdminFilters::read($request, $statuses, ['method' => ['nullable', 'in:cash,digital,card,minipay,legacy']]);
         $query = Payment::with(['customer', 'provider', 'assignment.post']);
+        if (! empty($filters['method'])) {
+            $filters['method'] === 'legacy' ? $query->whereNull('payment_method') : $query->where('payment_method', $filters['method']);
+        }
         if (! empty($filters['status'])) {
             $query->where('status', $filters['status']);
         }

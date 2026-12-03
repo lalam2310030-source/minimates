@@ -5,7 +5,7 @@
 <form class="admin-filters" method="get" action="{{ route('admin.audit.index') }}">
 <label>Admin ID<input type="number" name="admin_id" min="1" value="{{ request('admin_id') }}"></label>
 <label>Action<input name="action" maxlength="80" value="{{ request('action') }}"></label>
-<label>Target type<select name="target_type"><option value="">All targets</option>@foreach(['user', 'bidding_post', 'verification_request', 'report', 'dispute', 'refund_request', 'provider_payout'] as $type)<option value="{{ $type }}" @selected(request('target_type') === $type)>{{ $type }}</option>@endforeach</select></label>
+<label>Target type<select name="target_type"><option value="">All targets</option>@foreach(['user', 'bidding_post', 'verification_request', 'report', 'dispute', 'refund_request', 'provider_payout', 'payment', 'commission_policy', 'payment_offer'] as $type)<option value="{{ $type }}" @selected(request('target_type') === $type)>{{ $type }}</option>@endforeach</select></label>
 <label>Target ID<input type="number" min="1" name="target_id" value="{{ request('target_id') }}"></label>
 <label>From<input type="date" name="from" value="{{ request('from') }}"></label><label>Through<input type="date" name="to" value="{{ request('to') }}"></label>
 <button class="admin-button" type="submit">Apply filters</button><a href="{{ route('admin.audit.index') }}">Reset</a>

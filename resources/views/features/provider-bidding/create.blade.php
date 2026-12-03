@@ -22,6 +22,9 @@
         <span class="eyebrow">YOUR OFFER</span><h2 id="proposal-form-title">Put your expertise forward.</h2>
         <form method="post" action="{{ route('provider.bids.store', $task->id) }}" id="proposal-form" data-budget-min="{{ $task->budget_min }}" data-budget-max="{{ $task->budget_max }}">
             @csrf
+            @php($commissionPolicy=\App\Models\PlatformCommissionSetting::latest('id')->firstOrFail())
+            <input type="hidden" name="commission_policy_id" value="{{ $commissionPolicy->id }}">
+            <p class="proposal-help">Provider-side commission: {{ \App\Features\Payments\Money::decimal($commissionPolicy->rate_bps) }}% (policy #{{ $commissionPolicy->id }}). Your net is the bid less this commission, rounded half up to paisa. Cash creates outstanding commission; electronic simulations create net payout obligations. Submitting preserves these terms for this proposal.</p>
             <label for="proposal-amount">Your bid amount (BDT)</label>
             <input id="proposal-amount" type="number" name="amount" required min="0.01" max="99999999.99" step="0.01" inputmode="decimal" value="{{ is_scalar($oldAmount) ? $oldAmount : '' }}" aria-describedby="budget-policy budget-feedback">
             <p id="budget-policy" class="proposal-help">You may bid outside the customer's budget. Explain the value and scope of your offer in your proposal.</p>

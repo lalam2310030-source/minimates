@@ -132,3 +132,13 @@ exposure; immutable application records preserve attempts/refunds/journal histor
 After a private full backup, batch 12 applied with all 15 existing application
 tables verified unchanged. Populated finance tables prevent lossy rollback.
 See [F8.3 tables, models, constraints and accounting policy](PAYMENTS.md).
+
+## F8.3.1 payment upgrade
+
+Migration `2026_12_03_000005_upgrade_payment_methods.php` adds policy versions,
+offers/redemptions, cash confirmations/reconciliations and commission settlements.
+Existing bid/assignment/payment/attempt/refund/journal tables gain snapshots, methods
+and exact allocations/origins. Legacy IDs, amounts, timestamps and histories remain;
+unknown historical methods/fees stay nullable. Partially refunded zero-fee records
+remain compatible. Positive constraints survive SQLite rebuilds. Destructive rollback
+is disabled. See [F8.3.1 schema and migration QA](MINIPAY.md).
