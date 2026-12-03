@@ -23,3 +23,12 @@ PR target remains `develop`. Review case/participant privacy, evidence access,
 versioned transitions, migration safety and preserved F1–F8.1 behavior. Request
 teammate review and wait for Actions; do not automatically merge or force-push.
 See [F8.2 implementation and verification](DISPUTES.md).
+
+F8.3 uses `feature/admin-payments` from confirmed merged F8.2 PR #14 on `develop`
+at `b70ac16ef4dd9fa2cda303bf31e0cc4a8fe9e364`. Target `develop` with title
+`feat(payments): implement F8.3 simulated payments and financial administration`.
+Review exact-cent calculations, simulation-only wording, current locking reads,
+refund approval/execution separation, payout holds, composite FKs and audit/journal
+atomicity. Run full project checks plus isolated MariaDB races and responsive
+browser scenarios. Push only the feature branch, request teammate review and wait
+for Actions; no force-push or automatic merge. See [F8.3 report](PAYMENTS.md).

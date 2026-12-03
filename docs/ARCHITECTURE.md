@@ -209,3 +209,15 @@ commit atomically. Internal notes are filtered from participant messages/history
 Private evidence uses per-case authorized downloads and rollback file cleanup.
 Original booking/task/assignment/F6 records are read-only to case decisions.
 See [F8.2 lifecycle and query architecture](DISPUTES.md).
+
+## F8.3 simulated financial workflows
+
+Payments/Refunds and role-specific finance features reuse session authentication,
+account enforcement, policies, shared confirmation and transactional admin audit.
+Authoritative completed assignments supply customer/provider/accepted-bid identity
+and price. A pure mock processor records explicit attempts; money uses integer
+cents and DECIMAL persistence. Parent row locks and current locking reads serialize
+refund reservations, collections, open-case holds and payout exposure. Journal
+legs and audit commit with the operation. Approval and execution remain separate.
+Feature Blade/CSS extends the current member/admin layouts without a gateway.
+See [F8.3 architecture, ledger and route permissions](PAYMENTS.md).

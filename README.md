@@ -168,3 +168,17 @@ The existing light admin/member layouts now include My Disputes, the admin queue
 real case KPIs and recent outcomes. Decisions do not execute refunds or alter
 original work. Back up before the additive four-table migration, then run
 `php artisan migrate`. See [F8.2 rules, routes, evidence security and QA](docs/DISPUTES.md).
+
+## F8.3 simulated payments, refunds and payouts
+
+Completed, customer-confirmed assignments can generate a trusted BDT obligation
+and simulated checkout. Customers view history and request refunds; administrators
+review, approve and separately execute simulated refunds and eligible provider
+payouts. Providers view their own payout records. The admin dashboard includes
+financial queues, exact aggregate metrics, charts, balanced journals and audit history.
+
+**Simulation Only:** no actual funds, credentials or payment gateways. Direct
+pending bookings remain ineligible; the academic platform fee is zero. Refund/
+payout exposure, idempotency and concurrent processing are guarded transactionally.
+Back up before applying the additive six-table migration. See
+[F8.3 rules, routes, schema, verification and source manifest](docs/PAYMENTS.md).

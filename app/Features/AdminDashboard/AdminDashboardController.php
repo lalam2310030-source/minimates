@@ -2,6 +2,7 @@
 
 namespace App\Features\AdminDashboard;
 
+use App\Features\AdminFinancialAnalytics\FinancialAnalytics;
 use App\Models\Bid;
 use App\Models\BiddingPost;
 use App\Models\Booking;
@@ -57,6 +58,6 @@ class AdminDashboardController
             }
         }
 
-        return view('features.admin-dashboard.index', ['stats' => $stats, 'activity' => $activity->sortByDesc('at')->take(15), 'recentDisputes' => Dispute::latest('updated_at')->latest('id')->limit(5)->get()]);
+        return view('features.admin-dashboard.index', ['stats' => $stats, 'financialStats' => FinancialAnalytics::metrics(), 'activity' => $activity->sortByDesc('at')->take(15), 'recentDisputes' => Dispute::latest('updated_at')->latest('id')->limit(5)->get()]);
     }
 }

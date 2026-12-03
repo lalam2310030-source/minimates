@@ -25,4 +25,5 @@
 </section>
 @include('features.provider-verification.status')
 @include('features.disputes.recent', ['disputePanelClass' => 'provider-panel'])
+<section class="provider-panel"><h2>Simulated payout history</h2><p>Selected bids are not paid earnings. <a href="{{ route('provider.payouts.index') }}">View your simulated payout records</a>.</p></section>
 @endsection

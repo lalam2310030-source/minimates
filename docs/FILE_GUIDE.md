@@ -260,3 +260,16 @@ F4 selection summary and accepted proposal views link to this workflow.
 - `tests/Feature/{Disputes,AdminDisputes}/`, `tests/Browser/disputes.cjs`: privacy, lifecycle, integrity and browser regressions.
 - `tools/disputes-qa.php`: isolated MariaDB, concurrent final decisions, backup/migration and data verification.
 - `docs/DISPUTES.md`: complete business rules, source manifest, routes and verification.
+
+## F8.3 simulated financial administration
+
+- `app/Features/{Payments,Refunds}/`: exact-cent money, trusted-source locks, mock checkout, refund lifecycle and journal posting.
+- `app/Features/{AdminPayments,AdminRefunds,AdminPayouts,AdminFinancialAnalytics,ProviderPayouts}/`: scoped queues, decisions, settlement holds and analytics.
+- `app/Models/{Payment,PaymentTransaction,RefundRequest,RefundTransaction,ProviderPayout,FinancialLedgerEntry,AppendOnlyFinancialRecord}.php`: relationships and historical protections.
+- `app/Policies/{PaymentPolicy,RefundRequestPolicy,ProviderPayoutPolicy}.php`: ownership boundaries.
+- `database/migrations/2026_12_03_000004_create_simulated_finance.php`: six additive tables, checks, composite FKs and unique financial keys.
+- `resources/views/features/{payments,refunds,admin-payments,admin-refunds,admin-payouts,provider-payouts,admin-financial-analytics}/`: simulated financial screens.
+- `public/assets/css/features/payments/payments.css`: scoped financial styling.
+- `tests/Feature/{Payments,Refunds,ProviderPayouts}/`, `tests/Browser/payments.cjs`: integrity, authorization and browser regressions.
+- `tools/payments-qa.php`: isolated MariaDB, concurrency, guarded migration and data-preservation verification.
+- `docs/PAYMENTS.md`: complete report and source manifest.
