@@ -6,6 +6,7 @@ use App\Features\AdminAuth\AdminLoginController;
 use App\Features\AdminBookings\AdminBookingController;
 use App\Features\AdminDashboard\AdminAuditController;
 use App\Features\AdminDashboard\AdminDashboardController;
+use App\Features\AdminDisputes\AdminDisputeController;
 use App\Features\AdminManagement\AdminAccountController;
 use App\Features\AdminManagement\AdminModerationController;
 use App\Features\AdminReports\AdminReportController;
@@ -19,6 +20,9 @@ use App\Features\BiddingPosts\BiddingPostController;
 use App\Features\Booking\BookingController;
 use App\Features\Catalog\CatalogController;
 use App\Features\Dashboard\DashboardController;
+use App\Features\Disputes\DisputeController;
+use App\Features\Disputes\DisputeEvidenceController;
+use App\Features\Disputes\DisputeResponseController;
 use App\Features\Login\LoginController;
 use App\Features\Profile\ProfileController;
 use App\Features\Provider\BidHistoryController;
@@ -60,6 +64,16 @@ Route::middleware('guest')->group(function () {
 });
 Route::get('/register.php', fn () => redirect()->route('register', [], 301));
 Route::post('/logout', LogoutController::class)->middleware('auth')->name('logout');
+
+Route::middleware(['auth', 'role:member'])->group(function () {
+    Route::get('/disputes', [DisputeController::class, 'index'])->name('disputes.index');
+    Route::get('/disputes/create', [DisputeController::class, 'create'])->name('disputes.create');
+    Route::post('/disputes', [DisputeController::class, 'store'])->middleware('throttle:5,60')->name('disputes.store');
+    Route::get('/disputes/{dispute}', [DisputeController::class, 'show'])->whereNumber('dispute')->name('disputes.show');
+    Route::post('/disputes/{dispute}/responses', [DisputeResponseController::class, 'store'])->whereNumber('dispute')->middleware('throttle:20,60')->name('disputes.responses.store');
+    Route::post('/disputes/{dispute}/evidence', [DisputeEvidenceController::class, 'store'])->whereNumber('dispute')->middleware('throttle:10,60')->name('disputes.evidence.store');
+});
+Route::get('/disputes/{dispute}/evidence/{evidence}', [DisputeEvidenceController::class, 'show'])->middleware('auth')->whereNumber(['dispute', 'evidence'])->name('disputes.evidence.show');
 
 Route::middleware(['auth', 'role:provider'])->group(function () {
     Route::get('/provider/verification', [ProviderVerificationController::class, 'index'])->name('provider.verification.index');
@@ -113,6 +127,11 @@ Route::middleware(['auth', 'role:provider'])->group(function () {
     Route::patch('/provider/bids/{bid}/withdraw', [ProviderBidController::class, 'withdraw'])->whereNumber('bid')->name('provider.bids.withdraw');
 });
 Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
+    Route::get('/disputes', [AdminDisputeController::class, 'index'])->name('admin.disputes.index');
+    Route::get('/disputes/{dispute}', [AdminDisputeController::class, 'show'])->whereNumber('dispute')->name('admin.disputes.show');
+    foreach (['review', 'request-response', 'decision-pending', 'resolve', 'dismiss', 'escalate', 'note'] as $action) {
+        Route::post('/disputes/{dispute}/'.$action, [AdminDisputeController::class, 'update'])->whereNumber('dispute')->defaults('caseAction', $action)->name('admin.disputes.'.$action);
+    }
     Route::get('/', [AdminDashboardController::class, 'index'])->name('admin.home');
     // Keep the earlier named URL as a protected entry alias for existing links.
     Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('admin.dashboard');

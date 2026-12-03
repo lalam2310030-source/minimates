@@ -12,7 +12,7 @@ class AdminAuditController
     {
         $filters = AdminFilters::read($request, [], [
             'admin_id' => ['nullable', 'integer', 'min:1'], 'action' => ['nullable', 'string', 'max:80'],
-            'target_type' => ['nullable', Rule::in(['user', 'bidding_post', 'verification_request', 'report'])], 'target_id' => ['nullable', 'integer', 'min:1'],
+            'target_type' => ['nullable', Rule::in(['user', 'bidding_post', 'verification_request', 'report', 'dispute'])], 'target_id' => ['nullable', 'integer', 'min:1'],
         ]);
         $query = AdminAuditLog::with('admin');
         foreach (['admin_id', 'action', 'target_type', 'target_id'] as $key) {

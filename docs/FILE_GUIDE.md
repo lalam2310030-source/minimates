@@ -247,3 +247,16 @@ F4 selection summary and accepted proposal views link to this workflow.
 - `tests/Feature/Admin{Management,Verification,Moderation,Reports}/`: safety, lifecycle, authorization and migration tests.
 - `tools/admin-management-qa.php`, `tests/Browser/admin-management.cjs`: isolated MariaDB/Chrome and concurrency QA.
 - `docs/ADMIN_MANAGEMENT.md`: complete workflow, schema, route, security and verification report.
+
+## F8.2 complaints and service cases
+
+- `app/Features/Disputes/`: trusted service context, validated participant forms,
+  creation/responses/evidence service, member controllers and paginated case queries.
+- `app/Features/AdminDisputes/`: queue, investigation/decision validation and resolution service.
+- `app/Models/Dispute*.php`, `app/Policies/DisputePolicy.php`: case relations and authorization.
+- `database/migrations/2026_12_03_000003_create_dispute_management.php`: four additive tables and constraints.
+- `resources/views/features/{disputes,admin-disputes}/`: shared case, history/evidence and confirmation interfaces.
+- `public/assets/css/features/disputes/disputes.css`: scoped member/admin case styling.
+- `tests/Feature/{Disputes,AdminDisputes}/`, `tests/Browser/disputes.cjs`: privacy, lifecycle, integrity and browser regressions.
+- `tools/disputes-qa.php`: isolated MariaDB, concurrent final decisions, backup/migration and data verification.
+- `docs/DISPUTES.md`: complete business rules, source manifest, routes and verification.

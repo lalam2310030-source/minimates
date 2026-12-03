@@ -5,6 +5,7 @@ namespace App\Features\AdminDashboard;
 use App\Models\Bid;
 use App\Models\BiddingPost;
 use App\Models\Booking;
+use App\Models\Dispute;
 use App\Models\ProviderVerificationRequest;
 use App\Models\Report;
 use App\Models\TaskAssignment;
@@ -30,6 +31,11 @@ class AdminDashboardController
             'Pending verifications' => ProviderVerificationRequest::where('status', 'pending')->count(),
             'Open reports' => Report::whereIn('status', ['submitted', 'under_review'])->count(),
             'Hidden tasks' => BiddingPost::where('moderation_status', 'hidden')->count(),
+            'Total disputes' => Dispute::count(),
+            'Submitted disputes' => Dispute::where('status', 'submitted')->count(),
+            'Disputes under review' => Dispute::where('status', 'under_review')->count(),
+            'Awaiting dispute responses' => Dispute::where('status', 'awaiting_response')->count(),
+            'Resolved disputes' => Dispute::where('status', 'resolved')->count(),
         ];
         $activity = collect();
         foreach ([
@@ -51,6 +57,6 @@ class AdminDashboardController
             }
         }
 
-        return view('features.admin-dashboard.index', ['stats' => $stats, 'activity' => $activity->sortByDesc('at')->take(15)]);
+        return view('features.admin-dashboard.index', ['stats' => $stats, 'activity' => $activity->sortByDesc('at')->take(15), 'recentDisputes' => Dispute::latest('updated_at')->latest('id')->limit(5)->get()]);
     }
 }

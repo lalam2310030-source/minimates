@@ -6,5 +6,6 @@
     @if($moderationFilter ?? false)<label>Visibility<select name="moderation"><option value="">All visibility</option>@foreach(['visible', 'hidden'] as $value)<option value="{{ $value }}" @selected(request('moderation') === $value)>{{ ucfirst($value) }}</option>@endforeach</select></label>@endif
     @if($targetTypes ?? false)<label>Target<select name="target_type"><option value="">All targets</option>@foreach(['user', 'task'] as $value)<option value="{{ $value }}" @selected(request('target_type') === $value)>{{ ucfirst($value) }}</option>@endforeach</select></label>@endif
     <label>Order<select name="sort"><option value="newest" @selected(request('sort') !== 'oldest')>Newest first</option><option value="oldest" @selected(request('sort') === 'oldest')>Oldest first</option></select></label>
+    @if($priorityFilter ?? false)<label>Priority<select name="priority"><option value="">All priorities</option>@foreach(['normal', 'high', 'urgent'] as $value)<option value="{{ $value }}" @selected(request('priority') === $value)>{{ ucfirst($value) }}</option>@endforeach</select></label>@endif
     <button class="admin-button" type="submit">Apply filters</button><a class="admin-reset" href="{{ url()->current() }}">Reset</a>
 </form>

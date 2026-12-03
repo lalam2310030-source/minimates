@@ -58,7 +58,7 @@ class AdminDashboardTest extends TestCase
         }
         $this->actingAs($this->admin())->get('/admin')->assertOk()->assertViewHas('stats', [
             'Total customers' => 2, 'Total providers' => 2, 'Total bookings' => 3, 'Pending bookings' => 1,
-            'Total task posts' => 2, 'Open tasks' => 0, 'Submitted bids' => 2, 'Selected / assigned tasks' => 2, 'Completed tasks' => 1, 'Suspended customers' => 0, 'Suspended providers' => 0, 'Pending verifications' => 0, 'Open reports' => 0, 'Hidden tasks' => 0,
+            'Total task posts' => 2, 'Open tasks' => 0, 'Submitted bids' => 2, 'Selected / assigned tasks' => 2, 'Completed tasks' => 1, 'Suspended customers' => 0, 'Suspended providers' => 0, 'Pending verifications' => 0, 'Open reports' => 0, 'Hidden tasks' => 0, 'Total disputes' => 0, 'Submitted disputes' => 0, 'Disputes under review' => 0, 'Awaiting dispute responses' => 0, 'Resolved disputes' => 0,
         ])->assertViewHas('activity', fn ($activity) => $activity->contains('label', 'Task completed'));
     }
 

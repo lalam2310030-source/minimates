@@ -198,3 +198,14 @@ and private authenticated evidence downloads. Task moderation is independent of
 lifecycle state. Report targets use concrete allowlisted FKs and relationship
 eligibility; report decisions never punish targets automatically.
 See [F8.1 architecture and operational rules](ADMIN_MANAGEMENT.md).
+
+## F8.2 service disputes
+
+Disputes are distinct service cases beside F8.1 Reports, reusing existing role/
+account middleware, confirmation/filter/pagination components and audit helper.
+`DisputePolicy` and server-derived booking/assignment parties define the privacy
+boundary. Disputes services lock/version cases; admin actions, history and audit
+commit atomically. Internal notes are filtered from participant messages/history.
+Private evidence uses per-case authorized downloads and rollback file cleanup.
+Original booking/task/assignment/F6 records are read-only to case decisions.
+See [F8.2 lifecycle and query architecture](DISPUTES.md).

@@ -24,4 +24,5 @@
     @empty<div class="provider-empty"><p>No assignments yet. Customer selections will appear here.</p></div>@endforelse
 </section>
 @include('features.provider-verification.status')
+@include('features.disputes.recent', ['disputePanelClass' => 'provider-panel'])
 @endsection
