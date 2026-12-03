@@ -1,7 +1,14 @@
 <?php
 
-use App\Features\AdminAuth\AdminHomeController;
+use App\Features\AdminAnalytics\AdminAnalyticsController;
+use App\Features\AdminAssignments\AdminAssignmentController;
 use App\Features\AdminAuth\AdminLoginController;
+use App\Features\AdminBookings\AdminBookingController;
+use App\Features\AdminDashboard\AdminAuditController;
+use App\Features\AdminDashboard\AdminDashboardController;
+use App\Features\AdminTasks\AdminBidController;
+use App\Features\AdminTasks\AdminTaskController;
+use App\Features\AdminUsers\AdminUserController;
 use App\Features\Auth\LogoutController;
 use App\Features\BidAcceptance\BidAcceptanceController;
 use App\Features\BiddingPosts\BiddingPostController;
@@ -89,7 +96,20 @@ Route::middleware(['auth', 'role:provider'])->group(function () {
     Route::patch('/provider/bids/{bid}/withdraw', [ProviderBidController::class, 'withdraw'])->whereNumber('bid')->name('provider.bids.withdraw');
 });
 Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
-    Route::get('/', [AdminHomeController::class, 'index'])->name('admin.home');
+    Route::get('/', [AdminDashboardController::class, 'index'])->name('admin.home');
     // Keep the earlier named URL as a protected entry alias for existing links.
-    Route::get('/dashboard', [AdminHomeController::class, 'index'])->name('admin.dashboard');
+    Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('admin.dashboard');
+    foreach (['customers' => 'customer', 'providers' => 'provider'] as $segment => $role) {
+        Route::get('/'.$segment, [AdminUserController::class, 'index'])->defaults('accountRole', $role)->name('admin.'.$segment.'.index');
+        Route::get('/'.$segment.'/{user}', [AdminUserController::class, 'show'])->whereNumber('user')->defaults('accountRole', $role)->name('admin.'.$segment.'.show');
+    }
+    Route::get('/bookings', [AdminBookingController::class, 'index'])->name('admin.bookings.index');
+    Route::get('/bookings/{booking}', [AdminBookingController::class, 'show'])->whereNumber('booking')->name('admin.bookings.show');
+    Route::get('/tasks', [AdminTaskController::class, 'index'])->name('admin.tasks.index');
+    Route::get('/tasks/{post}', [AdminTaskController::class, 'show'])->whereNumber('post')->name('admin.tasks.show');
+    Route::get('/bids', [AdminBidController::class, 'index'])->name('admin.bids.index');
+    Route::get('/assignments', [AdminAssignmentController::class, 'index'])->name('admin.assignments.index');
+    Route::get('/assignments/{assignment}', [AdminAssignmentController::class, 'show'])->whereNumber('assignment')->name('admin.assignments.show');
+    Route::get('/analytics', [AdminAnalyticsController::class, 'index'])->name('admin.analytics.index');
+    Route::get('/audit', [AdminAuditController::class, 'index'])->name('admin.audit.index');
 });

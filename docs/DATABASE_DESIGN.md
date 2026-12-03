@@ -81,3 +81,15 @@ after a backup; never reset a working database to install F7.
 New administrators are created only by the trusted CLI command. The User hashed
 cast retains its explicit Laravel-generated hash without hashing it twice.
 See [Admin authentication](ADMIN_AUTH.md) for provisioning and isolated QA.
+
+## F8 monitoring and audit foundation
+
+F8 reuses existing users, profiles, bookings, posts, bids, assignments and F6
+progress/history. No account-status field or workflow status is introduced.
+An additive `admin_audit_logs` table records actor/action/target/metadata/time for
+future authorized mutations; F8 is read-only and produces no such events.
+Actor FK matches signed `users.id` and restricts deletion. Rollback refuses to
+remove populated logs. Composite account-type/status/date indexes support admin
+filtering/ordering; index rollback preserves data. Both migrations passed isolated
+MariaDB setup and were applied as batch 9 after a private full backup. All eight
+existing table digests matched. See [migration details](ADMIN_DASHBOARD.md).

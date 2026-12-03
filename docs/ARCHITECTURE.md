@@ -175,3 +175,14 @@ standard login. `User` provides `isCustomer()`, `isProvider()` and `isAdmin()` h
 password input, validation and unique-email enforcement; it always inserts a new
 admin and never promotes an existing user. F8 operations must add explicit policies
 and tests inside the admin route group. See [Admin authentication](ADMIN_AUTH.md).
+
+## F8 admin monitoring
+
+The existing F7 `auth` + `admin` group routes to controllers under AdminDashboard,
+AdminUsers, AdminBookings, AdminTasks, AdminAssignments and AdminAnalytics.
+AdminFilters validates bounded GET searches, dates and allowlisted filters.
+`layouts/admin.blade.php` and shared feature assets provide responsive views.
+F1–F6 models remain authoritative. There is no global policy bypass or admin
+business mutation. SQL aggregates, bounded feeds, eager loading and pagination
+control query size. Audit foundation has no HTTP write endpoint or view logging.
+See [F8 controllers, query semantics and verification](ADMIN_DASHBOARD.md).

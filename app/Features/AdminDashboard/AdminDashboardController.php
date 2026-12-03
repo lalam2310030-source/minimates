@@ -1,0 +1,49 @@
+<?php
+
+namespace App\Features\AdminDashboard;
+
+use App\Models\Bid;
+use App\Models\BiddingPost;
+use App\Models\Booking;
+use App\Models\TaskAssignment;
+use App\Models\User;
+use Illuminate\Contracts\View\View;
+
+class AdminDashboardController
+{
+    public function index(): View
+    {
+        $stats = [
+            'Total customers' => User::where('account_type', 'customer')->count(),
+            'Total providers' => User::where('account_type', 'provider')->count(),
+            'Total bookings' => Booking::count(),
+            'Pending bookings' => Booking::where('status', 'pending')->count(),
+            'Total task posts' => BiddingPost::count(),
+            'Open tasks' => BiddingPost::where('status', 'open')->count(),
+            'Submitted bids' => Bid::where('status', 'submitted')->count(),
+            'Selected / assigned tasks' => TaskAssignment::count(),
+            'Completed tasks' => TaskAssignment::where('status', 'completed')->count(),
+        ];
+        $activity = collect();
+        foreach ([
+            [User::whereIn('account_type', ['customer', 'provider']), 'Registration', 'admin.users'],
+            [Booking::query(), 'Booking', 'admin.bookings.show'],
+            [BiddingPost::query(), 'Task post', 'admin.tasks.show'],
+            [Bid::query(), 'Bid', 'admin.bids.index'],
+            [TaskAssignment::query(), 'Assignment selected', 'admin.assignments.show'],
+            [TaskAssignment::where('status', 'completed'), 'Task completed', 'admin.assignments.show'],
+        ] as [$query, $label, $route]) {
+            $date = $label === 'Task completed' ? 'completed_at' : ($label === 'Assignment selected' ? 'selected_at' : 'created_at');
+            foreach ($query->whereNotNull($date)->orderByDesc($date)->orderByDesc('id')->limit(5)->get() as $record) {
+                $url = match ($route) {
+                    'admin.users' => route('admin.'.($record->isProvider() ? 'providers' : 'customers').'.show', $record->id),
+                    'admin.bids.index' => route($route, ['q' => (string) $record->id]),
+                    default => route($route, $record->id),
+                };
+                $activity->push(['label' => $label, 'description' => $record->name ?? $record->title ?? '#'.$record->id, 'at' => $record->$date, 'url' => $url]);
+            }
+        }
+
+        return view('features.admin-dashboard.index', ['stats' => $stats, 'activity' => $activity->sortByDesc('at')->take(15)]);
+    }
+}

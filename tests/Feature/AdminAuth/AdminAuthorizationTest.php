@@ -86,11 +86,11 @@ class AdminAuthorizationTest extends TestCase
         $this->assertDatabaseMissing('users', ['account_type' => 'admin']);
     }
 
-    public function test_home_escapes_administrator_name_and_has_no_f8_management_actions(): void
+    public function test_dashboard_escapes_administrator_name_and_preserves_csrf_logout(): void
     {
         $admin = User::factory()->create(['name' => '<script>alert(1)</script>', 'account_type' => 'admin', 'password' => Str::password(24)]);
         $this->actingAs($admin)->get(route('admin.home'))->assertOk()->assertSee('&lt;script&gt;', false)->assertDontSee('<script>alert', false)
-            ->assertSee('name="_token"', false)->assertSee(route('logout'))->assertDontSee('Manage users');
+            ->assertSee('name="_token"', false)->assertSee(route('logout'))->assertDontSee('Suspend account');
     }
 
     public function test_admin_middleware_is_registered_and_each_admin_entry_route_has_auth_and_admin(): void
