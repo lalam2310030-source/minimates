@@ -133,9 +133,24 @@ Open [the dashboard](http://localhost:8080/minimates/admin) after F7 login.
 Administrators can inspect live statistics, customers, providers, bookings, posts,
 bids, assignments, F6 progress/corrections, analytics and audit logs. Search,
 filters and pagination run on the server. Management is read-only; suspension,
-deletion, role changes and administrative completion overrides are deferred.
+deletion, role changes and administrative completion overrides were deferred in F8.
+F8.1 adds the audited management controls described below.
 
 F8 adds an audit foundation and monitoring indexes through two additive migrations.
 Back up before `php artisan migrate`. Run `php artisan test --filter=Admin` and
 `composer check`. See [F8 files, routes, migrations and verified scenarios](docs/ADMIN_DASHBOARD.md)
 and [branch integration](docs/GITHUB_BRANCHING_PLAN.md).
+
+## F8.1 admin management and moderation
+
+Admin account details now support confirmed suspension/reactivation with reasons
+and history. Suspended members cannot log in or continue using existing sessions.
+Providers can submit professional verification with optional private evidence;
+admins approve/reject requests. Admins can hide/restore task visibility without
+changing task lifecycle or assigned work. Eligible members can report related
+accounts/tasks, and admins review/resolve/dismiss reports with explanations.
+Every admin decision is transactional and audited.
+
+Back up the database, review the additive F8.1 migration, then run `php artisan migrate`.
+Keep private evidence and backups outside Git. Run `composer check` and the admin tests.
+See [F8.1 implementation, routes, security and QA](docs/ADMIN_MANAGEMENT.md).

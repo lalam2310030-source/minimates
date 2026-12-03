@@ -6,9 +6,13 @@ use App\Features\AdminAuth\AdminLoginController;
 use App\Features\AdminBookings\AdminBookingController;
 use App\Features\AdminDashboard\AdminAuditController;
 use App\Features\AdminDashboard\AdminDashboardController;
+use App\Features\AdminManagement\AdminAccountController;
+use App\Features\AdminManagement\AdminModerationController;
+use App\Features\AdminReports\AdminReportController;
 use App\Features\AdminTasks\AdminBidController;
 use App\Features\AdminTasks\AdminTaskController;
 use App\Features\AdminUsers\AdminUserController;
+use App\Features\AdminVerification\AdminVerificationController;
 use App\Features\Auth\LogoutController;
 use App\Features\BidAcceptance\BidAcceptanceController;
 use App\Features\BiddingPosts\BiddingPostController;
@@ -22,7 +26,9 @@ use App\Features\Provider\ProviderDashboardController;
 use App\Features\Provider\ProviderProfileController;
 use App\Features\Provider\TaskDiscoveryController;
 use App\Features\ProviderBidding\ProviderBidController;
+use App\Features\ProviderVerification\ProviderVerificationController;
 use App\Features\Registration\RegistrationController;
+use App\Features\Reports\ReportController;
 use App\Features\TaskAssignment\CustomerAssignmentController;
 use App\Features\TaskAssignment\ProviderAssignmentController;
 use App\Features\TaskProgress\CustomerCompletionController;
@@ -54,6 +60,17 @@ Route::middleware('guest')->group(function () {
 });
 Route::get('/register.php', fn () => redirect()->route('register', [], 301));
 Route::post('/logout', LogoutController::class)->middleware('auth')->name('logout');
+
+Route::middleware(['auth', 'role:provider'])->group(function () {
+    Route::get('/provider/verification', [ProviderVerificationController::class, 'index'])->name('provider.verification.index');
+    Route::post('/provider/verification', [ProviderVerificationController::class, 'store'])->middleware('throttle:5,60')->name('provider.verification.store');
+});
+Route::middleware('auth')->group(function () {
+    Route::get('/verification/{verification}/evidence', [ProviderVerificationController::class, 'evidence'])->whereNumber('verification')->name('verification.evidence');
+    Route::get('/reports', [ReportController::class, 'index'])->middleware('role:member')->name('reports.index');
+    Route::get('/reports/create', [ReportController::class, 'create'])->middleware('role:member')->name('reports.create');
+    Route::post('/reports', [ReportController::class, 'store'])->middleware(['role:member', 'throttle:5,60'])->name('reports.store');
+});
 
 // Public catalog and profile images.
 Route::get('/services', [CatalogController::class, 'index'])->name('services.index');
@@ -100,6 +117,9 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
     // Keep the earlier named URL as a protected entry alias for existing links.
     Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('admin.dashboard');
     foreach (['customers' => 'customer', 'providers' => 'provider'] as $segment => $role) {
+        foreach (['suspend', 'reactivate'] as $action) {
+            Route::patch('/'.$segment.'/{user}/'.$action, [AdminAccountController::class, 'update'])->whereNumber('user')->defaults('accountRole', $role)->defaults('accountAction', $action)->name('admin.'.$segment.'.'.$action);
+        }
         Route::get('/'.$segment, [AdminUserController::class, 'index'])->defaults('accountRole', $role)->name('admin.'.$segment.'.index');
         Route::get('/'.$segment.'/{user}', [AdminUserController::class, 'show'])->whereNumber('user')->defaults('accountRole', $role)->name('admin.'.$segment.'.show');
     }
@@ -112,4 +132,17 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
     Route::get('/assignments/{assignment}', [AdminAssignmentController::class, 'show'])->whereNumber('assignment')->name('admin.assignments.show');
     Route::get('/analytics', [AdminAnalyticsController::class, 'index'])->name('admin.analytics.index');
     Route::get('/audit', [AdminAuditController::class, 'index'])->name('admin.audit.index');
+    Route::get('/verification', [AdminVerificationController::class, 'index'])->name('admin.verification.index');
+    Route::get('/verification/{verification}', [AdminVerificationController::class, 'show'])->whereNumber('verification')->name('admin.verification.show');
+    foreach (['approve', 'reject'] as $action) {
+        Route::post('/verification/{verification}/'.$action, [AdminVerificationController::class, 'review'])->whereNumber('verification')->defaults('reviewAction', $action)->name('admin.verification.'.$action);
+    }
+    foreach (['hide', 'restore'] as $action) {
+        Route::post('/tasks/{post}/'.$action, [AdminModerationController::class, 'update'])->whereNumber('post')->defaults('moderationAction', $action)->name('admin.tasks.'.$action);
+    }
+    Route::get('/reports', [AdminReportController::class, 'index'])->name('admin.reports.index');
+    Route::get('/reports/{report}', [AdminReportController::class, 'show'])->whereNumber('report')->name('admin.reports.show');
+    foreach (['review', 'resolve', 'dismiss'] as $action) {
+        Route::post('/reports/{report}/'.$action, [AdminReportController::class, 'update'])->whereNumber('report')->defaults('reportAction', $action)->name('admin.reports.'.$action);
+    }
 });

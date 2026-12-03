@@ -404,6 +404,7 @@
   padding:11px 2px
 }
 .admin-table-scroll {
+  position:relative;
   overflow:auto;
   max-width:100%;
   overscroll-behavior-x:contain

@@ -43,7 +43,7 @@ class AdminDashboardTest extends TestCase
             if (str_starts_with($route->getName() ?? '', 'admin.') && ! str_starts_with($route->getName(), 'admin.login')) {
                 $this->assertContains('admin', $route->gatherMiddleware());
                 $this->assertContains('auth', $route->gatherMiddleware());
-                $this->assertEquals(['GET', 'HEAD'], $route->methods());
+                $this->assertEmpty(array_diff($route->methods(), ['GET', 'HEAD', 'POST', 'PATCH']));
             }
         }
     }
@@ -58,7 +58,7 @@ class AdminDashboardTest extends TestCase
         }
         $this->actingAs($this->admin())->get('/admin')->assertOk()->assertViewHas('stats', [
             'Total customers' => 2, 'Total providers' => 2, 'Total bookings' => 3, 'Pending bookings' => 1,
-            'Total task posts' => 2, 'Open tasks' => 0, 'Submitted bids' => 2, 'Selected / assigned tasks' => 2, 'Completed tasks' => 1,
+            'Total task posts' => 2, 'Open tasks' => 0, 'Submitted bids' => 2, 'Selected / assigned tasks' => 2, 'Completed tasks' => 1, 'Suspended customers' => 0, 'Suspended providers' => 0, 'Pending verifications' => 0, 'Open reports' => 0, 'Hidden tasks' => 0,
         ])->assertViewHas('activity', fn ($activity) => $activity->contains('label', 'Task completed'));
     }
 
@@ -85,7 +85,7 @@ class AdminDashboardTest extends TestCase
         $this->get('/admin/customers?sort=oldest')->assertViewHas('users', fn ($page) => $page->count() === 20 && $page->first()->id === $users[0]->id);
         $this->get('/admin/customers?page=2&sort=oldest')->assertViewHas('users', fn ($page) => $page->count() === 4)->assertSee('sort=oldest', false);
         $this->get('/admin/customers/'.$known->id)->assertSee($known->email)->assertDontSee($known->password)->assertDontSee('remember_token');
-        $this->get('/admin/providers/'.$provider->id)->assertSee('Verification not implemented');
+        $this->get('/admin/providers/'.$provider->id)->assertSee('Not verified');
         $this->get('/admin/providers/'.$known->id)->assertNotFound();
         $this->get('/admin/customers/'.$provider->id)->assertNotFound();
         $this->get('/admin/customers/'.$admin->id)->assertNotFound();

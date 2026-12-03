@@ -18,13 +18,13 @@ class BidAcceptanceService
             return DB::transaction(function () use ($customer, $postId, $bidId) {
                 // Match F3 submit/withdraw and customer CRUD: post first, then bid.
                 $post = BiddingPost::where('customer_id', $customer->id)->lockForUpdate()->findOrFail($postId);
-                abort_unless($post->customer?->account_type === 'customer', 403);
+                abort_unless($post->customer?->account_type === 'customer' && $post->customer->isActive(), 403);
                 if (! $post->canSelectBid()) {
                     throw ValidationException::withMessages(['bid' => 'This task cannot select a provider: it is closed, already selected, or its service date has passed.']);
                 }
                 $bid = $post->bids()->lockForUpdate()->findOrFail($bidId);
                 $provider = User::whereKey($bid->provider_id)->lockForUpdate()->first();
-                if ($bid->status !== 'submitted' || $provider?->account_type !== 'provider' || (float) $bid->amount <= 0) {
+                if ($bid->status !== 'submitted' || $provider?->account_type !== 'provider' || ! $provider->isActive() || (float) $bid->amount <= 0) {
                     throw ValidationException::withMessages(['bid' => 'This proposal or provider is no longer eligible for selection.']);
                 }
                 $selection = TaskAssignment::create([
