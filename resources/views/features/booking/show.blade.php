@@ -32,4 +32,5 @@
 @if($booking->created_at->gte(now()->subDays(180)))
 <p><a class="button button-outline" href="{{ route('disputes.create', ['service_type' => 'booking', 'service_id' => $booking->id]) }}">Open a service dispute</a></p>
 @else<p>New service cases must be opened within 180 days of booking creation.</p>@endif
+<p class="booking-notice">Payment unavailable until service confirmation is implemented.</p>
 @endsection

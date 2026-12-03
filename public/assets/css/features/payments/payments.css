@@ -1,0 +1,10 @@
+/* Scoped simulation interfaces reuse the established cream/green workspaces. */
+.finance-workspace{min-width:0;overflow-wrap:anywhere}.finance-workspace h1,.finance-workspace h2{font-family:var(--font-heading)}
+.finance-notice{padding:20px 24px;margin:0 0 24px;border:1px solid #bfcaaa;border-left:4px solid #657a48;border-radius:8px;background:#e8ecdf;color:var(--ink);line-height:1.7}
+.finance-notice strong{font-size:14px}.finance-notice p{font-size:12px;margin:7px 0 0}
+.finance-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:25px 0}.finance-facts dt{font-size:11px;font-weight:700;color:var(--muted);margin-bottom:8px}.finance-facts dd{margin:0;font-size:14px;line-height:1.7;overflow-wrap:anywhere}
+.finance-event{padding:17px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.finance-workspace .admin-prose{white-space:pre-line;line-height:1.8}
+.finance-scroll{position:relative;overflow:auto;max-width:100%}.finance-table{width:100%;min-width:700px;border-collapse:collapse;text-align:left;font-size:12px}.finance-table th,.finance-table td{padding:16px;border-bottom:1px solid var(--line);max-width:300px;overflow-wrap:anywhere;vertical-align:top}.finance-table small{display:block;color:var(--muted);margin-top:7px;font-size:11px}
+.finance-filter{max-width:none;grid-template-columns:minmax(150px,1fr) minmax(120px,1fr) auto auto;align-items:end}.finance-filter a{padding-bottom:12px}
+.finance-hold{padding:16px;background:#efe5ca;border-radius:6px;line-height:1.8}
+@media(max-width:900px){.finance-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.finance-facts,.finance-filter{grid-template-columns:minmax(0,1fr)}.finance-notice{padding:18px}.finance-workspace h1{font-size:34px}}

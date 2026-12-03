@@ -1,0 +1,12 @@
+<section class="admin-panel admin-detail"><h2>{{ $payment->reference }}</h2><span class="management-badge {{ $payment->status }}">{{ ucfirst(str_replace('_',' ',$payment->status)) }} · Simulated</span>
+<dl class="finance-facts"><div><dt>Customer</dt><dd>{{ $payment->customer->name }}</dd></div><div><dt>Selected provider</dt><dd>{{ $payment->provider->name }}</dd></div><div><dt>Service</dt><dd>{{ $payment->assignment->post->title }} · Assignment #{{ $payment->task_assignment_id }}</dd></div><div><dt>Agreed amount</dt><dd>{{ \App\Features\Payments\Money::format($payment->amount) }}</dd></div><div><dt>Simulated refunds processed</dt><dd>{{ \App\Features\Payments\Money::format($payment->refunded_amount) }}</dd></div><div><dt>Successful simulation timestamp</dt><dd>{{ $payment->paid_at?->format('d M Y, H:i') ?? 'No successful collection' }}</dd></div></dl>
+<p>This is not a real financial receipt. It reflects simulated stored attempts. Service completion and agreed price alone do not establish payment.</p>
+@if($admin)<a href="{{ route('admin.assignments.show',$payment->task_assignment_id) }}">Inspect original completed assignment</a>@else<a href="{{ route('customer.assignments.show',$payment->task_assignment_id) }}">View original assignment</a>@endif
+</section>
+<section class="admin-panel admin-detail"><h2>Simulated payment attempts</h2>
+@forelse($attempts as $attempt)<article class="finance-event"><strong>{{ $attempt->reference }}</strong><p>{{ ucfirst($attempt->outcome) }} · {{ \App\Features\Payments\Money::format($attempt->amount) }} · {{ $attempt->processed_at->format('d M Y, H:i') }}</p></article>@empty<p>No attempts recorded.</p>@endforelse
+@include('features.admin-dashboard.pagination',['paginator'=>$attempts,'label'=>'Payment attempt pages'])</section>
+<section class="admin-panel admin-detail"><h2>Refund requests</h2>
+@forelse($refunds as $item)<article class="finance-event"><a href="{{ route($admin?'admin.refunds.show':'refunds.show',$item->id) }}">{{ $item->reference }}</a><p>{{ \App\Features\Payments\Money::format($item->requested_amount) }} · {{ str_replace('_',' ',$item->status) }}</p></article>@empty<p>No refund requests.</p>@endforelse
+@include('features.admin-dashboard.pagination',['paginator'=>$refunds,'label'=>'Refund request pages'])</section>
+<section class="admin-panel admin-detail"><h2>Balanced simulation journal</h2>@include('features.payments.ledger')</section>

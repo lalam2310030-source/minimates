@@ -119,3 +119,16 @@ Existing Reports/audit tables are reused without duplication or schema replaceme
 All eleven existing tables retained their values after a full private backup and
 batch 11 migration. Populated cases prevent destructive rollback.
 See [F8.2 constraints, models and rollback policy](DISPUTES.md).
+
+## F8.3 simulated finance schema
+
+Migration `2026_12_03_000004_create_simulated_finance.php` adds payments,
+payment_transactions, refund_requests, refund_transactions, provider_payouts and
+financial_ledger_entries. Assignment identity and operation/payment composite FKs,
+generated unique success/unresolved-request keys, positive DECIMAL bounds and
+one-origin journal checks protect accounting integrity. Values use BDT, simulated
+mode and an explicit zero fee. Transactional locks enforce dynamic refund/payout
+exposure; immutable application records preserve attempts/refunds/journal history.
+After a private full backup, batch 12 applied with all 15 existing application
+tables verified unchanged. Populated finance tables prevent lossy rollback.
+See [F8.3 tables, models, constraints and accounting policy](PAYMENTS.md).

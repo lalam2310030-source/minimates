@@ -12,11 +12,14 @@
 | F8 Admin dashboard | Live KPIs, customer/provider inspection, booking/task/bid/assignment/F6 monitoring, SQL analytics, audit foundation and responsive read-only management. |
 | F8.1 Admin management | Audited suspension/reactivation, professional verification/private evidence, independent task moderation, eligible reports and transactional review. |
 | F8.2 Service disputes | Participant complaints/responses/private evidence, admin investigation/internal notes, versioned decisions, case history and audit integration. |
+| F8.3 Simulated finance | Completed-assignment checkout/history, refund approval and separate execution, held/net provider payouts, balanced journal, exact analytics and audited administration. |
 
 F4 does not record service completion, payments or provider earnings. Review the
 feature branch against `develop`; merging is a separate review action.
 
 F8.1 implements suspension/reactivation, professional verification, task moderation
-and reports. F8.2 adds documented service dispute resolution. Payment/refund/payout
-execution, automatic sanctions and case reopening remain future work.
-See [F8](ADMIN_DASHBOARD.md), [F8.1](ADMIN_MANAGEMENT.md) and [F8.2](DISPUTES.md).
+and reports. F8.2 adds documented service dispute resolution. F8.3 adds simulated
+payments/refunds/payouts. Real payment processing, post-payout adjustments,
+automatic sanctions and case reopening remain future work.
+See [F8](ADMIN_DASHBOARD.md), [F8.1](ADMIN_MANAGEMENT.md), [F8.2](DISPUTES.md)
+and [F8.3](PAYMENTS.md). All F8.3 operations are Simulation Only.

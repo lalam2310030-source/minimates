@@ -1,0 +1,4 @@
+<section class="admin-panel admin-detail"><h2>Simulation-only financial overview</h2><p>All figures are academic accounting records in BDT, not company revenue or bank funds.</p>
+<dl class="finance-facts">@foreach(['collected'=>'Gross successful simulated collections','pending'=>'Pending payment requests','failed'=>'Failed simulated attempts','refund_pending'=>'Refund requests awaiting review','refund_approved'=>'Approved refunds awaiting processing','refund_total'=>'Simulated refunds processed','outstanding'=>'Outstanding provider obligations (including holds)','payout_total'=>'Simulated payouts processed','cash_balance'=>'Simulated cash / payable balance'] as $key=>$label)
+<div><dt>{{ $label }}</dt><dd>{{ in_array($key,['pending','failed','refund_pending','refund_approved'],true)?number_format($financialStats[$key]):\App\Features\Payments\Money::displayCents($financialStats[$key]) }}</dd></div>@endforeach</dl>
+</section>

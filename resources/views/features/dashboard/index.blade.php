@@ -305,6 +305,7 @@ How it works: Displays owned booking totals/history, status filtering and catalo
 </section>
 
                 @include('features.disputes.recent')
+<section class="dashboard-section"><h2>Simulated payment history</h2><p><a href="{{ route('payments.index') }}">Review payments and refund status</a>. Simulation Only: no real funds move.</p></section>
 <footer class="customer-footer">
 <span>&copy; <?= date('Y') ?> MiniMates</span>
 <span>Everyday Services, Made Easier.</span>
