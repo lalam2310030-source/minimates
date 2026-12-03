@@ -25,4 +25,5 @@
         @include('features.provider.pagination', ['paginator' => $bids])
     </section>
 </div>
+@if($task->selection) @include('features.payments.pay-now',['assignment'=>$task->selection]) @endif
 @endsection

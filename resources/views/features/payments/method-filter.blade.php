@@ -1,0 +1,1 @@
+<label>Payment method<select name="method"><option value="">All methods</option>@foreach(['cash'=>'Cash','digital'=>'Digital Payment','card'=>'Card','minipay'=>'MiniPay','legacy'=>'Legacy / unknown'] as $value=>$label)<option value="{{ $value }}" @selected(request('method')===$value)>{{ $label }}</option>@endforeach</select></label>

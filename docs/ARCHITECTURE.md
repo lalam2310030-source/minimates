@@ -221,3 +221,12 @@ refund reservations, collections, open-case holds and payout exposure. Journal
 legs and audit commit with the operation. Approval and execution remain separate.
 Feature Blade/CSS extends the current member/admin layouts without a gateway.
 See [F8.3 architecture, ledger and route permissions](PAYMENTS.md).
+
+## F8.3.1 methods, offers and commission
+
+PaymentMethods handles cash statements/reconciliation/settlement; PaymentOffers
+validates current quotes/redemptions; AdminCommission versions future proposal
+terms and audits offer configuration; ProviderEarnings is owner-scoped. F3 discloses
+and snapshots policy, F4 preserves it, and checkout uses the agreement. SettlementMath
+allocates discounted refunds cumulatively without floats or overflow. Existing
+payment/refund/payout services and ledger remain shared. See [F8.3.1](MINIPAY.md).

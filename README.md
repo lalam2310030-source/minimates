@@ -182,3 +182,14 @@ pending bookings remain ineligible; the academic platform fee is zero. Refund/
 payout exposure, idempotency and concurrent processing are guarded transactionally.
 Back up before applying the additive six-table migration. See
 [F8.3 rules, routes, schema, verification and source manifest](docs/PAYMENTS.md).
+
+## F8.3.1 four payment methods and MiniPay
+
+My Bidding Posts now leads from confirmed completion to **Pay Now**, then Cash,
+Digital Payment, Card or MiniPay. Cash requires independent participant statements;
+electronic methods are simulators. Admin manages platform-funded offers, versioned
+future-proposal commission and separate simulated cash commission settlement.
+Providers see agreed fees/net and settlement status. Refunds reconcile actual
+customer payable, promotion cost and provider entitlement. Legacy agreements remain.
+**Simulation Only:** no funds, credentials or stored wallet. Back up before the
+additive migration. See [F8.3.1 report](docs/MINIPAY.md).

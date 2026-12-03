@@ -14,6 +14,6 @@ class FinancialDecisionRequest extends FinancialRequest
 
     public function rules(): array
     {
-        return ['reason' => ['required', 'string', 'min:20', 'max:2000', 'regex:/\S/u'], 'confirmed' => ['accepted'], 'expected_status' => ['required', 'string', Rule::in(['submitted', 'under_review', 'approved', 'pending'])]];
+        return ['reason' => ['required', 'string', 'min:20', 'max:2000', 'regex:/\S/u'], 'confirmed' => ['accepted'], 'expected_status' => ['required', 'string', Rule::in(['submitted', 'under_review', 'approved', 'pending', 'pending_cash_confirmation', 'cash_acknowledged', 'partially_refunded'])]];
     }
 }

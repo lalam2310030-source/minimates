@@ -27,10 +27,12 @@ class BidAcceptanceService
                 if ($bid->status !== 'submitted' || $provider?->account_type !== 'provider' || ! $provider->isActive() || (float) $bid->amount <= 0) {
                     throw ValidationException::withMessages(['bid' => 'This proposal or provider is no longer eligible for selection.']);
                 }
-                $selection = TaskAssignment::create([
+                $selection = new TaskAssignment;
+                $selection->forceFill([
                     'post_id' => $post->id, 'accepted_bid_id' => $bid->id,
                     'provider_id' => $provider->id, 'selected_at' => now(), 'status' => 'selected',
-                ]);
+                    'commission_policy_id' => $bid->commission_policy_id, 'commission_bps' => $bid->commission_bps,
+                ])->save();
                 $post->status = 'closed';
                 $post->save();
 

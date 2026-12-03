@@ -4,6 +4,7 @@ use App\Features\AdminAnalytics\AdminAnalyticsController;
 use App\Features\AdminAssignments\AdminAssignmentController;
 use App\Features\AdminAuth\AdminLoginController;
 use App\Features\AdminBookings\AdminBookingController;
+use App\Features\AdminCommission\AdminFinanceController;
 use App\Features\AdminDashboard\AdminAuditController;
 use App\Features\AdminDashboard\AdminDashboardController;
 use App\Features\AdminDisputes\AdminDisputeController;
@@ -28,6 +29,7 @@ use App\Features\Disputes\DisputeController;
 use App\Features\Disputes\DisputeEvidenceController;
 use App\Features\Disputes\DisputeResponseController;
 use App\Features\Login\LoginController;
+use App\Features\PaymentMethods\CashController;
 use App\Features\Payments\PaymentController;
 use App\Features\Profile\ProfileController;
 use App\Features\Provider\BidHistoryController;
@@ -35,6 +37,7 @@ use App\Features\Provider\ProviderDashboardController;
 use App\Features\Provider\ProviderProfileController;
 use App\Features\Provider\TaskDiscoveryController;
 use App\Features\ProviderBidding\ProviderBidController;
+use App\Features\ProviderEarnings\EarningsController;
 use App\Features\ProviderPayouts\ProviderPayoutController;
 use App\Features\ProviderVerification\ProviderVerificationController;
 use App\Features\Refunds\RefundController;
@@ -73,6 +76,7 @@ Route::get('/register.php', fn () => redirect()->route('register', [], 301));
 Route::post('/logout', LogoutController::class)->middleware('auth')->name('logout');
 
 Route::middleware(['auth', 'role:customer'])->group(function () {
+    Route::post('/payments/{payment}/cash-arrangement', [CashController::class, 'arrange'])->whereNumber('payment')->middleware('throttle:financial-checkout')->name('payments.cash-arrangement');
     Route::get('/payments', [PaymentController::class, 'index'])->name('payments.index');
     Route::post('/payments/initiate', [PaymentController::class, 'initiate'])->middleware('throttle:financial-initiate')->name('payments.initiate');
     Route::get('/payments/{payment}', [PaymentController::class, 'show'])->whereNumber('payment')->name('payments.show');
@@ -84,11 +88,15 @@ Route::middleware(['auth', 'role:customer'])->group(function () {
     Route::get('/refunds/{refund}', [RefundController::class, 'show'])->whereNumber('refund')->name('refunds.show');
 });
 Route::middleware(['auth', 'role:provider'])->group(function () {
+    Route::get('/provider/earnings', [EarningsController::class, 'index'])->name('provider.earnings.index');
+    Route::get('/provider/earnings/{payment}', [EarningsController::class, 'show'])->whereNumber('payment')->name('provider.earnings.show');
     Route::get('/provider/payouts', [ProviderPayoutController::class, 'index'])->name('provider.payouts.index');
     Route::get('/provider/payouts/{payout}', [ProviderPayoutController::class, 'show'])->whereNumber('payout')->name('provider.payouts.show');
 });
 
 Route::middleware(['auth', 'role:member'])->group(function () {
+    Route::post('/payments/{payment}/cash-confirmation', [CashController::class, 'acknowledge'])->whereNumber('payment')->middleware('throttle:financial-cash')->name('payments.cash-confirmation');
+    Route::post('/refunds/{refund}/cash-confirmation', [CashController::class, 'refund'])->whereNumber('refund')->middleware('throttle:financial-cash')->name('refunds.cash-confirmation');
     Route::get('/disputes', [DisputeController::class, 'index'])->name('disputes.index');
     Route::get('/disputes/create', [DisputeController::class, 'create'])->name('disputes.create');
     Route::post('/disputes', [DisputeController::class, 'store'])->middleware('throttle:5,60')->name('disputes.store');
@@ -150,6 +158,18 @@ Route::middleware(['auth', 'role:provider'])->group(function () {
     Route::patch('/provider/bids/{bid}/withdraw', [ProviderBidController::class, 'withdraw'])->whereNumber('bid')->name('provider.bids.withdraw');
 });
 Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
+    foreach (['minipay', 'minipay/offers', 'commission', 'cash-payments', 'commission-settlements'] as $section) {
+        Route::get('/'.$section, [AdminFinanceController::class, 'index'])->defaults('financeSection', $section)->name('admin.finance.'.str_replace('/', '.', $section));
+    }
+    Route::patch('/commission', [AdminFinanceController::class, 'commission'])->name('admin.commission.update');
+    Route::post('/minipay/offers', [AdminFinanceController::class, 'offer'])->defaults('offerAction', 'create')->name('admin.offers.store');
+    Route::patch('/minipay/offers/{offer}', [AdminFinanceController::class, 'offer'])->whereNumber('offer')->defaults('offerAction', 'update')->name('admin.offers.update');
+    foreach (['activate', 'deactivate'] as $action) {
+        Route::post('/minipay/offers/{offer}/'.$action, [AdminFinanceController::class, 'offer'])->whereNumber('offer')->defaults('offerAction', $action)->name('admin.offers.'.$action);
+    }
+    Route::post('/cash-payments/{payment}/reconcile', [AdminFinanceController::class, 'reconcile'])->whereNumber('payment')->name('admin.cash.reconcile');
+    Route::post('/refunds/{refund}/cash-reconcile', [AdminFinanceController::class, 'reconcileRefund'])->whereNumber('refund')->name('admin.cash.refund-reconcile');
+    Route::post('/commission-settlements/{payment}', [AdminFinanceController::class, 'settle'])->whereNumber('payment')->name('admin.commission.settle');
     Route::get('/payments', [AdminPaymentController::class, 'index'])->name('admin.payments.index');
     Route::get('/payments/{payment}', [AdminPaymentController::class, 'show'])->whereNumber('payment')->name('admin.payments.show');
     Route::get('/refunds', [AdminRefundController::class, 'index'])->name('admin.refunds.index');

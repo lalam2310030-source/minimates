@@ -17,6 +17,7 @@
     <article class="provider-panel proposal-detail">
         <span class="eyebrow">YOUR BID AMOUNT</span><strong class="proposal-price">BDT {{ number_format($bid->amount, 2) }}</strong>
         @if($bid->post && ($bid->amount < $bid->post->budget_min || $bid->amount > $bid->post->budget_max))<p class="proposal-budget-feedback is-outside">Your bid is outside the customer's budget range.</p>@endif
+        <p>Agreed provider commission {{ \App\Features\Payments\Money::decimal($bid->commission_bps ?? 0) }}% / {{ $bid->commission_policy_id?'Policy #'.$bid->commission_policy_id:'Legacy zero fee' }}. Future settings do not change this proposal.</p>
         <h2>Proposal message</h2><p class="provider-description">{{ $bid->message }}</p>
         @include('features.provider-bidding.withdraw')
         @if(!$bid->canWithdraw())<p class="proposal-help">{{ $bid->status === 'withdrawn' ? 'This proposal has been withdrawn. Its history is retained, and it cannot be resubmitted.' : 'Withdrawal is unavailable because this task is no longer open for proposals.' }}</p>@endif
