@@ -33,6 +33,13 @@ return [
     */
 
     'disks' => [
+        'verification' => [
+            'driver' => 'local',
+            'root' => storage_path('app/private/provider-verification'),
+            'visibility' => 'private',
+            'serve' => false,
+            'throw' => true,
+        ],
 
         'local' => [
             'driver' => 'local',

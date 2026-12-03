@@ -39,7 +39,7 @@ class TaskAssignmentPolicy
 
     public function viewAsProvider(User $user, TaskAssignment $assignment): bool
     {
-        return $user->account_type === 'provider' && $assignment->provider_id === $user->id;
+        return $user->isActive() && $user->account_type === 'provider' && $assignment->provider_id === $user->id;
     }
 
     public function acknowledge(User $user, TaskAssignment $assignment): bool
@@ -50,6 +50,6 @@ class TaskAssignmentPolicy
 
     public function viewAsCustomer(User $user, TaskAssignment $assignment): bool
     {
-        return $user->account_type === 'customer' && $assignment->post?->customer_id === $user->id;
+        return $user->isActive() && $user->account_type === 'customer' && $assignment->post?->customer_id === $user->id;
     }
 }

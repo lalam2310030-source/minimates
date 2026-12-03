@@ -186,3 +186,15 @@ F1–F6 models remain authoritative. There is no global policy bypass or admin
 business mutation. SQL aggregates, bounded feeds, eager loading and pagination
 control query size. Audit foundation has no HTTP write endpoint or view logging.
 See [F8 controllers, query semantics and verification](ADMIN_DASHBOARD.md).
+
+## F8.1 management and moderation
+
+New AdminManagement, ProviderVerification, AdminVerification, Reports and
+AdminReports feature modules extend F8. Central active-account middleware revokes
+suspended member sessions on protected requests; login and F6 policies reinforce
+the restriction. Services lock business records and append existing AdminAuditLog
+events in the same transaction. Verification uses a unique generated pending key
+and private authenticated evidence downloads. Task moderation is independent of
+lifecycle state. Report targets use concrete allowlisted FKs and relationship
+eligibility; report decisions never punish targets automatically.
+See [F8.1 architecture and operational rules](ADMIN_MANAGEMENT.md).

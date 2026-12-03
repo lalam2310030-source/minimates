@@ -19,6 +19,8 @@ class BidService
             return DB::transaction(function () use ($provider, $postId, $data) {
                 // Customer edits/closure and provider mutations all lock the same post first.
                 $post = BiddingPost::lockForUpdate()->findOrFail($postId);
+                $provider = User::lockForUpdate()->findOrFail($provider->id);
+                abort_unless($provider->isProvider() && $provider->isActive(), 403);
                 if (! $post->canReceiveBids()) {
                     throw ValidationException::withMessages(['task' => 'This task is no longer open for proposals.']);
                 }

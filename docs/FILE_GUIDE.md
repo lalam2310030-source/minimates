@@ -232,3 +232,18 @@ F4 selection summary and accepted proposal views link to this workflow.
 - `tests/Feature/AdminDashboard/`, `tests/Browser/admin-dashboard.cjs`: automated/browser verification.
 - `tools/admin-dashboard-qa.php`: isolated MariaDB QA and backup/migration checks.
 - `docs/ADMIN_DASHBOARD.md`: complete file map, route list, data semantics and results.
+
+## F8.1 admin management and moderation
+
+- `app/Features/AdminManagement/`: confirmation request, account/moderation services,
+  explicit admin authorization, safe transactional audit helper and controllers.
+- `app/Features/ProviderVerification/`, `AdminVerification/`: submission, private
+  evidence, reviews and status history.
+- `app/Features/Reports/`, `AdminReports/`: eligible targets, private submissions and review queue/transitions.
+- `app/Http/Middleware/EnsureActiveAccount.php`: persisted suspension enforcement across existing sessions.
+- `app/Models/ProviderVerificationRequest.php`, `Report.php`: guarded review/report models and relationships.
+- `database/migrations/2026_12_03_000002_add_admin_management.php`: additive schema/constraints/indexes.
+- Matching feature folders under `resources/views/features/`, shared admin-management CSS and F8 navigation extensions.
+- `tests/Feature/Admin{Management,Verification,Moderation,Reports}/`: safety, lifecycle, authorization and migration tests.
+- `tools/admin-management-qa.php`, `tests/Browser/admin-management.cjs`: isolated MariaDB/Chrome and concurrency QA.
+- `docs/ADMIN_MANAGEMENT.md`: complete workflow, schema, route, security and verification report.

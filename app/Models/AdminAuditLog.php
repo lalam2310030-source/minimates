@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-/** Read-only audit foundation. No HTTP write endpoint or dashboard-view logging. */
+/** Append-only administrative decisions; no HTTP edit/delete or page-view logging. */
 class AdminAuditLog extends Model
 {
     public const UPDATED_AT = null;

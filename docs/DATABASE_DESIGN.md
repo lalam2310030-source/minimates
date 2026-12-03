@@ -93,3 +93,16 @@ remove populated logs. Composite account-type/status/date indexes support admin
 filtering/ordering; index rollback preserves data. Both migrations passed isolated
 MariaDB setup and were applied as batch 9 after a private full backup. All eight
 existing table digests matched. See [migration details](ADMIN_DASHBOARD.md).
+
+## F8.1 additive management schema
+
+Migration `2026_12_03_000002_add_admin_management.php` adds active/suspended
+`users.account_status`, visible/hidden `bidding_posts.moderation_status`,
+`provider_verification_requests` and `reports`, plus filtering indexes. Existing
+users/tasks default active/visible. Role and task lifecycle remain unchanged.
+Verification has a generated unique key for one pending request/provider.
+Reports use concrete user/post FKs and an exactly-one-target constraint. All FKs
+preserve historical records. Existing audit metadata records before/after/reason
+inside each business transaction; no duplicate audit table is introduced.
+Rollback refuses lossy removal once management/audit data exists.
+See [F8.1 constraints, relationships and deployment](ADMIN_MANAGEMENT.md).

@@ -9,3 +9,10 @@ and additive migrations with a database backup before deployment.
 
 See [F8 implementation and verification](ADMIN_DASHBOARD.md). Credentials,
 backups, QA context and screenshots remain in ignored private storage.
+
+F8.1 uses `feature/admin-management` from updated `develop` at F8 merge `bd265f6`.
+Tracking: [Issue #11](https://github.com/lalam2310030-source/minimates/issues/11).
+Push only that feature branch and open the PR against `develop`; request teammate
+review and wait for required Actions checks. Do not automatically merge.
+Review the additive migration, active-session enforcement, private evidence,
+report eligibility and audit atomicity. See [F8.1](ADMIN_MANAGEMENT.md).

@@ -12,4 +12,5 @@
         </aside>
     </div>
 </div>
+<p><a href="{{ route('reports.create', ['target_type' => 'user', 'target_id' => $assignment->post->customer_id]) }}">Report customer</a></p>
 @endsection

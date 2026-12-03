@@ -4,13 +4,23 @@ namespace App\Features\AdminDashboard;
 
 use App\Models\AdminAuditLog;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class AdminAuditController
 {
     public function index(Request $request)
     {
-        $request->validate(['page' => ['nullable', 'integer', 'min:1', 'max:100000']]);
+        $filters = AdminFilters::read($request, [], [
+            'admin_id' => ['nullable', 'integer', 'min:1'], 'action' => ['nullable', 'string', 'max:80'],
+            'target_type' => ['nullable', Rule::in(['user', 'bidding_post', 'verification_request', 'report'])], 'target_id' => ['nullable', 'integer', 'min:1'],
+        ]);
+        $query = AdminAuditLog::with('admin');
+        foreach (['admin_id', 'action', 'target_type', 'target_id'] as $key) {
+            if (! empty($filters[$key])) {
+                $query->where($key, $filters[$key]);
+            }
+        }
 
-        return view('features.admin-dashboard.audit', ['logs' => AdminAuditLog::with('admin')->latest('id')->paginate(20)]);
+        return view('features.admin-dashboard.audit', ['logs' => AdminFilters::apply($query, $filters)->paginate(20)->withQueryString()]);
     }
 }

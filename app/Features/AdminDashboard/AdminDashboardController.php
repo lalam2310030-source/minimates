@@ -5,6 +5,8 @@ namespace App\Features\AdminDashboard;
 use App\Models\Bid;
 use App\Models\BiddingPost;
 use App\Models\Booking;
+use App\Models\ProviderVerificationRequest;
+use App\Models\Report;
 use App\Models\TaskAssignment;
 use App\Models\User;
 use Illuminate\Contracts\View\View;
@@ -23,6 +25,11 @@ class AdminDashboardController
             'Submitted bids' => Bid::where('status', 'submitted')->count(),
             'Selected / assigned tasks' => TaskAssignment::count(),
             'Completed tasks' => TaskAssignment::where('status', 'completed')->count(),
+            'Suspended customers' => User::where('account_type', 'customer')->where('account_status', 'suspended')->count(),
+            'Suspended providers' => User::where('account_type', 'provider')->where('account_status', 'suspended')->count(),
+            'Pending verifications' => ProviderVerificationRequest::where('status', 'pending')->count(),
+            'Open reports' => Report::whereIn('status', ['submitted', 'under_review'])->count(),
+            'Hidden tasks' => BiddingPost::where('moderation_status', 'hidden')->count(),
         ];
         $activity = collect();
         foreach ([

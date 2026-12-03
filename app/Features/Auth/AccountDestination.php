@@ -44,7 +44,10 @@ class AccountDestination
         $middleware = $route->gatherMiddleware();
         $roleMiddleware = $user->isAdmin() ? 'admin' : 'role:'.$user->account_type;
 
-        return in_array('auth', $middleware, true) && in_array($roleMiddleware, $middleware, true)
+        $hasRole = in_array($roleMiddleware, $middleware, true)
+            || (! $user->isAdmin() && in_array('role:member', $middleware, true));
+
+        return in_array('auth', $middleware, true) && $hasRole
             ? $intended : $fallback;
     }
 }
