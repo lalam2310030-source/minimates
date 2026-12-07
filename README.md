@@ -14,6 +14,24 @@ Local preview: <http://localhost:8080/minimates/>
 
 See [local setup](docs/LOCAL_SETUP.md) for the Apache public directory and URL configuration.
 
+## Immersive public website
+
+The public landing page uses the red, black and off-white design system, original
+metallic SVG illustrations and a continuous scroll-driven ribbon. Login,
+registration and public service discovery share the visual tokens. Dashboards
+and financial workflows retain their existing interfaces.
+
+Built frontend assets are committed for XAMPP, so Node is only needed when
+changing the animation source or upgrading dependencies:
+
+```sh
+npm ci
+npm run build
+```
+
+See [redesign implementation and verification](docs/IMMERSIVE_REDESIGN.md) for
+the component map, browser checks, screenshots, measured results and limitations.
+
 ## Feature ownership
 
 | Feature | Backend | Views | Assets | Tests |
