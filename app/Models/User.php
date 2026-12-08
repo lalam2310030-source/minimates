@@ -23,6 +23,43 @@ class User extends Authenticatable
 
     protected $hidden = ['password', 'remember_token'];
 
+    protected $attributes = ['account_status' => 'active'];
+
+    public function isActive(): bool
+    {
+        return $this->account_status === 'active';
+    }
+
+    public function verificationRequests(): HasMany
+    {
+        return $this->hasMany(ProviderVerificationRequest::class, 'provider_id');
+    }
+
+    public function approvedVerification(): HasOne
+    {
+        return $this->hasOne(ProviderVerificationRequest::class, 'provider_id')->where('status', 'approved')->latestOfMany();
+    }
+
+    public function latestVerification(): HasOne
+    {
+        return $this->hasOne(ProviderVerificationRequest::class, 'provider_id')->latestOfMany();
+    }
+
+    public function isCustomer(): bool
+    {
+        return $this->account_type === 'customer';
+    }
+
+    public function isProvider(): bool
+    {
+        return $this->account_type === 'provider';
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->account_type === 'admin';
+    }
+
     public function bookings(): HasMany
     {
         return $this->hasMany(Booking::class, 'customer_id');
