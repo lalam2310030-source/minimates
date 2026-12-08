@@ -1108,3 +1108,25 @@ em {
     transform: none;
   }
 }
+
+/* Native disclosure keeps role navigation usable even before JavaScript loads. */
+.role-login { position: relative; }
+.role-login summary { cursor: pointer; padding: 10px 0; }
+.role-login-options {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  z-index: 20;
+  min-width: 190px;
+  padding: 12px;
+  border: 1px solid var(--ink);
+  border-radius: 12px;
+  background: var(--paper);
+  display: grid;
+  gap: 4px;
+}
+.role-login-options a { display: block; padding: 10px; border-radius: 6px; }
+.role-login-options a:hover, .role-login-options a:focus-visible { background: var(--ink); color: var(--paper); }
+@media (max-width: 767px) {
+  .role-login-options { position: static; margin-top: 8px; }
+}

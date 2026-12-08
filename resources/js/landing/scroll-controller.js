@@ -3,6 +3,20 @@ export function initializeNavigation() {
   const button = header.querySelector('.menu-toggle');
   const menu = document.getElementById(button.getAttribute('aria-controls'));
   const mobile = matchMedia('(max-width: 767px)');
+  const roleLogin = header.querySelector('.role-login');
+  document.addEventListener('click', event => {
+    if (roleLogin && !roleLogin.contains(event.target)) roleLogin.open = false;
+  });
+  document.addEventListener('focusin', event => {
+    if (roleLogin && !roleLogin.contains(event.target)) roleLogin.open = false;
+  });
+  header.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && roleLogin?.open) {
+      event.stopPropagation();
+      roleLogin.open = false;
+      roleLogin.querySelector('summary').focus();
+    }
+  });
   document.documentElement.classList.add('has-menu-js');
   const close = () => {
     menu.classList.remove('is-open');

@@ -62,6 +62,19 @@ const path = require('node:path');
     await navigate('/');
     await wait('document.querySelector("[data-ribbon-path]").style.strokeDasharray !== ""');
     await evaluate('document.fonts.ready');
+    for (const width of [1440, 390]) {
+      await viewport(width, 960);
+      if (width === 390) await evaluate('document.querySelector(".menu-toggle").click()');
+      await evaluate('document.querySelector(".role-login summary").click()');
+      assert(await evaluate('document.querySelector(".role-login").open'), 'Role dropdown opens');
+      assert.deepEqual(await evaluate('[...document.querySelectorAll(".role-login-options a")].map(a=>a.textContent.trim())'), ['Customer Login', 'Provider Login']);
+      await screenshot(`member-login-${width}`);
+      await evaluate('document.querySelector(".role-login summary").focus()');
+      await call('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape' });
+      assert(await evaluate('!document.querySelector(".role-login").open && document.activeElement.matches(".role-login summary")'), 'Escape closes dropdown and returns focus');
+      if (width === 390) await evaluate('document.querySelector(".menu-toggle").click()');
+    }
+    await viewport(1440);
     await sleep(1200);
     assert.equal(await evaluate('document.querySelectorAll("[data-ribbon-path]").length'), 1);
     assert.equal(await evaluate('document.querySelectorAll("h1").length'), 1);
