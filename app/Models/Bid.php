@@ -9,11 +9,17 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 /** Shared data model: Bid. Relationships scope feature queries to their owner. */
 class Bid extends Model
 {
     protected $guarded = ['id'];
+
+    public function selectedAssignment(): HasOne
+    {
+        return $this->hasOne(TaskAssignment::class, 'accepted_bid_id');
+    }
 
     protected function casts(): array
     {

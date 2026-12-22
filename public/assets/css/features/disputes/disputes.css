@@ -1,0 +1,22 @@
+/* Service cases extend existing member/admin workspace components. */
+.dispute-workspace{min-width:0;overflow-wrap:anywhere}
+.dispute-workspace h1,.dispute-workspace h2,.dispute-workspace h3{font-family:var(--font-heading)}
+.dispute-workspace h1{font-size:clamp(32px,4vw,46px)}
+.dispute-workspace .admin-prose{white-space:pre-line;line-height:1.8}
+.dispute-reference{font-size:11px;letter-spacing:.05em;overflow-wrap:anywhere}
+.dispute-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:25px 0}
+.dispute-facts dt{font-size:11px;font-weight:700;color:var(--muted);margin-bottom:7px}
+.dispute-facts dd{margin:0;font-size:13px;line-height:1.7;overflow-wrap:anywhere}
+.dispute-message{padding:22px 0;border-bottom:1px solid var(--line)}
+.dispute-message small,.dispute-evidence-list small{display:block;font-size:11px;color:var(--muted);margin-top:8px}
+.dispute-internal{padding:20px;background:#eee8dd;border-left:3px solid #a47d54;margin:15px 0}
+.dispute-outcome,.dispute-notice{padding:20px;background:#e6eddf;border-radius:7px;line-height:1.8}
+.dispute-history,.dispute-evidence-list{padding-left:22px;line-height:1.8}
+.dispute-history li,.dispute-evidence-list li{margin-bottom:22px;overflow-wrap:anywhere}
+.dispute-history p{margin:8px 0}
+.dispute-filter{max-width:none;grid-template-columns:minmax(150px,1fr) minmax(120px,1fr) auto auto;align-items:end}
+.dispute-filter a{padding-bottom:10px}
+.dispute-recent{margin:28px 0;padding:24px;background:#eeece3;border:1px solid var(--line);border-radius:8px}
+.dispute-recent ul{list-style:none;padding:0}.dispute-recent li{padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.dispute-recent small{display:block;margin-top:6px;font-size:11px;color:var(--muted)}
+@media(max-width:600px){.dispute-facts,.dispute-filter{grid-template-columns:minmax(0,1fr)}.dispute-recent{padding:20px}}

@@ -11,6 +11,9 @@
 </span>
 <span class="mm-eyebrow">YOUR EVERYDAY, MADE EASIER</span>
 <h1 id="login-heading" tabindex="-1">Welcome home.</h1>
+@if(in_array(request('role'), ['customer', 'provider'], true))
+<p>{{ ucfirst(request('role')) }} Login</p>
+@endif
 <p>Your next helping hand is just a login away.</p>
 </div>
                 <?php if (session('registered')): ?>

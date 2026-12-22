@@ -1,0 +1,9 @@
+@extends('layouts.provider')
+@section('title','Provider commission / final settlement')
+@section('content')
+<div class="finance-workspace commission-page"><h1>Provider commission</h1>@include('features.payments.notice')
+<p>Work completion and financial closure are separate. Existing electronic withholding is never collected a second time.</p>
+<form method="get" class="management-form"><label>Commission status<select name="status"><option value="">All statuses</option>@foreach($statuses as $state)<option value="{{ $state }}" @selected(request('status')===$state)>{{ str_replace('_',' ',$state) }}</option>@endforeach</select></label><button class="admin-button" type="submit">Filter commission history</button></form>
+@forelse($obligations as $obligation)<article class="provider-panel"><h2>{{ $obligation->assignment->post->title }}</h2><p>{{ $obligation->financial_label }} &middot; Commission {{ str_replace('_',' ',$obligation->status) }}</p><p>Agreed gross {{ \App\Features\Payments\Money::format($obligation->gross_amount) }} &middot; Commission {{ \App\Features\Payments\Money::decimal($obligation->commission_bps) }}% &middot; Outstanding {{ \App\Features\Payments\Money::displayCents($obligation->outstandingCents()) }}</p><a class="admin-button" href="{{ route($obligation->outstandingCents()>0?'provider.commissions.checkout':'provider.commissions.receipt',$obligation->id) }}">{{ $obligation->outstandingCents()>0?'Pay Commission':'View Commission Receipt' }}</a><p><a href="{{ route('provider.commissions.show',$obligation->id) }}">Commission payment history</a></p></article>@empty<p>No customer-confirmed completed commission obligations.</p>@endforelse
+@include('features.admin-dashboard.pagination',['paginator'=>$obligations,'label'=>'Commission obligation pages'])</div>
+@endsection

@@ -20,10 +20,11 @@
     @forelse($bids as $bid)
         <article class="provider-panel selection-card" id="proposal-{{ $bid->id }}">
             <div class="selection-provider">@if($bid->provider?->photo_url)<img src="{{ $bid->provider->photo_url }}" alt="" width="48" height="48">@endif<div><h2>{{ $bid->provider?->name ?? 'Provider unavailable' }}</h2><span class="proposal-status">{{ $bid->selection_label }}</span></div></div>
+            <a href="{{ route('reports.create', ['target_type' => 'user', 'target_id' => $bid->provider_id]) }}">Report provider</a>
             <strong class="proposal-price">BDT {{ number_format($bid->amount, 2) }}</strong>
             @if($bid->provider?->providerProfile)<p>{{ $bid->provider->providerProfile->headline }}</p><p>{{ $bid->provider->providerProfile->years_experience }} years of experience · {{ $bid->provider->providerProfile->service_area }}</p>@endif
             <p class="provider-description">{{ $bid->message }}</p><p>Submitted {{ $bid->created_at->format('d M Y, g:i a') }} (Bangladesh)</p>
-            @if($task->canSelectBid() && $bid->status === 'submitted' && $bid->provider?->account_type === 'provider')
+            @if($task->canSelectBid() && $bid->status === 'submitted' && $bid->provider?->account_type === 'provider' && $bid->provider->isActive())
                 <a class="button button-primary" href="{{ route('customer.bids.confirm', [$task->id, $bid->id]) }}" data-selection-open data-provider="{{ $bid->provider->name }}" data-price="BDT {{ number_format($bid->amount, 2) }}" data-action="{{ route('customer.bids.accept', [$task->id, $bid->id]) }}">Accept Bid</a>
             @endif
         </article>

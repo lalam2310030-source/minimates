@@ -19,7 +19,7 @@
                         <legend>How will you use MiniMates?</legend>
                         <div class="account-type-options">
                             <label class="account-type-card">
-                                <input type="radio" name="account_type" value="customer" @checked(old('account_type', 'customer') === 'customer')>
+                                <input type="radio" name="account_type" value="customer" @checked(old('account_type', request('account_type') === 'provider' ? 'provider' : 'customer') === 'customer')>
                                 <span class="account-type-inner">
 <span class="account-type-icon account-customer" aria-hidden="true">âŒ‚</span>
 <span>
@@ -31,7 +31,7 @@
 </span>
                             </label>
                             <label class="account-type-card">
-                                <input type="radio" name="account_type" value="provider" @checked(old('account_type') === 'provider')>
+                                <input type="radio" name="account_type" value="provider" @checked(old('account_type', request('account_type') === 'provider' ? 'provider' : 'customer') === 'provider')>
                                 <span class="account-type-inner">
 <span class="account-type-icon account-provider" aria-hidden="true">âœ¦</span>
 <span>

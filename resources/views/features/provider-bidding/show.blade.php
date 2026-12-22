@@ -4,7 +4,7 @@
 <a class="provider-back" href="{{ route('provider.bids.index') }}">&larr; Back to My Bids</a>
 <section class="provider-welcome"><div><span class="eyebrow">PROPOSAL #{{ $bid->id }}</span><h1>Your proposal.</h1><p>{{ $bid->post?->title ?? 'Task unavailable' }}</p></div><span class="proposal-status proposal-status-{{ $bid->status }}">{{ $bid->selection_label }}</span></section>
 <div class="proposal-layout">
-    @if($bid->selection_label === 'Accepted')<div class="notice" role="status">Your bid was accepted. Selected {{ $bid->post->selection->selected_at->format('d M Y, g:i a') }} (Bangladesh). Task progress and work completion will be managed in the upcoming assignment workflow.</div>@endif
+    @if($bid->selection_label === 'Accepted')<div class="notice" role="status">Your bid was accepted. Selected {{ $bid->post->selection->selected_at->format('d M Y, g:i a') }} (Bangladesh). Review the assignment and acknowledge receipt in My Assignments.</div>@endif
     <article class="provider-panel">
         <h2>{{ $bid->post?->title ?? 'Task unavailable' }}</h2>
         <dl class="proposal-facts">
@@ -17,9 +17,11 @@
     <article class="provider-panel proposal-detail">
         <span class="eyebrow">YOUR BID AMOUNT</span><strong class="proposal-price">BDT {{ number_format($bid->amount, 2) }}</strong>
         @if($bid->post && ($bid->amount < $bid->post->budget_min || $bid->amount > $bid->post->budget_max))<p class="proposal-budget-feedback is-outside">Your bid is outside the customer's budget range.</p>@endif
+        <p>Agreed provider commission {{ \App\Features\Payments\Money::decimal($bid->commission_bps ?? 0) }}% / {{ $bid->commission_policy_id?'Policy #'.$bid->commission_policy_id:'Legacy zero fee' }}. Future settings do not change this proposal.</p>
         <h2>Proposal message</h2><p class="provider-description">{{ $bid->message }}</p>
         @include('features.provider-bidding.withdraw')
         @if(!$bid->canWithdraw())<p class="proposal-help">{{ $bid->status === 'withdrawn' ? 'This proposal has been withdrawn. Its history is retained, and it cannot be resubmitted.' : 'Withdrawal is unavailable because this task is no longer open for proposals.' }}</p>@endif
     </article>
 </div>
+@if($bid->post?->selection?->provider_id === auth()->id())<p><a class="button button-primary" href="{{ route('provider.assignments.show', $bid->post->selection->id) }}">View Assignment</a></p>@endif
 @endsection

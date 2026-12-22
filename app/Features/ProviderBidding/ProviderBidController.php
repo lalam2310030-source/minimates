@@ -32,7 +32,7 @@ class ProviderBidController
 
     public function show(Request $request, int $bid): View
     {
-        $proposal = $request->user()->bids()->with('post.customer:id,account_type', 'post.selection')->findOrFail($bid);
+        $proposal = $request->user()->bids()->with('post.customer:id,account_type,account_status', 'post.selection')->findOrFail($bid);
 
         return view('features.provider-bidding.show', ['bid' => $proposal,
             'activePage' => 'bids', 'pageLabel' => 'Proposal details',

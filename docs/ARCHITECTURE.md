@@ -123,3 +123,110 @@ to 2,000 characters and addresses to 255. Views escape customer-entered text. Le
 snapshots do not require a catalog entry to still exist.
 
 See [SERVICE_BOOKING.md](SERVICE_BOOKING.md) for migration, verification and local QA.
+
+## F5 assignment management
+
+`app/Features/TaskAssignment` extends F4 rather than creating a second selection
+system. Controllers query assignments through the existing `User::selections()`
+and `BiddingPost::selection()` relationships. `Bid::selectedAssignment()` supplies
+the reverse accepted-bid relationship. Lists paginate eager-loaded records;
+provider/customer dashboards scope every assignment query to its owner.
+
+Laravel discovers `TaskAssignmentPolicy` by its standard model/policy name.
+Role middleware, policy checks and a FormRequest protect routes. The service
+rechecks identity, winner integrity and eligibility inside a retryable transaction
+with task -> bid -> provider -> assignment locks, matching F3/F4 lock order.
+Status and receipt timestamp are written together. Repeats return the existing
+receipt; they never insert assignments or update the original timestamp.
+See [Task assignments](TASK_ASSIGNMENT.md) for the lifecycle and verification.
+
+## F6 progress and completion
+
+`app/Features/TaskProgress` keeps controllers small and writes through
+`TaskProgressService`. Existing assignment policies authorize the provider or
+task owner; the service rechecks persisted identities and selection eligibility
+inside a transaction with task -> bid -> provider -> customer -> assignment locks.
+An incrementing version rejects stale forms, including confirmations for an older
+completion submission. Every successful mutation and its activity event commit
+together. Retryable transactions handle deadlocks; invalid actions return validation errors.
+
+The activity timeline uses `TaskStatusHistory`; progress events reference
+`TaskProgressUpdate` instead of duplicating messages. F5 acknowledgement now writes
+an event in the same transaction. Legacy selection/receipt timestamps appear in
+the timeline without inventing historical actors. No ordinary edit/delete history
+endpoints exist. See [F6 details](TASK_PROGRESS.md) for transitions and QA.
+
+## F7 administrator authentication
+
+`AdminAuth` shares the `users` provider and `web` session guard with customer and
+provider login. `LoginSession` centralizes Laravel credential verification, session
+rotation and redirect selection. Admin portal attempts add the server-controlled
+admin role to the credentials before authentication; wrong roles receive the same
+generic error as invalid credentials. Both login routes retain the six-per-minute
+Laravel throttle. `AccountDestination` resolves intended local GET routes and
+checks their role middleware, preventing cross-role, external and login-loop redirects.
+
+The `admin` alias maps to `EnsureAdmin`; every admin entry route is inside an
+`auth` + `admin` group. No global policy override exists. Shared logout invalidates
+the session and rotates CSRF, returning admins to their portal and other roles to
+standard login. `User` provides `isCustomer()`, `isProvider()` and `isAdmin()` helpers.
+
+`minimates:admin-create` is an interactive CLI-only provisioning command with hidden
+password input, validation and unique-email enforcement; it always inserts a new
+admin and never promotes an existing user. F8 operations must add explicit policies
+and tests inside the admin route group. See [Admin authentication](ADMIN_AUTH.md).
+
+## F8 admin monitoring
+
+The existing F7 `auth` + `admin` group routes to controllers under AdminDashboard,
+AdminUsers, AdminBookings, AdminTasks, AdminAssignments and AdminAnalytics.
+AdminFilters validates bounded GET searches, dates and allowlisted filters.
+`layouts/admin.blade.php` and shared feature assets provide responsive views.
+F1–F6 models remain authoritative. There is no global policy bypass or admin
+business mutation. SQL aggregates, bounded feeds, eager loading and pagination
+control query size. Audit foundation has no HTTP write endpoint or view logging.
+See [F8 controllers, query semantics and verification](ADMIN_DASHBOARD.md).
+
+## F8.1 management and moderation
+
+New AdminManagement, ProviderVerification, AdminVerification, Reports and
+AdminReports feature modules extend F8. Central active-account middleware revokes
+suspended member sessions on protected requests; login and F6 policies reinforce
+the restriction. Services lock business records and append existing AdminAuditLog
+events in the same transaction. Verification uses a unique generated pending key
+and private authenticated evidence downloads. Task moderation is independent of
+lifecycle state. Report targets use concrete allowlisted FKs and relationship
+eligibility; report decisions never punish targets automatically.
+See [F8.1 architecture and operational rules](ADMIN_MANAGEMENT.md).
+
+## F8.2 service disputes
+
+Disputes are distinct service cases beside F8.1 Reports, reusing existing role/
+account middleware, confirmation/filter/pagination components and audit helper.
+`DisputePolicy` and server-derived booking/assignment parties define the privacy
+boundary. Disputes services lock/version cases; admin actions, history and audit
+commit atomically. Internal notes are filtered from participant messages/history.
+Private evidence uses per-case authorized downloads and rollback file cleanup.
+Original booking/task/assignment/F6 records are read-only to case decisions.
+See [F8.2 lifecycle and query architecture](DISPUTES.md).
+
+## F8.3 simulated financial workflows
+
+Payments/Refunds and role-specific finance features reuse session authentication,
+account enforcement, policies, shared confirmation and transactional admin audit.
+Authoritative completed assignments supply customer/provider/accepted-bid identity
+and price. A pure mock processor records explicit attempts; money uses integer
+cents and DECIMAL persistence. Parent row locks and current locking reads serialize
+refund reservations, collections, open-case holds and payout exposure. Journal
+legs and audit commit with the operation. Approval and execution remain separate.
+Feature Blade/CSS extends the current member/admin layouts without a gateway.
+See [F8.3 architecture, ledger and route permissions](PAYMENTS.md).
+
+## F8.3.1 methods, offers and commission
+
+PaymentMethods handles cash statements/reconciliation/settlement; PaymentOffers
+validates current quotes/redemptions; AdminCommission versions future proposal
+terms and audits offer configuration; ProviderEarnings is owner-scoped. F3 discloses
+and snapshots policy, F4 preserves it, and checkout uses the agreement. SettlementMath
+allocates discounted refunds cumulatively without floats or overflow. Existing
+payment/refund/payout services and ledger remain shared. See [F8.3.1](MINIPAY.md).

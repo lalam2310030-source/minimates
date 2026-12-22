@@ -4,6 +4,7 @@ namespace App\Features\ProviderBidding;
 
 use App\Models\Bid;
 use App\Models\BiddingPost;
+use App\Models\PlatformCommissionSetting;
 use App\Models\User;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
@@ -19,6 +20,8 @@ class BidService
             return DB::transaction(function () use ($provider, $postId, $data) {
                 // Customer edits/closure and provider mutations all lock the same post first.
                 $post = BiddingPost::lockForUpdate()->findOrFail($postId);
+                $provider = User::lockForUpdate()->findOrFail($provider->id);
+                abort_unless($provider->isProvider() && $provider->isActive(), 403);
                 if (! $post->canReceiveBids()) {
                     throw ValidationException::withMessages(['task' => 'This task is no longer open for proposals.']);
                 }
@@ -27,10 +30,19 @@ class BidService
                 }
 
                 // Explicitly assign identity/state; never pass request identity fields into Eloquent.
-                return $provider->bids()->create([
-                    'post_id' => $post->id, 'amount' => $data['amount'],
+                $policy = PlatformCommissionSetting::latest('id')->lockForUpdate()->firstOrFail();
+                if (isset($data['commission_policy_id']) && (int) $data['commission_policy_id'] !== $policy->id) {
+                    throw ValidationException::withMessages(['commission_policy_id' => 'Commission policy changed. Reload and review the new terms before submitting.']);
+                }
+
+                $bid = new Bid;
+                $bid->forceFill([
+                    'post_id' => $post->id, 'provider_id' => $provider->id, 'amount' => $data['amount'],
                     'message' => $data['message'], 'status' => 'submitted',
-                ]);
+                    'commission_policy_id' => $policy->id, 'commission_bps' => $policy->rate_bps,
+                ])->save();
+
+                return $bid;
             }, 3);
         } catch (UniqueConstraintViolationException $exception) {
             // The database unique key remains the final guard, including racing submissions.

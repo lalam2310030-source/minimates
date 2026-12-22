@@ -33,7 +33,7 @@ class BiddingPostController
             $editId = $request->old('post_id') ? (int) $request->old('post_id') : null;
         }
         // Listing step 3: paginate only this customer's posts with their recorded offer counts.
-        $paginator = $request->user()->biddingPosts()->with('selection.provider')->withCount('bids')->latest('created_at')->latest('id')->paginate(10);
+        $paginator = $request->user()->biddingPosts()->with('selection.provider', 'selection.commissionObligation')->withCount('bids')->latest('created_at')->latest('id')->paginate(10);
         $posts = $paginator->getCollection()->map(fn ($p) => array_merge($p->getAttributes(), ['bid_count' => $p->bids_count, 'selection' => $p->selection]))->all();
 
         return view('features.bidding-posts.index', compact('fields', 'editId', 'posts') + [
@@ -61,7 +61,7 @@ class BiddingPostController
     public function show(Request $request, int $post): View
     {
         $request->validate(['page' => ['nullable', 'integer', 'min:1', 'max:100000']]);
-        $task = $request->user()->biddingPosts()->with('selection.provider')->withCount([
+        $task = $request->user()->biddingPosts()->with('selection.provider', 'selection.acceptedBid')->withCount([
             'bids as submitted_bids_count' => fn ($query) => $query->where('status', 'submitted'),
         ])->findOrFail($post);
         $bids = $task->bids()->with('provider:id,name', 'post.selection')->latest('created_at')->latest('id')

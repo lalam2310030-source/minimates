@@ -20,4 +20,5 @@
     <label>Hourly rate in BDT (optional)<input type="number" name="hourly_rate" min="0.01" max="99999999.99" step="0.01" value="{{ $field('hourly_rate', $profile?->hourly_rate) }}"></label>
     <div class="provider-wide"><button class="button button-primary" type="submit">Save professional profile</button><p class="provider-form-help">Your account email stays {{ $user->email }}. Profile details are self-reported.</p></div>
 </form>
+@include('features.provider-verification.status')
 @endsection

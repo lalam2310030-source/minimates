@@ -29,4 +29,8 @@
     </section>
     <div class="booking-actions"><a class="booking-submit booking-link-button" href="{{ route('bookings.index') }}">Back to My Bookings</a><a class="booking-secondary" href="{{ route('dashboard') }}">Customer Dashboard</a></div>
 </div>
+@if($booking->created_at->gte(now()->subDays(180)))
+<p><a class="button button-outline" href="{{ route('disputes.create', ['service_type' => 'booking', 'service_id' => $booking->id]) }}">Open a service dispute</a></p>
+@else<p>New service cases must be opened within 180 days of booking creation.</p>@endif
+<p class="booking-notice">Payment unavailable until service confirmation is implemented.</p>
 @endsection

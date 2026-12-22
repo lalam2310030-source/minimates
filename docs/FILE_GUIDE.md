@@ -178,3 +178,113 @@ Raster photographs in `public/assets/images/` are media, not executable source. 
 | `tests/Browser/service-booking.cjs` | XAMPP browser workflow, responsive layouts, retries and no-JavaScript insertion. |
 | `tools/booking-browser-fixtures.php` | Explicit local-only demo account setup, inspection and guarded cleanup. |
 | `docs/SERVICE_BOOKING.md` | Implementation report, database backup/migration evidence, tests, local walkthrough and PR description. |
+
+## F5 task assignment files
+
+- `app/Features/TaskAssignment/ProviderAssignmentController.php`: owned, filtered, paginated lists; provider detail and receipt actions.
+- `CustomerAssignmentController.php` in that directory: customer assignment detail.
+- `AcknowledgeAssignmentRequest.php`: policy authorization and receipt confirmation.
+- `TaskAssignmentService.php`: locked, idempotent receipt transaction.
+- `app/Policies/TaskAssignmentPolicy.php`: provider/customer ownership rules.
+- `database/migrations/2026_12_01_000001_extend_task_assignments_for_acknowledgement.php`: additive receipt field/index.
+- `resources/views/features/task-assignment/`: provider list/detail, customer detail, task, timeline and confirmation form partials.
+- `public/assets/{css,js}/features/task-assignment/`: scoped responsive styles and submit feedback, registered in `config/frontend.php`.
+- `tests/Feature/TaskAssignment/`: isolated SQLite integration and authorization tests with shared fixtures.
+- `tests/Browser/task-assignment.cjs`, `tools/task-assignment-qa.php`: isolated MariaDB and Chrome end-to-end/concurrency checks.
+- `docs/TASK_ASSIGNMENT.md`: installation, route map, lifecycle and QA procedure.
+
+Existing provider/customer dashboards, provider navigation, bidding-post details,
+F4 selection summary and accepted proposal views link to this workflow.
+
+## F6 task progress
+
+- `app/Features/TaskProgress/`: provider/customer controllers, validated action request and transactional service.
+- `app/Models/TaskProgressUpdate.php`, `TaskStatusHistory.php`: progress and activity relationships.
+- `app/Policies/TaskAssignmentPolicy.php`: shared F5/F6 participant authorization.
+- `database/migrations/2026_12_02_000000_add_task_progress_tracking.php`: additive lifecycle/history schema.
+- `resources/views/features/task-progress/show.blade.php`: shared participant view with role-specific forms.
+- `public/assets/{css,js}/features/task-progress/`: scoped responsive styles and accessible confirmation enhancement; registered in `config/frontend.php`.
+- `tests/Feature/TaskProgress/`: lifecycle, authorization, completion and integrity tests.
+- `tests/Browser/task-progress.cjs`, `tools/task-progress-qa.php`: real-browser and isolated MariaDB concurrency verification.
+- `docs/TASK_PROGRESS.md`: transitions, route map, setup and QA instructions.
+
+## F7 admin authentication
+
+- `app/Console/Commands/CreateAdminUser.php`: trusted interactive provisioning with hidden passwords and no account promotion.
+- `app/Features/AdminAuth/WindowsConsolePassword.php`, `tools/read-console-password.ps1`: Windows masked terminal input using a private password pipe.
+- `app/Features/AdminAuth/`: dedicated login request/controller and protected entry controller.
+- `app/Features/Auth/LoginSession.php`: shared Laravel credential verification and session rotation.
+- `app/Features/Auth/AccountDestination.php`: role-specific fallback and authorized local intended redirects.
+- `app/Http/Middleware/EnsureAdmin.php`, `bootstrap/app.php`: admin middleware and guest routing.
+- `resources/views/features/admin-auth/`: login using the shared auth layout, plus introductory Admin Home.
+- `public/assets/{css,js}/features/admin-auth/`, `config/frontend.php`: scoped dark styles and shared password-toggle initialization.
+- `tests/Feature/AdminAuth/`: authentication, authorization, provisioning and privilege-escalation tests.
+- `tests/Browser/admin-auth.cjs`, `tools/admin-auth-qa.php`: isolated MariaDB provisioning and real-browser regression/security checks.
+- `docs/ADMIN_AUTH.md`: installation, route map, role boundaries, verification and F8 scope.
+
+## F8 admin dashboard
+
+- `app/Features/Admin{Dashboard,Users,Bookings,Tasks,Assignments,Analytics}/`: controllers/filters.
+- `app/Models/AdminAuditLog.php`: guarded audit model and actor relationship.
+- `resources/views/layouts/admin.blade.php`, `resources/views/features/admin-*/`: responsive views/components.
+- `public/assets/{css,js}/features/admin-dashboard/`: shared styles/mobile navigation.
+- `database/migrations/2026_12_03_*`: audit table/monitoring indexes.
+- `tests/Feature/AdminDashboard/`, `tests/Browser/admin-dashboard.cjs`: automated/browser verification.
+- `tools/admin-dashboard-qa.php`: isolated MariaDB QA and backup/migration checks.
+- `docs/ADMIN_DASHBOARD.md`: complete file map, route list, data semantics and results.
+
+## F8.1 admin management and moderation
+
+- `app/Features/AdminManagement/`: confirmation request, account/moderation services,
+  explicit admin authorization, safe transactional audit helper and controllers.
+- `app/Features/ProviderVerification/`, `AdminVerification/`: submission, private
+  evidence, reviews and status history.
+- `app/Features/Reports/`, `AdminReports/`: eligible targets, private submissions and review queue/transitions.
+- `app/Http/Middleware/EnsureActiveAccount.php`: persisted suspension enforcement across existing sessions.
+- `app/Models/ProviderVerificationRequest.php`, `Report.php`: guarded review/report models and relationships.
+- `database/migrations/2026_12_03_000002_add_admin_management.php`: additive schema/constraints/indexes.
+- Matching feature folders under `resources/views/features/`, shared admin-management CSS and F8 navigation extensions.
+- `tests/Feature/Admin{Management,Verification,Moderation,Reports}/`: safety, lifecycle, authorization and migration tests.
+- `tools/admin-management-qa.php`, `tests/Browser/admin-management.cjs`: isolated MariaDB/Chrome and concurrency QA.
+- `docs/ADMIN_MANAGEMENT.md`: complete workflow, schema, route, security and verification report.
+
+## F8.2 complaints and service cases
+
+- `app/Features/Disputes/`: trusted service context, validated participant forms,
+  creation/responses/evidence service, member controllers and paginated case queries.
+- `app/Features/AdminDisputes/`: queue, investigation/decision validation and resolution service.
+- `app/Models/Dispute*.php`, `app/Policies/DisputePolicy.php`: case relations and authorization.
+- `database/migrations/2026_12_03_000003_create_dispute_management.php`: four additive tables and constraints.
+- `resources/views/features/{disputes,admin-disputes}/`: shared case, history/evidence and confirmation interfaces.
+- `public/assets/css/features/disputes/disputes.css`: scoped member/admin case styling.
+- `tests/Feature/{Disputes,AdminDisputes}/`, `tests/Browser/disputes.cjs`: privacy, lifecycle, integrity and browser regressions.
+- `tools/disputes-qa.php`: isolated MariaDB, concurrent final decisions, backup/migration and data verification.
+- `docs/DISPUTES.md`: complete business rules, source manifest, routes and verification.
+
+## F8.3 simulated financial administration
+
+- `app/Features/{Payments,Refunds}/`: exact-cent money, trusted-source locks, mock checkout, refund lifecycle and journal posting.
+- `app/Features/{AdminPayments,AdminRefunds,AdminPayouts,AdminFinancialAnalytics,ProviderPayouts}/`: scoped queues, decisions, settlement holds and analytics.
+- `app/Models/{Payment,PaymentTransaction,RefundRequest,RefundTransaction,ProviderPayout,FinancialLedgerEntry,AppendOnlyFinancialRecord}.php`: relationships and historical protections.
+- `app/Policies/{PaymentPolicy,RefundRequestPolicy,ProviderPayoutPolicy}.php`: ownership boundaries.
+- `database/migrations/2026_12_03_000004_create_simulated_finance.php`: six additive tables, checks, composite FKs and unique financial keys.
+- `resources/views/features/{payments,refunds,admin-payments,admin-refunds,admin-payouts,provider-payouts,admin-financial-analytics}/`: simulated financial screens.
+- `public/assets/css/features/payments/payments.css`: scoped financial styling.
+- `tests/Feature/{Payments,Refunds,ProviderPayouts}/`, `tests/Browser/payments.cjs`: integrity, authorization and browser regressions.
+- `tools/payments-qa.php`: isolated MariaDB, concurrency, guarded migration and data-preservation verification.
+- `docs/PAYMENTS.md`: complete report and source manifest.
+
+## F8.3.1 methods and MiniPay
+
+- `app/Features/PaymentMethods/`: independent cash statements, reconciliation and commission settlement.
+- `app/Features/PaymentOffers/`: server quote and locked redemption eligibility.
+- `app/Features/AdminCommission/`: future commission policy and audited offer administration.
+- `app/Features/ProviderEarnings/`: owned completed jobs and financial detail.
+- `app/Features/Payments/SettlementMath.php`: exact cumulative allocation and legacy compatibility.
+- Six models mirror policy, offers/redemptions, cash statements/reconciliation and settlements.
+- `database/migrations/2026_12_03_000005_upgrade_payment_methods.php`: additive schema/constraints.
+- `resources/views/features/{admin-finance,provider-earnings}/`: configuration and earnings; shared payments views supply method/confirmation forms.
+- `public/assets/js/features/payments/payments.js`: optional server-preview navigation.
+- `tests/Feature/Payments/MiniPayPaymentTest.php`, `tests/Browser/minipay.cjs`: upgrade/security/regression/browser coverage.
+- `tools/minipay-qa.php`: guarded MariaDB migration/races, fixtures, backup and data verification.
+- `docs/MINIPAY.md`: full rules, routes, limits, QA and source manifest.

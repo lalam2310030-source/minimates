@@ -1,0 +1,28 @@
+@font-face {
+  font-family: Manrope;
+  src: url(../../fonts/manrope-latin-variable.woff2) format("woff2");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+.landing-page,
+.mm-auth-page {
+  --paper:#f5f1e8;
+  --ink:#151515;
+  --accent:#ff1535;
+  --deep-red:#b90020;
+  --surface:#eae5dd;
+  --muted:#62605c;
+  --line:#15151530;
+  --font-body:Manrope,Arial,sans-serif;
+  --font-heading:Manrope,Arial,sans-serif;
+  --font-meta:Manrope,Arial,sans-serif;
+  --space:clamp(24px,4.2vw,80px);
+  --section-space:clamp(72px,9vw,150px);
+  --nav-height:88px;
+  --motion-duration:.65s;
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--paper);
+}

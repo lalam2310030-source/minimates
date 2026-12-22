@@ -18,6 +18,8 @@ class BiddingPost extends Model
 {
     protected $fillable = ['title', 'category', 'description', 'location', 'budget_min', 'budget_max', 'preferred_date', 'bidding_deadline'];
 
+    protected $attributes = ['moderation_status' => 'visible'];
+
     protected function casts(): array
     {
         return ['budget_min' => 'decimal:2', 'budget_max' => 'decimal:2', 'preferred_date' => 'date', 'bidding_deadline' => 'datetime'];
@@ -30,9 +32,9 @@ class BiddingPost extends Model
 
     public function scopeAvailable(Builder $query): Builder
     {
-        return $query->whereDoesntHave('selection')->where('status', 'open')->where('bidding_deadline', '>', now())
+        return $query->where('moderation_status', 'visible')->whereDoesntHave('selection')->where('status', 'open')->where('bidding_deadline', '>', now())
             ->whereDate('preferred_date', '>=', today())
-            ->whereHas('customer', fn (Builder $customer) => $customer->where('account_type', 'customer'));
+            ->whereHas('customer', fn (Builder $customer) => $customer->where('account_type', 'customer')->where('account_status', 'active'));
     }
 
     public function bids(): HasMany
@@ -43,6 +45,8 @@ class BiddingPost extends Model
     public function canReceiveBids(): bool
     {
         return $this->status === 'open'
+            && $this->moderation_status === 'visible'
+            && ($this->customer?->isActive() ?? false)
             && ! $this->selection()->exists()
             && $this->bidding_deadline->isFuture()
             && $this->preferred_date->gte(today())

@@ -11,4 +11,5 @@
         @if($bid)<div class="provider-own-bid"><h3>Your recorded bid</h3><strong>BDT {{ number_format($bid->amount, 2) }}</strong><p>{{ $bid->selection_label }} · {{ $bid->created_at->format('d M Y') }}</p><p class="provider-description">{{ $bid->message }}</p><a href="{{ route('provider.bids.index') }}">View bid history →</a></div>@endif
     </aside>
 </div>
+<p><a href="{{ route('reports.create', ['target_type' => 'task', 'target_id' => $task->id]) }}">Report this task</a> &middot; <a href="{{ route('reports.create', ['target_type' => 'user', 'target_id' => $task->customer_id]) }}">Report customer</a></p>
 @endsection
