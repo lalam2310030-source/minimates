@@ -7,6 +7,7 @@ use App\Features\Booking\BookingController;
 use App\Features\Catalog\CatalogController;
 use App\Features\Dashboard\DashboardController;
 use App\Features\Login\LoginController;
+use App\Features\Notifications\NotificationController;
 use App\Features\Profile\ProfileController;
 use App\Features\Provider\BidHistoryController;
 use App\Features\Provider\ProviderDashboardController;
@@ -27,6 +28,10 @@ Route::middleware('guest')->group(function () {
 });
 Route::get('/register.php', fn () => redirect()->route('register', [], 301));
 Route::post('/logout', LogoutController::class)->middleware('auth')->name('logout');
+Route::middleware('auth')->group(function () {
+    Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+    Route::patch('/notifications/{notification}/read', [NotificationController::class, 'markRead'])->name('notifications.read');
+});
 
 // Public catalog and profile images.
 Route::get('/services', [CatalogController::class, 'index'])->name('services.index');

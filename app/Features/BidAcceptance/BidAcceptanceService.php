@@ -5,6 +5,7 @@ namespace App\Features\BidAcceptance;
 use App\Models\BiddingPost;
 use App\Models\TaskAssignment;
 use App\Models\User;
+use App\Notifications\TaskEventNotification;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -15,7 +16,7 @@ class BidAcceptanceService
     {
         abort_unless($customer->account_type === 'customer', 403);
         try {
-            return DB::transaction(function () use ($customer, $postId, $bidId) {
+            $selection = DB::transaction(function () use ($customer, $postId, $bidId) {
                 // Match F3 submit/withdraw and customer CRUD: post first, then bid.
                 $post = BiddingPost::where('customer_id', $customer->id)->lockForUpdate()->findOrFail($postId);
                 abort_unless($post->customer?->account_type === 'customer', 403);
@@ -36,6 +37,14 @@ class BidAcceptanceService
 
                 return $selection;
             }, 3);
+
+            $selection->load('post', 'provider');
+            $selection->provider->notify(new TaskEventNotification(
+                'bid_accepted', 'Your proposal was selected', $selection->post->title,
+                route('provider.bids.show', $selection->accepted_bid_id), 'assignment:'.$selection->id.':accepted'
+            ));
+
+            return $selection;
         } catch (QueryException $exception) {
             if (in_array($exception->errorInfo[0] ?? '', ['23000', '23505', '40001'], true)
                 || in_array($exception->errorInfo[1] ?? 0, [1205, 1213], true)) {
