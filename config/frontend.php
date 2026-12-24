@@ -19,5 +19,6 @@ return [
         'registration' => ['script' => true],
         'login' => ['script' => true],
         'notifications' => ['script' => false],
+        'messaging' => ['script' => true, 'style_file' => 'messages', 'script_file' => 'messages'],
     ],
 ];
