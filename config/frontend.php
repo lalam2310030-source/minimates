@@ -26,5 +26,6 @@ return [
         'bid-acceptance' => ['script' => true, 'style_dependencies' => ['provider', 'provider-bidding']],
         'registration' => ['script' => true],
         'login' => ['script' => true],
+        'notifications' => ['script' => false],
     ],
 ];

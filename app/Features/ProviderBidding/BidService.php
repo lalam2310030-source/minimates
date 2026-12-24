@@ -6,6 +6,7 @@ use App\Models\Bid;
 use App\Models\BiddingPost;
 use App\Models\PlatformCommissionSetting;
 use App\Models\User;
+use App\Notifications\TaskEventNotification;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -17,7 +18,7 @@ class BidService
         abort_unless($provider->account_type === 'provider', 403);
 
         try {
-            return DB::transaction(function () use ($provider, $postId, $data) {
+            $bid = DB::transaction(function () use ($provider, $postId, $data) {
                 // Customer edits/closure and provider mutations all lock the same post first.
                 $post = BiddingPost::lockForUpdate()->findOrFail($postId);
                 $provider = User::lockForUpdate()->findOrFail($provider->id);
@@ -44,6 +45,14 @@ class BidService
 
                 return $bid;
             }, 3);
+
+            $bid->load('post.customer');
+            $bid->post->customer->notify(new TaskEventNotification(
+                'bid_submitted', 'A provider submitted a proposal', $bid->post->title,
+                route('customer.bids.index', $bid->post_id), 'bid:'.$bid->id.':submitted'
+            ));
+
+            return $bid;
         } catch (UniqueConstraintViolationException $exception) {
             // The database unique key remains the final guard, including racing submissions.
             throw ValidationException::withMessages(['bid' => 'You already have a proposal for this task.']);

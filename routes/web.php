@@ -42,6 +42,7 @@ use App\Features\ProviderCommission\CommissionController;
 use App\Features\ProviderEarnings\EarningsController;
 use App\Features\ProviderPayouts\ProviderPayoutController;
 use App\Features\ProviderVerification\ProviderVerificationController;
+use App\Features\Notifications\NotificationController;
 use App\Features\Refunds\RefundController;
 use App\Features\Registration\RegistrationController;
 use App\Features\Reports\ReportController;
@@ -123,6 +124,8 @@ Route::middleware(['auth', 'role:provider'])->group(function () {
     Route::post('/provider/verification', [ProviderVerificationController::class, 'store'])->middleware('throttle:5,60')->name('provider.verification.store');
 });
 Route::middleware('auth')->group(function () {
+    Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+    Route::patch('/notifications/{notification}/read', [NotificationController::class, 'markRead'])->name('notifications.read');
     Route::get('/verification/{verification}/evidence', [ProviderVerificationController::class, 'evidence'])->whereNumber('verification')->name('verification.evidence');
     Route::get('/reports', [ReportController::class, 'index'])->middleware('role:member')->name('reports.index');
     Route::get('/reports/create', [ReportController::class, 'create'])->middleware('role:member')->name('reports.create');
