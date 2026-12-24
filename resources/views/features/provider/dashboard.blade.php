@@ -19,4 +19,8 @@
     @forelse($recentBids as $bid)<article class="provider-bid-row"><a href="{{ route('provider.tasks.show', $bid->post_id) }}">{{ $bid->post?->title ?? 'Task unavailable' }}</a><span>{{ $bid->selection_label }}</span><strong>BDT {{ number_format($bid->amount, 2) }}</strong></article>
     @empty <div class="provider-empty"><p>You have no recorded bids yet. Your bid history will appear here.</p></div>@endforelse
 </section>
+<section aria-labelledby="recent-messages"><div class="provider-section-heading"><h2 id="recent-messages">Unread task messages</h2><a href="{{ route('notifications.index') }}">View all notifications &rarr;</a></div>
+    @forelse($recentMessages as $notification)<article class="provider-bid-row"><div><strong>{{ $notification->data['message'] ?? 'New task message' }}</strong><p>{{ $notification->data['task_title'] ?? 'Task conversation' }} &middot; {{ $notification->created_at->diffForHumans() }}</p></div><a href="{{ $notification->data['url'] ?? route('notifications.index') }}">Open conversation</a></article>
+    @empty <div class="provider-empty"><p>You have no unread task messages.</p></div>@endforelse
+</section>
 @endsection
