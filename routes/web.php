@@ -7,6 +7,8 @@ use App\Features\Booking\BookingController;
 use App\Features\Catalog\CatalogController;
 use App\Features\Dashboard\DashboardController;
 use App\Features\Login\LoginController;
+use App\Features\Messaging\ConversationController;
+use App\Features\Messaging\MessageController;
 use App\Features\Notifications\NotificationController;
 use App\Features\Profile\ProfileController;
 use App\Features\Provider\BidHistoryController;
@@ -31,6 +33,9 @@ Route::post('/logout', LogoutController::class)->middleware('auth')->name('logou
 Route::middleware('auth')->group(function () {
     Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
     Route::patch('/notifications/{notification}/read', [NotificationController::class, 'markRead'])->name('notifications.read');
+    Route::get('/messages', [ConversationController::class, 'index'])->name('messages.index');
+    Route::get('/messages/assignments/{assignment}', [ConversationController::class, 'show'])->whereNumber('assignment')->name('messages.show');
+    Route::post('/messages/conversations/{conversation}', [MessageController::class, 'store'])->whereNumber('conversation')->name('messages.store');
 });
 
 // Public catalog and profile images.

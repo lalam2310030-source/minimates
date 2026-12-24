@@ -25,9 +25,9 @@ foreach (['app', 'bootstrap', 'config', 'database', 'routes', 'tests', 'tools'] 
 
 $frontend = require $root.'/config/frontend.php';
 foreach ($frontend['features'] as $feature => $options) {
-    $assets = ['css/features/'.$feature.'/'.$feature.'.css'];
+    $assets = ['css/features/'.$feature.'/'.($options['style_file'] ?? $feature).'.css'];
     if ($options['script']) {
-        $assets[] = 'js/features/'.$feature.'/'.$feature.'.js';
+        $assets[] = 'js/features/'.$feature.'/'.($options['script_file'] ?? $feature).'.js';
     }
     foreach ($assets as $asset) {
         if (! is_file($root.'/public/assets/'.$asset)) {

@@ -4,7 +4,7 @@
 <a class="provider-back" href="{{ route('provider.bids.index') }}">&larr; Back to My Bids</a>
 <section class="provider-welcome"><div><span class="eyebrow">PROPOSAL #{{ $bid->id }}</span><h1>Your proposal.</h1><p>{{ $bid->post?->title ?? 'Task unavailable' }}</p></div><span class="proposal-status proposal-status-{{ $bid->status }}">{{ $bid->selection_label }}</span></section>
 <div class="proposal-layout">
-    @if($bid->selection_label === 'Accepted')<div class="notice" role="status">Your bid was accepted. Selected {{ $bid->post->selection->selected_at->format('d M Y, g:i a') }} (Bangladesh). Task progress and work completion will be managed in the upcoming assignment workflow.</div>@endif
+            @if($bid->selection_label === 'Accepted')<div class="notice" role="status">Your bid was accepted. Selected {{ $bid->post->selection->selected_at->format('d M Y, g:i a') }} (Bangladesh). <a href="{{ route('messages.show', $bid->post->selection->id) }}">Message the customer</a></div>@endif
     <article class="provider-panel">
         <h2>{{ $bid->post?->title ?? 'Task unavailable' }}</h2>
         <dl class="proposal-facts">

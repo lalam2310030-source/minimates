@@ -23,6 +23,7 @@ class ProviderDashboardController
             'stats' => $stats, 'profile' => $user->providerProfile,
             'tasks' => BiddingPost::available()->latest('created_at')->latest('id')->limit(4)->get(),
             'recentBids' => $user->bids()->with('post.selection')->latest('created_at')->latest('id')->limit(3)->get(),
+            'recentMessages' => $user->unreadNotifications()->where('data->event', 'message_received')->latest()->limit(5)->get(),
             'categories' => config('tasks.categories'), 'activePage' => 'dashboard', 'pageLabel' => 'Provider dashboard',
         ]);
     }

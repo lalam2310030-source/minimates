@@ -1,4 +1,6 @@
 <!DOCTYPE html>
+@php($providerUnreadNotificationCount = auth()->user()->unreadNotifications()->count())
+@php($providerUnreadMessageCount = auth()->user()->unreadNotifications()->where('data->event', 'message_received')->count())
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -15,8 +17,8 @@
         <button class="menu-toggle workspace-menu-toggle" type="button" aria-expanded="false" aria-controls="workspace-menu" data-menu-toggle>Menu</button>
         <span class="sidebar-label">PROVIDER WORKSPACE</span>
         <nav class="sidebar-nav" id="workspace-menu" aria-label="Provider navigation">
-            @foreach(['dashboard' => ['provider.dashboard', 'Overview'], 'tasks' => ['provider.tasks.index', 'Find tasks'], 'bids' => ['provider.bids.index', 'My bids'], 'profile' => ['provider.profile.edit', 'Professional profile'], 'notifications' => ['notifications.index', 'Notifications']] as $key => [$routeName, $label])
-                <a class="sidebar-link {{ $activePage === $key ? 'is-active' : '' }}" href="{{ route($routeName) }}" @if($activePage === $key) aria-current="page" @endif>{{ $label }}</a>
+            @foreach(['dashboard' => ['provider.dashboard', 'Overview'], 'tasks' => ['provider.tasks.index', 'Find tasks'], 'bids' => ['provider.bids.index', 'My bids'], 'messages' => ['messages.index', 'Messages'], 'notifications' => ['notifications.index', 'Notifications'], 'profile' => ['provider.profile.edit', 'Professional profile']] as $key => [$routeName, $label])
+                <a class="sidebar-link {{ $activePage === $key ? 'is-active' : '' }}" href="{{ route($routeName) }}" @if($activePage === $key) aria-current="page" @endif>{{ $label }}@if($key === 'messages' && $providerUnreadMessageCount > 0) <span class="notifications-header-badge">{{ $providerUnreadMessageCount }}</span>@elseif($key === 'notifications' && $providerUnreadNotificationCount > 0) <span class="notifications-header-badge">{{ $providerUnreadNotificationCount }}</span>@endif</a>
             @endforeach
             <a class="sidebar-link" href="{{ route('home') }}">Back to home</a>
             <form method="post" action="{{ route('logout') }}">@csrf<button class="sidebar-link sidebar-logout" type="submit">Log out</button></form>
