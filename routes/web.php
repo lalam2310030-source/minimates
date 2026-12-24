@@ -13,6 +13,7 @@ use App\Features\Provider\ProviderDashboardController;
 use App\Features\Provider\ProviderProfileController;
 use App\Features\Provider\TaskDiscoveryController;
 use App\Features\ProviderBidding\ProviderBidController;
+use App\Features\Notifications\NotificationController;
 use App\Features\Registration\RegistrationController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -27,6 +28,10 @@ Route::middleware('guest')->group(function () {
 });
 Route::get('/register.php', fn () => redirect()->route('register', [], 301));
 Route::post('/logout', LogoutController::class)->middleware('auth')->name('logout');
+Route::middleware('auth')->group(function () {
+    Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+    Route::patch('/notifications/{notification}/read', [NotificationController::class, 'markRead'])->name('notifications.read');
+});
 
 // Public catalog and profile images.
 Route::get('/services', [CatalogController::class, 'index'])->name('services.index');

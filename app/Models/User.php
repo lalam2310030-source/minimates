@@ -12,12 +12,14 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
 
 /** Shared data model: User. Relationships scope feature queries to their owner. */
 class User extends Authenticatable
 {
     use HasFactory;
     use HashesPasswords;
+    use Notifiable;
 
     protected $fillable = ['name', 'email', 'phone', 'password', 'account_type', 'profile_photo'];
 

@@ -7,6 +7,7 @@
 
 namespace App\Features\BiddingPosts;
 
+use App\Features\Notifications\TaskNotificationService;
 use App\Models\BiddingPost;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
@@ -15,9 +16,11 @@ use Illuminate\Validation\ValidationException;
 /** Bidding posts: one transaction for create, edit, close, cancel, and safe reopening. */
 class ManageBiddingPost
 {
+    public function __construct(private readonly TaskNotificationService $notifications) {}
+
     public function handle(User $customer, array $data): BiddingPost
     {
-        return DB::transaction(function () use ($customer, $data) {
+        $post = DB::transaction(function () use ($customer, $data) {
             // Step 1: scope by the signed-in customer and lock existing requests before changing state.
             $post = ! empty($data['post_id'])
                 ? $customer->biddingPosts()->lockForUpdate()->findOrFail($data['post_id'])
@@ -56,5 +59,11 @@ class ManageBiddingPost
 
             return $post;
         });
+
+        if ($post->wasRecentlyCreated) {
+            $this->notifications->newTaskAvailable($post);
+        }
+
+        return $post;
     }
 }
