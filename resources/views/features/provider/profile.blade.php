@@ -20,4 +20,5 @@
     <label>Hourly rate in BDT (optional)<input type="number" name="hourly_rate" min="0.01" max="99999999.99" step="0.01" value="{{ $field('hourly_rate', $profile?->hourly_rate) }}"></label>
     <div class="provider-wide"><button class="button button-primary" type="submit">Save professional profile</button><p class="provider-form-help">Your account email stays {{ $user->email }}. Profile details are self-reported.</p></div>
 </form>
+<section class="provider-panel" aria-labelledby="provider-reviews-title"><h2 id="provider-reviews-title">Customer reviews</h2><p>{{ $reviewCount }} {{ Str::plural('verified review', $reviewCount) }} · {{ $reviewCount ? number_format($ratingAverage, 1).' / 5 average rating' : 'No reviews yet' }}</p><a class="button button-outline" href="{{ route('provider.reviews', $user->id) }}">View all reviews</a>@foreach($reviews as $review)<article><h3>{{ $review->rating }} / 5 stars</h3><p>{{ $review->comment }}</p><small>Completed task review by {{ $review->customer->name }}</small></article>@endforeach</section>
 @endsection

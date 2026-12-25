@@ -40,6 +40,11 @@ class User extends Authenticatable
         return $this->hasMany(TaskAssignment::class, 'provider_id');
     }
 
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(Review::class, 'provider_id');
+    }
+
     public function providerProfile(): HasOne
     {
         return $this->hasOne(ProviderProfile::class);
