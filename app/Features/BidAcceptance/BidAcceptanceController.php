@@ -6,6 +6,7 @@ use App\Models\BiddingPost;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class BidAcceptanceController
 {
@@ -22,7 +23,7 @@ class BidAcceptanceController
     public function index(Request $request, int $post): View
     {
         $request->validate(['sort' => ['nullable', 'in:lowest,highest,newest'], 'page' => ['nullable', 'integer', 'min:1', 'max:100000']]);
-        $task = $this->task($request, $post);
+        $task = $this->task($request, $post)->load('selection.review');
         $sort = $request->input('sort', 'newest');
         $query = $task->bids()->with('provider.providerProfile', 'post.selection');
         if (in_array($sort, ['lowest', 'highest'], true)) {
@@ -55,6 +56,22 @@ class BidAcceptanceController
         $task = $this->task($request, $post);
         abort_unless($task->selection, 404);
 
+        $task->load('selection.review');
+
         return view('features.bid-acceptance.show', compact('task') + $this->page());
+    }
+
+    public function complete(Request $request, int $post): RedirectResponse
+    {
+        DB::transaction(function () use ($request, $post): void {
+            $task = $request->user()->biddingPosts()->lockForUpdate()->findOrFail($post);
+            $assignment = $task->selection()->lockForUpdate()->firstOrFail();
+            if ($assignment->status !== 'selected') {
+                abort(409, 'This assignment cannot be marked complete.');
+            }
+            $assignment->update(['status' => 'completed']);
+        });
+
+        return redirect()->route('customer.bids.selection', $post)->with('status', 'Task marked complete. You can now leave a review.');
     }
 }

@@ -34,4 +34,9 @@ class TaskAssignment extends Model
     {
         return $this->hasOne(Conversation::class, 'assignment_id');
     }
+
+    public function review(): HasOne
+    {
+        return $this->hasOne(Review::class, 'assignment_id');
+    }
 }

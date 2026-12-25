@@ -17,6 +17,7 @@ use App\Features\Provider\ProviderProfileController;
 use App\Features\Provider\TaskDiscoveryController;
 use App\Features\ProviderBidding\ProviderBidController;
 use App\Features\Registration\RegistrationController;
+use App\Features\Reviews\ReviewController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -42,6 +43,7 @@ Route::middleware('auth')->group(function () {
 Route::get('/services', [CatalogController::class, 'index'])->name('services.index');
 Route::get('/services/details', [CatalogController::class, 'show'])->name('services.show');
 Route::get('/profile-photos/{filename}', [ProfileController::class, 'photo'])->name('profile.photo');
+Route::get('/providers/{provider}/reviews', [ReviewController::class, 'index'])->whereNumber('provider')->name('provider.reviews');
 Route::get('/customer/service-details.php', fn (Request $request) => redirect()->route('services.show', $request->query(), 301));
 Route::get('/customer/profile.php', fn () => redirect()->route('profile.edit', [], 301));
 
@@ -51,6 +53,9 @@ Route::middleware(['auth', 'role:customer'])->group(function () {
     Route::get('/customer/bidding-posts/{post}/bids/{bid}/confirm', [BidAcceptanceController::class, 'confirm'])->whereNumber(['post', 'bid'])->name('customer.bids.confirm');
     Route::post('/customer/bidding-posts/{post}/bids/{bid}/accept', [BidAcceptanceController::class, 'accept'])->whereNumber(['post', 'bid'])->name('customer.bids.accept');
     Route::get('/customer/bidding-posts/{post}/selection', [BidAcceptanceController::class, 'show'])->whereNumber('post')->name('customer.bids.selection');
+    Route::patch('/customer/bidding-posts/{post}/complete', [BidAcceptanceController::class, 'complete'])->whereNumber('post')->name('customer.bids.complete');
+    Route::get('/customer/assignments/{assignment}/review', [ReviewController::class, 'create'])->whereNumber('assignment')->name('reviews.create');
+    Route::post('/customer/assignments/{assignment}/review', [ReviewController::class, 'store'])->whereNumber('assignment')->name('reviews.store');
     Route::get('/customer/dashboard', DashboardController::class)->name('dashboard');
     Route::get('/customer/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::post('/customer/profile', [ProfileController::class, 'update'])->name('profile.update');
