@@ -1,0 +1,75 @@
+{{-- Feature: F12 nearby provider matching. Area and category matches use saved provider profiles; distance and live availability are not stored. --}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Find active MiniMates providers by service category and service area.">
+    <title>Find providers | MiniMates</title>
+    @include('components.assets', ['feature' => 'provider-matching'])
+</head>
+<body class="customer-page">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="customer-shell">
+    @include('components.sidebar')
+    <main class="customer-main" id="main">
+        @include('components.header')
+        <div class="customer-content provider-matching-page">
+            <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ route('services.index') }}">Explore services</a><span>/</span><span aria-current="page">Find providers</span></nav>
+            <header class="provider-matching-intro">
+                <span class="eyebrow">PROVIDER DISCOVERY</span>
+                <h1>Find providers in your area</h1>
+                <p>Match active provider profiles by service category and the area they list. Search by a neighborhood or area name; no browser location access is used.</p>
+            </header>
+            <form class="provider-matching-filter" action="{{ route('customer.providers.index') }}" method="get" role="search">
+                <label for="provider-category">Service category
+                    <select id="provider-category" name="category">
+                        <option value="">All categories</option>
+                        @foreach($categories as $key => $label)
+                            <option value="{{ $key }}" @selected(($filters['category'] ?? '') === $key)>{{ $label }}</option>
+                        @endforeach
+                    </select>
+                </label>
+                <label for="provider-area">Area
+                    <input id="provider-area" type="search" name="area" value="{{ $filters['area'] ?? '' }}" minlength="2" maxlength="255" placeholder="e.g. Dhanmondi, Dhaka" autocomplete="address-level2">
+                </label>
+                <div class="provider-matching-actions">
+                    <button class="button button-primary" type="submit">Find providers</button>
+                    <a class="button button-quiet" href="{{ route('customer.providers.index') }}">Clear filters</a>
+                </div>
+            </form>
+            <aside class="provider-matching-note" aria-label="Matching limits">
+                <strong>Area matches are approximate.</strong> Provider coordinates and live availability are not collected, so results do not show distance, travel time, arrival estimates, or “Available now” status. Your entered area is only used to filter this page.
+            </aside>
+            <div class="listing-results-heading">
+                <h2>Matching provider profiles <span>{{ $providers->total() }}</span></h2>
+                <p>{{ !empty($filters['area']) ? 'Area name matches; results are alphabetized by listed service area.' : 'Showing active profiles; choose an area to narrow the results.' }}</p>
+            </div>
+            @if($providers->isEmpty())
+                <section class="empty-state provider-matching-empty">
+                    <h2>No provider profiles match these filters.</h2>
+                    <p>Try a broader area or another service category. Provider coverage depends on the service areas providers have entered in their profiles.</p>
+                    <a class="button button-outline" href="{{ route('customer.providers.index') }}">Show active profiles</a>
+                </section>
+            @else
+                <div class="provider-matching-results">
+                    @foreach($providers as $provider)
+                        <article class="provider-matching-card">
+                            <span class="provider-match-label">{{ !empty($filters['area']) ? 'Area match' : 'Listed service area' }}</span>
+                            <h2>{{ $provider->user->name }}</h2>
+                            <p class="provider-match-name">{{ $provider->headline }}</p>
+                            <p>{{ $provider->service_area }}</p>
+                            <p>{{ collect($provider->categories)->map(fn ($key) => $categories[$key] ?? null)->filter()->join(' · ') }}</p>
+                            <p>{{ $provider->years_experience }} years of experience</p>
+                        </article>
+                    @endforeach
+                </div>
+                <div class="provider-matching-pagination">{{ $providers->links() }}</div>
+            @endif
+            <p class="provider-matching-note">The existing booking flow records a pending service request without assigning a provider. Provider profile pages and provider-specific booking are not part of the current booking workflow.</p>
+            <footer class="customer-footer"><span>&copy; {{ date('Y') }} MiniMates</span><span>Everyday services, made easier.</span></footer>
+        </div>
+    </main>
+</div>
+</body>
+</html>

@@ -40,6 +40,7 @@ use App\Features\Provider\TaskDiscoveryController;
 use App\Features\ProviderBidding\ProviderBidController;
 use App\Features\ProviderCommission\CommissionController;
 use App\Features\ProviderEarnings\EarningsController;
+use App\Features\ProviderMatching\ProviderMatchingController;
 use App\Features\ProviderPayouts\ProviderPayoutController;
 use App\Features\ProviderVerification\ProviderVerificationController;
 use App\Features\Refunds\RefundController;
@@ -149,6 +150,7 @@ Route::middleware(['auth', 'role:customer'])->group(function () {
     Route::get('/customer/bidding-posts', [BiddingPostController::class, 'index'])->name('bidding-posts.index');
     Route::post('/customer/bidding-posts', [BiddingPostController::class, 'store'])->name('bidding-posts.store');
     Route::get('/customer/bidding-posts/{post}', [BiddingPostController::class, 'show'])->whereNumber('post')->name('bidding-posts.show');
+    Route::get('/customer/providers', ProviderMatchingController::class)->name('customer.providers.index');
     Route::get('/customer/bookings/create', [BookingController::class, 'create'])->name('bookings.create');
     Route::get('/customer/bookings', [BookingController::class, 'index'])->name('bookings.index');
     Route::post('/customer/bookings', [BookingController::class, 'store'])->name('bookings.store');
