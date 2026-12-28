@@ -9,6 +9,8 @@ class ProviderProfile extends Model
 {
     protected $fillable = ['headline', 'bio', 'categories', 'service_area', 'years_experience', 'hourly_rate'];
 
+    protected $hidden = ['service_latitude', 'service_longitude'];
+
     protected function casts(): array
     {
         return ['categories' => 'array', 'years_experience' => 'integer', 'hourly_rate' => 'decimal:2'];

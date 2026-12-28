@@ -23,6 +23,8 @@ class UpdateProviderProfileRequest extends FormRequest
             'categories' => ['required', 'array', 'min:1', 'max:9'],
             'categories.*' => ['required', 'string', 'distinct', Rule::in(array_keys(config('tasks.categories')))],
             'service_area' => ['required', 'string', 'min:3', 'max:255'],
+            'service_latitude' => ['nullable', 'required_with:service_longitude', 'numeric', 'between:-90,90'],
+            'service_longitude' => ['nullable', 'required_with:service_latitude', 'numeric', 'between:-180,180'],
             'years_experience' => ['required', 'integer', 'min:0', 'max:80'],
             'hourly_rate' => ['nullable', 'numeric', 'decimal:0,2', 'min:0.01', 'max:99999999.99'],
         ];

@@ -40,7 +40,7 @@ class ProviderMatchingTest extends TestCase
 
         $this->actingAs($customer)->get(route('customer.providers.index', ['category' => 'electrical']))
             ->assertOk()->assertSee($provider->name)->assertSee('Listed service area')
-            ->assertDontSee('km')->assertDontSee('name="available_now"', false)
+            ->assertDontSee('km straight-line distance')->assertDontSee('name="available_now"', false)
             ->assertDontSee('Nearest first');
     }
 

@@ -24,7 +24,9 @@ class ProviderMatchingRequest extends FormRequest
     {
         return [
             'category' => ['nullable', 'string', Rule::in(array_keys(config('tasks.categories')))],
-            'area' => ['nullable', 'string', 'min:2', 'max:255'],
+            'area' => ['nullable', 'required_with:latitude,longitude', 'string', 'min:2', 'max:255'],
+            'latitude' => ['nullable', 'required_with:longitude', 'numeric', 'between:-90,90'],
+            'longitude' => ['nullable', 'required_with:latitude', 'numeric', 'between:-180,180'],
             'page' => ['nullable', 'integer', 'min:1', 'max:100000'],
         ];
     }

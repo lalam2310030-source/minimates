@@ -12,3 +12,6 @@
 .provider-matching-note { margin-top: 1rem; padding: 1rem; border-left: 3px solid #7796ab; background: #f3f7f9; }
 .provider-matching-empty { margin-top: 1rem; }
 @media (max-width: 700px) { .provider-matching-filter { grid-template-columns: 1fr; } }
+
+.provider-matching-filter fieldset { grid-column: 1 / -1; min-width: 0; border: 1px solid #b9c5cf; padding: 1rem; border-radius: .65rem; }
+.provider-matching-filter fieldset p { font-weight: 400; margin-bottom: 1rem; }
