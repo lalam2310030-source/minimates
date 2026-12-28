@@ -19,6 +19,8 @@ class ProviderMatchingTest extends TestCase
 
         $this->actingAs($customer)->get(route('customer.providers.index', ['category' => 'plumbing', 'area' => 'Dhanmondi']))
             ->assertOk()->assertSee($match->name)->assertDontSee($wrongCategory->name)->assertDontSee($wrongArea->name)
+            ->assertSee('assets/css/features/dashboard-theme/dashboard-theme.css', false)
+            ->assertSee('dashboard-workspace', false)->assertSee('data-dashboard-backdrop', false)
             ->assertSee('Area match')->assertSee('do not show distance', false);
     }
 

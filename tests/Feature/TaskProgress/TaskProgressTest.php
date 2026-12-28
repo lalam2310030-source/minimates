@@ -152,8 +152,13 @@ class TaskProgressTest extends TestCase
         $other = $this->ready('completed');
         $this->actingAs($a->provider)->get(route('provider.dashboard'))->assertOk()->assertSee('Task Progress')->assertSee('Completed')->assertViewHas('stats', fn ($stats) => $stats['Completed Tasks'] === 1);
         $this->get(route('provider.assignments.index', ['status' => 'completed']))->assertOk()->assertViewHas('assignments', fn ($rows) => $rows->count() === 1);
-        $this->get(route('provider.task-progress.show', $a->id))->assertOk()->assertSee('No progress updates yet.')->assertSee('task-progress.css')->assertSee('task-progress.js')->assertDontSee('name="note"', false);
+        $this->get(route('provider.task-progress.show', $a->id))->assertOk()->assertSee('No progress updates yet.')
+            ->assertSee('task-progress.css')->assertSee('task-progress.js')
+            ->assertSee('assets/css/features/dashboard-theme/dashboard-theme.css', false)
+            ->assertSee('dashboard-workspace', false)->assertDontSee('name="note"', false);
         $this->actingAs($a->post->customer)->get(route('dashboard'))->assertOk()->assertSee('Task Progress')->assertDontSee($other->provider->name);
-        $this->get(route('customer.task-progress.show', $a->id))->assertOk()->assertSee('Task completed successfully.');
+        $this->get(route('customer.task-progress.show', $a->id))->assertOk()->assertSee('Task completed successfully.')
+            ->assertSee('assets/css/features/dashboard-theme/dashboard-theme.css', false)
+            ->assertSee('dashboard-workspace', false);
     }
 }

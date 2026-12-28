@@ -32,6 +32,15 @@ npm run build
 See [redesign implementation and verification](docs/IMMERSIVE_REDESIGN.md) for
 the component map, browser checks, screenshots, measured results and limitations.
 
+## Shared dashboard theme
+
+Customer, provider and administrator workspaces use a shared mint, lavender-gray
+and white visual system. At mobile widths, customer and provider navigation opens
+as a keyboard-dismissible off-canvas panel; administrator navigation retains its
+existing menu behavior. The theme changes presentation only and does not change
+role access or dashboard data. Public pages and authentication screens keep their
+existing styles. See [dashboard theme notes](docs/DASHBOARD_THEME.md).
+
 ## Feature ownership
 
 | Feature | Backend | Views | Assets | Tests |

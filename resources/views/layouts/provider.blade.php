@@ -1,3 +1,4 @@
+@section('dashboard-theme', 'dashboard-workspace')
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,9 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Find customer tasks and manage your MiniMates professional profile.">
     <title>@yield('title') | MiniMates</title>
-    @include('components.assets', ['feature' => $feature ?? 'provider'])
+    @include('components.assets', ['feature' => $feature ?? 'provider', 'workspaceTheme' => true])
 </head>
-<body class="customer-page provider-page">
+<body class="customer-page provider-page @yield('dashboard-theme')">
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="customer-shell">
     <aside class="customer-sidebar" aria-label="Provider workspace">
@@ -23,6 +24,7 @@
         </nav>
         <div class="sidebar-help"><strong>Make your skills<br>your next opportunity.</strong><p>Keep your profile current and discover work in your area.</p><a class="button button-outline button-small" href="{{ route('provider.profile.edit') }}">Edit profile</a></div>
     </aside>
+    <button class="dashboard-nav-backdrop" type="button" aria-label="Close navigation" data-dashboard-backdrop></button>
     <main class="customer-main" id="main">
         @include('components.header')
         <div class="customer-content provider-content">

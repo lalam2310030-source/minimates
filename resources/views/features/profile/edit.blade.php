@@ -1,17 +1,19 @@
 {{-- Feature: Customer profile form.
 How it works: Renders editable contact details, verified password changes and photo upload/removal fields. --}}
+@section('dashboard-theme', 'dashboard-workspace')
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    @include('components.assets', ['feature' => 'profile'])
+    @include('components.assets', ['feature' => 'profile', 'workspaceTheme' => true])
     <title>Edit profile | MiniMates</title>
 </head>
-<body class="customer-page">
+<body class="customer-page dashboard-workspace">
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="customer-shell">
     @include('components.sidebar')
+    <button class="dashboard-nav-backdrop" type="button" aria-label="Close navigation" data-dashboard-backdrop></button>
     <main class="customer-main" id="main">
         @include('components.header')
         <div class="customer-content profile-content">

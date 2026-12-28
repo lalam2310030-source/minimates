@@ -65,9 +65,13 @@ class AdminDashboardTest extends TestCase
     public function test_empty_dashboard_and_all_empty_monitoring_pages_render(): void
     {
         $this->actingAs($this->admin());
-        $this->get('/admin')->assertViewHas('stats', fn ($stats) => array_sum($stats) === 0)->assertSee('No activity yet');
+        $this->get('/admin')->assertViewHas('stats', fn ($stats) => array_sum($stats) === 0)->assertSee('No activity yet')
+            ->assertSee('assets/css/features/dashboard-theme/dashboard-theme.css', false)
+            ->assertSee('dashboard-workspace', false);
         foreach (['customers', 'providers', 'bookings', 'tasks', 'bids', 'assignments', 'analytics', 'audit'] as $page) {
-            $this->get('/admin/'.$page)->assertOk();
+            $this->get('/admin/'.$page)->assertOk()
+                ->assertSee('assets/css/features/dashboard-theme/dashboard-theme.css', false)
+                ->assertSee('dashboard-workspace', false);
         }
         $this->get('/admin/analytics')->assertSee('No records available for this chart.');
         $this->get('/admin/audit')->assertSee('No administrative changes recorded.');

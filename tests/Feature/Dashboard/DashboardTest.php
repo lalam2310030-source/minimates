@@ -26,6 +26,10 @@ class DashboardTest extends TestCase
         $this->actingAs($customer)->get('/customer/dashboard')->assertOk()
             ->assertSee('My car wash')->assertDontSee('Private booking')
             ->assertViewHas('stats', fn ($stats) => (int) $stats['total'] === 1 && (int) $stats['pending'] === 1)
-            ->assertSee('assets/css/features/catalog/catalog.css', false);
+            ->assertSee('assets/css/features/catalog/catalog.css', false)
+            ->assertSee('assets/css/features/dashboard-theme/dashboard-theme.css', false)
+            ->assertSee('dashboard-workspace', false)
+            ->assertSee('data-dashboard-menu', false)
+            ->assertSee('data-dashboard-backdrop', false);
     }
 }

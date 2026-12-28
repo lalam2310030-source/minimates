@@ -4,10 +4,10 @@
     <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="MiniMates platform administration">
     <title>@yield('title', 'Overview') | MiniMates Admin</title>
-    @include('components.assets', ['feature' => 'admin-dashboard'])
+    @include('components.assets', ['feature' => 'admin-dashboard', 'workspaceTheme' => true])
     @stack('styles')
 </head>
-<body class="admin-app">
+<body class="admin-app dashboard-workspace">
 <a class="skip-link" href="#admin-main">Skip to content</a>
 <div class="admin-shell">
     <aside class="admin-sidebar" id="admin-navigation">

@@ -1,5 +1,6 @@
 {{-- Feature: Service catalog / Details.
 How it works: Displays the selected service, photo gallery, sample price and the pending booking request entry point. --}}
+@php($workspaceTheme = auth()->check() && auth()->user()->account_type === 'customer')
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,12 +9,13 @@ How it works: Displays the selected service, photo gallery, sample price and the
 <meta name="description" content="Explore service details in the MiniMates sample catalog.">
 <title>
 <?= $service ? mmEscape($service['name']) : 'Service not found' ?> | MiniMates</title>
-@include('components.assets', ['feature' => 'catalog'])
+@include('components.assets', ['feature' => 'catalog', 'workspaceTheme' => $workspaceTheme])
 </head>
-<body class="customer-page">
+<body class="customer-page {{ $workspaceTheme ? 'dashboard-workspace' : '' }}">
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="customer-shell">
 @include('components.sidebar')
+@if($workspaceTheme)<button class="dashboard-nav-backdrop" type="button" aria-label="Close navigation" data-dashboard-backdrop></button>@endif
 <main class="customer-main" id="main">
 @include('components.header')
 <div class="customer-content detail-content">

@@ -17,6 +17,7 @@ class HomePageTest extends TestCase
     {
         $this->get('/')->assertOk()
             ->assertSee('assets/css/features/home/home.css', false)
+            ->assertDontSee('assets/css/features/dashboard-theme/dashboard-theme.css', false)
             ->assertSee('assets/js/features/home/home.js', false)
             ->assertSee(route('services.show', ['service' => 'car-wash']), false)
             ->assertSee('data-ribbon-path', false)

@@ -1,17 +1,19 @@
 {{-- Feature: Bidding posts / Forms and history.
 How it works: Renders create/edit fields, owned post history and eligible close/cancel/reopen controls. --}}
+@section('dashboard-theme', 'dashboard-workspace')
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    @include('components.assets', ['feature' => 'bidding-posts'])
+    @include('components.assets', ['feature' => 'bidding-posts', 'workspaceTheme' => true])
     <title>My bidding posts | MiniMates</title>
 </head>
-<body class="customer-page">
+<body class="customer-page dashboard-workspace">
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="customer-shell">
     @include('components.sidebar')
+    <button class="dashboard-nav-backdrop" type="button" aria-label="Close navigation" data-dashboard-backdrop></button>
     <main class="customer-main" id="main">
         @include('components.header')
         <div class="customer-content">
