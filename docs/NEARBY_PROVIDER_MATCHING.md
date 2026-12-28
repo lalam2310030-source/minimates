@@ -113,3 +113,106 @@ F12.1 final `composer check`: **passed**, 428 tests / 4,079 assertions, includin
 existing booking, bid acceptance and role authorization regressions; Composer
 validation, project PHP/assets checks, Blade compilation and Pint all passed.
 Tests used forced in-memory SQLite; no working database QA records were written.
+
+
+## F12.2: provider nearby open service requests
+
+Prerequisite verified: GitHub PR #25 is merged into develop at `0cd308d`;
+F12.2 starts from that commit. Repository inspection found request coordinates
+absent from bidding_posts. Existing customer requests are bidding posts, not
+catalog bookings. F12.2 uses `BiddingPost::available()`, the original bid form,
+`BidService`, unique (post, provider) bid constraint, F4 customer acceptance and
+assignment service. No new booking, assignment, notification or acceptance flow
+is introduced.
+
+### Customer location choice
+
+The existing create/edit bidding-post form now offers optional public service-area
+text and a deliberate service latitude/longitude choice. No browser geolocation,
+geocoder, paid map or API key is used. Both coordinates must be supplied together,
+within latitude -90..90 and longitude -180..180; coordinate submissions require a
+public service area. Omitting coordinates preserves area matching. Clearing both
+coordinates removes them while the post is still editable under existing rules.
+The normal ownership lock and edit restriction after bids/selection apply.
+Coordinates and public area are explicitly assigned from validated owner input,
+not added to the mass-assignment list. Coordinate columns are hidden from model
+serialization.
+
+Migration `2026_12_28_000001_add_bidding_post_service_location.php` adds nullable
+public_service_area VARCHAR(255), service_latitude DECIMAL(9,6) and
+service_longitude DECIMAL(9,6) to bidding_posts. Its reverse drops only these
+columns. Original location data is retained; no invented coordinates or backfill
+are written. Apply the F12.1 migration and this additive migration as a separate
+deployment operation before serving the new code. Neither was run on working data
+as part of F12.2.
+
+### Provider discovery and privacy
+
+`GET /provider/nearby-requests` is linked from the existing provider navigation.
+It reuses auth, provider role and persisted suspension middleware. The existing
+active provider policy does not require professional verification; F12.2 does not
+invent that requirement or an available-now signal. Requests must be visible,
+open, unexpired, dated today or later, unassigned and owned by an active customer.
+The provider's saved categories are mandatory; another selected category cannot
+expand them. Self-owned requests and all previously bid-on requests, including
+withdrawn bids, are excluded. A missing profile or service area yields no matches.
+
+Service-area matching uses literal, case-insensitive phrases. The provider area
+must contain the request's public area or vice versa; this is approximate free-text
+coverage, not geographic boundary validation. Comma-separated areas are not
+interpreted as polygons or geocoded. No radius exists in F12.1, so none is invented.
+For legacy requests without a public area, the existing location text can be used
+internally for coverage matching, but is never returned by the nearby endpoint;
+its label is simply Configured service area match. Broad profile area names work
+best. Nearby optional title, area, category and overlapping-budget filters narrow
+these results; alternate existing sort options remain available.
+
+When valid coordinates exist on both sides, F12.1's Haversine helper is reused.
+Nearest-first ordering uses full computed distance with an ID tie-breaker before
+12-row pagination. Missing/invalid request coordinates follow as area matches;
+missing/invalid provider coordinates make all eligible matches area matches.
+Only rounded whole approximate kilometers enter the Blade view. Straight-line
+distance is not driving distance, ETA, emergency response time or acceptance.
+Provider centers already have F12.1's coarse two-decimal precision.
+
+The nearby endpoint uses an explicit public projection: request ID, category,
+public service area, budget, date and rounded distance. Customer names, phone,
+email, raw coordinates, legacy addresses, titles and descriptions are not passed
+to the nearby view. Responses are private/no-store with no-referrer. Public area
+text is deliberately published by the customer; the form instructs them to keep
+exact addresses and contact details out of public fields. Existing provider task
+and proposal pages use a new public area when present; legacy authorization and
+legacy detail visibility remain as before. This feature does not parse or redact
+personal data that a customer voluntarily enters in public free text.
+
+### Query behavior and checks
+
+Eligibility runs in SQL before distance ordering and LIMIT/OFFSET pagination; no
+full request collection is hydrated in PHP. MariaDB uses a safely bound clamped
+SQL Haversine expression added to the existing distance helper, sharing its Earth
+radius. SQLite in this PHP build lacks native trigonometry, so its connection
+registers a function that invokes the existing PHP helper; sorting/pagination still
+run in SQLite. An isolated test also executes the MariaDB-form expression using
+SQLite-registered math functions and checks it against the PHP helper for ordinary,
+dateline and antipodal cases. This does not claim native MariaDB integration QA.
+Text coverage and trigonometric ranking may still scan the filtered set; large
+request volumes may benefit from future spatial indexing.
+
+Focused tests cover eligibility, precise order, cross-page ranking, prior bids,
+withdrawn bids, assignment exclusion, fallback, malformed/out-of-range/partial
+coordinates, privacy projections, customer ownership/edit/removal, role and
+suspension restrictions, migration reversal, query limits, SQL/helper agreement,
+and the normal submit-bid/customer-acceptance path.
+Browser/responsive status: **BLOCKED** (not run).
+
+
+F12.2 final results:
+
+- `php artisan test --filter=NearbyRequestsTest`: **9 passed / 83 assertions**.
+- `composer check`: **437 passed / 4,162 assertions**, Composer strict validation,
+  279 PHP/project asset checks, Blade compilation and Pint passed.
+- `git diff --check`: passed.
+- All automated database tests ran on forced in-memory SQLite from phpunit.xml.
+  No QA data, migrations, resets or seeders ran against working minimates_db.
+- Browser/responsive: **BLOCKED** (not run). Native MariaDB integration was not
+  run; the SQL expression was checked in the isolated test environment as above.

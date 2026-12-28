@@ -13,6 +13,7 @@
 | F8.1 Admin management | Audited suspension/reactivation, professional verification/private evidence, independent task moderation, eligible reports and transactional review. |
 | F8.2 Service disputes | Participant complaints/responses/private evidence, admin investigation/internal notes, versioned decisions, case history and audit integration. |
 | F8.3 Simulated finance | Completed-assignment checkout/history, refund approval and separate execution, held/net provider payouts, balanced journal, exact analytics and audited administration. |
+| F12.2 Provider nearby requests | Eligible open bidding-post discovery by profile category/area, nearest-first rounded distance and private customer location; existing bids and acceptance retained. |
 | F12.1 Distance ranking | Optional approximate provider service centers and deliberate customer coordinates; nearest-first straight-line ranking within eligible area/category matches. |
 | F12 Nearby provider matching | Customer-only category and configured service-area matching for active provider profiles; distance and live availability await reliable data. |
 

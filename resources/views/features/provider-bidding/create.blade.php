@@ -12,7 +12,7 @@
         <span class="provider-tag">{{ $categories[$task->category] ?? $task->category }}</span><h2>{{ $task->title }}</h2>
         <p class="provider-description">{{ $task->description }}</p>
         <dl class="proposal-facts">
-            <div><dt>Location</dt><dd>{{ $task->location }}</dd></div>
+            <div><dt>Location</dt><dd>{{ $task->public_service_area ?? $task->location }}</dd></div>
             <div><dt>Customer budget</dt><dd>BDT {{ number_format($task->budget_min, 2) }} &ndash; {{ number_format($task->budget_max, 2) }}</dd></div>
             <div><dt>Preferred service date</dt><dd>{{ $task->preferred_date->format('d M Y') }}</dd></div>
             <div><dt>Bidding closes</dt><dd>{{ $task->bidding_deadline->format('d M Y, g:i a') }}<small>Bangladesh time (UTC+6)</small></dd></div>

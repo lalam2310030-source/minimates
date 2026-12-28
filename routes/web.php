@@ -34,6 +34,7 @@ use App\Features\PaymentMethods\CashController;
 use App\Features\Payments\PaymentController;
 use App\Features\Profile\ProfileController;
 use App\Features\Provider\BidHistoryController;
+use App\Features\Provider\NearbyRequestController;
 use App\Features\Provider\ProviderDashboardController;
 use App\Features\Provider\ProviderProfileController;
 use App\Features\Provider\TaskDiscoveryController;
@@ -163,6 +164,7 @@ Route::middleware(['auth', 'role:provider'])->group(function () {
     Route::get('/provider/dashboard', ProviderDashboardController::class)->name('provider.dashboard');
     Route::get('/provider/profile', [ProviderProfileController::class, 'edit'])->name('provider.profile.edit');
     Route::put('/provider/profile', [ProviderProfileController::class, 'update'])->name('provider.profile.update');
+    Route::get('/provider/nearby-requests', NearbyRequestController::class)->name('provider.nearby.index');
     Route::get('/provider/tasks', [TaskDiscoveryController::class, 'index'])->name('provider.tasks.index');
     Route::get('/provider/tasks/{post}', [TaskDiscoveryController::class, 'show'])->whereNumber('post')->name('provider.tasks.show');
     Route::get('/provider/bids', BidHistoryController::class)->name('provider.bids.index');

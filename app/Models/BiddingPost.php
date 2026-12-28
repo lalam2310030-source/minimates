@@ -18,6 +18,8 @@ class BiddingPost extends Model
 {
     protected $fillable = ['title', 'category', 'description', 'location', 'budget_min', 'budget_max', 'preferred_date', 'bidding_deadline'];
 
+    protected $hidden = ['service_latitude', 'service_longitude'];
+
     protected $attributes = ['moderation_status' => 'visible'];
 
     protected function casts(): array

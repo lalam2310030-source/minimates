@@ -41,7 +41,12 @@ class ManageBiddingPost
                 if ($post->exists && ! $post->canEdit()) {
                     throw ValidationException::withMessages(['post_id' => 'Only open, unexpired posts without offers can be edited.']);
                 }
-                $post->fill(collect($data)->except(['action', 'post_id'])->all());
+                $post->fill(collect($data)->except(['action', 'post_id', 'public_service_area', 'service_latitude', 'service_longitude'])->all());
+                foreach (['public_service_area', 'service_latitude', 'service_longitude'] as $field) {
+                    if (array_key_exists($field, $data)) {
+                        $post->{$field} = $data[$field];
+                    }
+                }
                 if ($post->bidding_deadline->isPast()) {
                     throw ValidationException::withMessages(['bidding_deadline' => 'The bidding deadline has passed.']);
                 }

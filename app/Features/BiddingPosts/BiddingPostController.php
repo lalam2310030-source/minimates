@@ -19,7 +19,7 @@ class BiddingPostController
         // Listing step 1: validate navigation input before finding an owned editable post.
         $request->validate(['edit' => ['nullable', 'integer', 'min:1'], 'page' => ['nullable', 'integer', 'min:1']]);
         $editId = $request->integer('edit') ?: null;
-        $fields = array_fill_keys(['title', 'category', 'description', 'location', 'budget_min', 'budget_max', 'preferred_date', 'bidding_deadline'], '');
+        $fields = array_fill_keys(['title', 'category', 'description', 'location', 'public_service_area', 'service_latitude', 'service_longitude', 'budget_min', 'budget_max', 'preferred_date', 'bidding_deadline'], '');
         if ($editId) {
             $post = $request->user()->biddingPosts()->findOrFail($editId);
             abort_unless($post->canEdit(), 404);
