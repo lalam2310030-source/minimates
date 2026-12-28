@@ -45,6 +45,13 @@ How it works: Renders create/edit fields, owned post history and eligible close/
 </label>
                     <label>Service location<input name="location" required minlength="3" maxlength="255" value="<?= mmEscape($fields['location']) ?>" placeholder="Area and city">
 </label>
+                    <fieldset class="bidding-wide"><legend>Nearby discovery location (optional)</legend>
+                        <p>Enter a broad public area and, deliberately, your chosen service coordinates to help providers find this request. Providers see the public area and rounded distance, not these coordinates. Leave coordinates blank if you prefer area matching. Keep personal details and exact addresses out of public titles and descriptions.</p>
+                        <label>Public service area<input name="public_service_area" minlength="3" maxlength="255" value="{{ is_scalar($fields['public_service_area']) ? $fields['public_service_area'] : '' }}" placeholder="e.g. Dhanmondi, Dhaka"></label>
+                        <label>Service latitude<input type="number" name="service_latitude" min="-90" max="90" step="any" value="{{ is_scalar($fields['service_latitude']) ? $fields['service_latitude'] : '' }}"></label>
+                        <label>Service longitude<input type="number" name="service_longitude" min="-180" max="180" step="any" value="{{ is_scalar($fields['service_longitude']) ? $fields['service_longitude'] : '' }}"></label>
+                        <p>Clear both coordinates to remove them while this post is editable. No browser location permission is required.</p>
+                    </fieldset>
                     <label class="bidding-wide">Describe the work<textarea name="description" required minlength="20" maxlength="10000" rows="5"><?= mmEscape($fields['description']) ?>
 </textarea>
 </label>

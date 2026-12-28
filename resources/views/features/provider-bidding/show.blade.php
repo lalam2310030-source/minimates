@@ -8,7 +8,7 @@
     <article class="provider-panel">
         <h2>{{ $bid->post?->title ?? 'Task unavailable' }}</h2>
         <dl class="proposal-facts">
-            @if($bid->post)<div><dt>Customer budget</dt><dd>BDT {{ number_format($bid->post->budget_min, 2) }} &ndash; {{ number_format($bid->post->budget_max, 2) }}</dd></div><div><dt>Service location</dt><dd>{{ $bid->post->location }}</dd></div><div><dt>Preferred service date</dt><dd>{{ $bid->post->preferred_date->format('d M Y') }}</dd></div><div><dt>Bidding deadline</dt><dd>{{ $bid->post->bidding_deadline->format('d M Y, g:i a') }} (Bangladesh)</dd></div>@endif
+            @if($bid->post)<div><dt>Customer budget</dt><dd>BDT {{ number_format($bid->post->budget_min, 2) }} &ndash; {{ number_format($bid->post->budget_max, 2) }}</dd></div><div><dt>Service location</dt><dd>{{ $bid->post->public_service_area ?? $bid->post->location }}</dd></div><div><dt>Preferred service date</dt><dd>{{ $bid->post->preferred_date->format('d M Y') }}</dd></div><div><dt>Bidding deadline</dt><dd>{{ $bid->post->bidding_deadline->format('d M Y, g:i a') }} (Bangladesh)</dd></div>@endif
             <div><dt>Submitted</dt><dd>{{ $bid->created_at->format('d M Y, g:i a') }} (Bangladesh)</dd></div>
             <div><dt>Last updated</dt><dd>{{ ($bid->updated_at ?? $bid->created_at)->format('d M Y, g:i a') }} (Bangladesh)</dd></div>
         </dl>
