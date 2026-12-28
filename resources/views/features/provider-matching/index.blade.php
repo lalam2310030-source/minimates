@@ -21,6 +21,7 @@
                 <h1>Find providers in your area</h1>
                 <p>Match active provider profiles by service category and the area they list. Search by a neighborhood or area name; no browser location access is used.</p>
             </header>
+            @include('components.form-errors')
             <form class="provider-matching-filter" action="{{ route('customer.providers.index') }}" method="get" role="search">
                 <label for="provider-category">Service category
                     <select id="provider-category" name="category">
@@ -33,17 +34,22 @@
                 <label for="provider-area">Area
                     <input id="provider-area" type="search" name="area" value="{{ $filters['area'] ?? '' }}" minlength="2" maxlength="255" placeholder="e.g. Dhanmondi, Dhaka" autocomplete="address-level2">
                 </label>
+                <fieldset><legend>Service location for distance ranking (optional)</legend>
+                    <p>Deliberately enter your chosen service-location coordinates to rank area matches. Leave both blank for area matching. Coordinates are used for this search, not stored in your profile or shared with providers. Search URLs contain these values; avoid sharing the URL.</p>
+                    <label for="customer-latitude">Latitude</label><input id="customer-latitude" type="number" name="latitude" min="-90" max="90" step="any" value="{{ $filters['latitude'] ?? '' }}">
+                    <label for="customer-longitude">Longitude</label><input id="customer-longitude" type="number" name="longitude" min="-180" max="180" step="any" value="{{ $filters['longitude'] ?? '' }}">
+                </fieldset>
                 <div class="provider-matching-actions">
                     <button class="button button-primary" type="submit">Find providers</button>
                     <a class="button button-quiet" href="{{ route('customer.providers.index') }}">Clear filters</a>
                 </div>
             </form>
             <aside class="provider-matching-note" aria-label="Matching limits">
-                <strong>Area matches are approximate.</strong> Provider coordinates and live availability are not collected, so results do not show distance, travel time, arrival estimates, or “Available now” status. Your entered area is only used to filter this page.
+                <strong>Area matches are approximate.</strong> Without coordinates, results do not show distance. With coordinates, distances use approximate provider service centers and are rounded straight-line estimates, not road distances or arrival times. Live availability is not recorded. Your entered area is only used to filter this page.
             </aside>
             <div class="listing-results-heading">
                 <h2>Matching provider profiles <span>{{ $providers->total() }}</span></h2>
-                <p>{{ !empty($filters['area']) ? 'Area name matches; results are alphabetized by listed service area.' : 'Showing active profiles; choose an area to narrow the results.' }}</p>
+                <p>{{ $hasLocation ? 'Nearest first; profiles without coordinates follow as area matches.' : (!empty($filters['area']) ? 'Area name matches; results are alphabetized by listed service area.' : 'Showing active profiles; choose an area to narrow the results.') }}</p>
             </div>
             @if($providers->isEmpty())
                 <section class="empty-state provider-matching-empty">
@@ -55,6 +61,9 @@
                 <div class="provider-matching-results">
                     @foreach($providers as $provider)
                         <article class="provider-matching-card">
+                            @if($hasLocation && $provider->matching_distance !== null)
+                                <span class="provider-match-label">Approximately {{ number_format(round($provider->matching_distance)) }} km straight-line distance</span>
+                            @endif
                             <span class="provider-match-label">{{ !empty($filters['area']) ? 'Area match' : 'Listed service area' }}</span>
                             <h2>{{ $provider->user->name }}</h2>
                             <p class="provider-match-name">{{ $provider->headline }}</p>

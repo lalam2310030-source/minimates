@@ -26,7 +26,15 @@ class ProviderProfileController
             $user = User::where('account_type', 'provider')->lockForUpdate()->findOrFail($request->user()->id);
             $data = $request->validated();
             $user->fill(collect($data)->only(['name', 'phone'])->all())->save();
-            $user->providerProfile()->updateOrCreate([], collect($data)->except(['name', 'phone'])->all());
+            $profile = $user->providerProfile()->firstOrNew();
+            $profile->fill(collect($data)->except(['name', 'phone', 'service_latitude', 'service_longitude'])->all());
+            // Coordinates can only be changed through this owner's validated profile flow.
+            foreach (['service_latitude', 'service_longitude'] as $coordinate) {
+                if (array_key_exists($coordinate, $data)) {
+                    $profile->{$coordinate} = $data[$coordinate] === null ? null : round((float) $data[$coordinate], 2);
+                }
+            }
+            $user->providerProfile()->save($profile);
 
             return $user;
         });
