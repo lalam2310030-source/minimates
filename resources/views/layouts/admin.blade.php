@@ -7,7 +7,7 @@
     @include('components.assets', ['feature' => 'admin-dashboard'])
     @stack('styles')
 </head>
-<body class="admin-app">
+<body class="admin-app dashboard-workspace">
 <a class="skip-link" href="#admin-main">Skip to content</a>
 <div class="admin-shell">
     <aside class="admin-sidebar" id="admin-navigation">

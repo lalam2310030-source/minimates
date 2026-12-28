@@ -17,6 +17,7 @@ return [
         'home' => ['script' => true],
         'catalog' => ['script' => true],
         'dashboard' => ['script' => true, 'style_dependencies' => ['catalog']],
+        'dashboard-theme' => ['script' => false],
         'booking' => ['script' => true],
         'profile' => ['script' => false],
         'bidding-posts' => ['script' => false],

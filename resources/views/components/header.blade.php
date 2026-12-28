@@ -1,7 +1,12 @@
 {{-- Feature: Customer workspace header.
 How it works: Displays the active page label and the signed-in identity or account actions. --}}
 <header class="customer-topbar">
-    <div class="topbar-leading"><div class="topbar-crumb"><span>MiniMates</span><span aria-hidden="true">/</span><strong>{{ $pageLabel ?? 'Workspace' }}</strong></div></div>
+    <div class="topbar-leading">
+        @if(View::hasSection('dashboard-theme'))
+            <button class="dashboard-menu-toggle" type="button" aria-expanded="false" aria-controls="workspace-menu" data-dashboard-menu data-menu-toggle>Menu</button>
+        @endif
+        <div class="topbar-crumb"><span>MiniMates</span><span aria-hidden="true">/</span><strong>{{ $pageLabel ?? 'Workspace' }}</strong></div>
+    </div>
     <div class="topbar-actions">
         @auth
             <a class="customer-profile" href="{{ auth()->user()->account_type === 'customer' ? route('profile.edit') : route('provider.profile.edit') }}" aria-label="Edit your profile">

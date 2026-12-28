@@ -1,0 +1,168 @@
+/* Shared MiniMates workspace theme. Role layouts and their data remain independent. */
+.dashboard-workspace {
+  --workspace-bg: #f3f2f7;
+  --workspace-card: #fff;
+  --workspace-accent: #00a876;
+  --workspace-accent-strong: #008b62;
+  --workspace-text: #252b35;
+  --workspace-muted: #707783;
+  --workspace-border: #e6e7ed;
+  --workspace-shadow: 0 8px 24px rgb(40 45 68 / 5%);
+  --workspace-radius: 14px;
+  background: var(--workspace-bg);
+  color: var(--workspace-text);
+  min-height: 100vh;
+}
+
+.dashboard-workspace :is(.customer-sidebar, .admin-sidebar) {
+  background: var(--workspace-card);
+  border-color: var(--workspace-border);
+  box-shadow: 3px 0 20px rgb(40 45 68 / 3%);
+}
+
+.dashboard-workspace :is(.customer-topbar, .admin-topbar) {
+  background: rgb(255 255 255 / 94%);
+  border-bottom: 1px solid var(--workspace-border);
+  box-shadow: 0 3px 14px rgb(40 45 68 / 3%);
+  backdrop-filter: blur(12px);
+}
+
+.dashboard-workspace :is(.sidebar-link, .admin-sidebar nav a) {
+  border-radius: 10px;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.dashboard-workspace :is(.sidebar-link.is-active, .admin-sidebar nav a[aria-current="page"]) {
+  color: var(--workspace-accent-strong);
+  background: #e9f8f2;
+  font-weight: 600;
+}
+
+.dashboard-workspace :is(.sidebar-link:hover, .admin-sidebar nav a:hover) {
+  color: var(--workspace-accent-strong);
+  background: #f2faf6;
+}
+
+.dashboard-workspace :is(.stat-card, .dashboard-start, .workspace-availability,
+  .provider-stat, .provider-panel, .provider-task-card, .provider-profile-callout,
+  .admin-kpi, .admin-panel, .admin-welcome, .admin-note, .admin-table-wrap,
+  .dashboard-section, .dashboard-search-panel) {
+  border: 1px solid var(--workspace-border);
+  border-radius: var(--workspace-radius);
+  background-color: var(--workspace-card);
+  box-shadow: var(--workspace-shadow);
+}
+
+.dashboard-workspace :is(.dashboard-search-panel) {
+  background: #17392f;
+  color: #fff;
+}
+
+.dashboard-workspace :is(.stat-card strong, .provider-stat strong, .admin-kpi strong) {
+  color: var(--workspace-text);
+}
+
+.dashboard-workspace :is(.stat-label, .stat-note, .provider-stat span,
+  .admin-kpi span, .admin-kpi small, .admin-muted, .admin-footer) {
+  color: var(--workspace-muted);
+}
+
+.dashboard-workspace :is(.button-primary, .admin-button:not(.secondary)) {
+  color: #fff;
+  background: var(--workspace-accent);
+  border-color: var(--workspace-accent);
+}
+
+.dashboard-workspace :is(.button-primary, .admin-button:not(.secondary)):hover {
+  background: var(--workspace-accent-strong);
+  border-color: var(--workspace-accent-strong);
+}
+
+.dashboard-workspace :is(.button, .admin-button, .admin-menu, input, select, textarea) {
+  min-height: 42px;
+  border-radius: 10px;
+}
+
+.dashboard-workspace :is(input:not([type="checkbox"]), select, textarea) {
+  border-color: var(--workspace-border);
+  background: #fff;
+}
+
+.dashboard-workspace :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid #00a87699;
+  outline-offset: 3px;
+}
+
+.dashboard-workspace .dashboard-menu-toggle {
+  display: none;
+  min-height: 40px;
+  padding: 0 13px;
+  border: 1px solid var(--workspace-border);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--workspace-text);
+  font: inherit;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .dashboard-workspace :is(.customer-sidebar, .provider-page .customer-sidebar) {
+    position: fixed;
+    z-index: 140;
+    inset: 0 auto 0 0;
+    width: min(320px, 86vw);
+    height: 100dvh;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+    border-right: 1px solid var(--workspace-border);
+    border-bottom: 0;
+    box-shadow: 16px 0 42px rgb(30 35 50 / 16%);
+    transform: translateX(-105%);
+    transition: transform 180ms ease;
+  }
+
+  .dashboard-workspace .customer-sidebar.is-open { transform: translateX(0); }
+  .dashboard-workspace .customer-sidebar .sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+    overflow: visible;
+    margin: 0;
+    white-space: normal;
+  }
+  .dashboard-workspace .customer-sidebar :is(.sidebar-label, .sidebar-help) { display: block; }
+  .dashboard-workspace .customer-sidebar .sidebar-link { padding: 11px 13px; font-size: 14px; }
+  .dashboard-workspace .dashboard-menu-toggle { display: inline-flex; align-items: center; }
+  .dashboard-workspace .topbar-leading { display: flex; align-items: center; gap: 12px; }
+  .dashboard-workspace .customer-main { min-width: 0; }
+  .dashboard-workspace .admin-sidebar { z-index: 140; }
+}
+
+.dashboard-nav-backdrop {
+  display: none;
+  position: fixed;
+  z-index: 130;
+  inset: 0;
+  border: 0;
+  background: rgb(24 29 38 / 42%);
+}
+.dashboard-nav-backdrop.is-visible { display: block; }
+body.dashboard-nav-open { overflow: hidden; }
+
+@media (max-width: 640px) {
+  .dashboard-workspace :is(.customer-topbar, .admin-topbar) { min-height: 64px; padding-inline: 16px; }
+  .dashboard-workspace :is(.customer-content, .dashboard-content, .provider-content, .admin-main) { min-width: 0; }
+  .dashboard-workspace :is(.stats-grid, .provider-stats, .admin-kpis) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dashboard-workspace :is(.stat-card, .provider-stat, .admin-kpi) { min-width: 0; overflow-wrap: anywhere; }
+  .dashboard-workspace .topbar-crumb > span:first-child { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-workspace :is(.customer-sidebar, .sidebar-link, .admin-sidebar nav a) { transition: none; }
+}
