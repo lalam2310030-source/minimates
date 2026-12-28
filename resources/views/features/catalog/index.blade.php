@@ -75,6 +75,11 @@ How it works: Renders the selected filters and matching service cards supplied b
     </div>
 </form>
 </section>
+@auth
+<?php if (auth()->user()->isCustomer()): ?>
+<p class="provider-discovery-link"><a class="button button-outline" href="{{ route('customer.providers.index') }}">Find provider profiles by area</a></p>
+<?php endif; ?>
+@endauth
     <nav class="category-pills" aria-label="Service categories">
 <a class="category-pill <?= $category === '' ? 'is-selected' : '' ?>" href="<?= mmEscape($categoryUrl('')) ?>" <?= $category === '' ? 'aria-current="true"' : '' ?>>All services</a>
 <?php foreach ($categories as $key => $label): ?>
