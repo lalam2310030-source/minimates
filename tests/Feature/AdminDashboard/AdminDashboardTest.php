@@ -69,7 +69,9 @@ class AdminDashboardTest extends TestCase
             ->assertSee('assets/css/features/dashboard-theme/dashboard-theme.css', false)
             ->assertSee('dashboard-workspace', false);
         foreach (['customers', 'providers', 'bookings', 'tasks', 'bids', 'assignments', 'analytics', 'audit'] as $page) {
-            $this->get('/admin/'.$page)->assertOk();
+            $this->get('/admin/'.$page)->assertOk()
+                ->assertSee('assets/css/features/dashboard-theme/dashboard-theme.css', false)
+                ->assertSee('dashboard-workspace', false);
         }
         $this->get('/admin/analytics')->assertSee('No records available for this chart.');
         $this->get('/admin/audit')->assertSee('No administrative changes recorded.');

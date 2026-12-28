@@ -2,7 +2,7 @@
 How it works: Displays the active page label and the signed-in identity or account actions. --}}
 <header class="customer-topbar">
     <div class="topbar-leading">
-        @if(View::hasSection('dashboard-theme'))
+        @if(View::hasSection('dashboard-theme') || ($workspaceTheme ?? false))
             <button class="dashboard-menu-toggle" type="button" aria-expanded="false" aria-controls="workspace-menu" data-dashboard-menu data-menu-toggle>Menu</button>
         @endif
         <div class="topbar-crumb"><span>MiniMates</span><span aria-hidden="true">/</span><strong>{{ $pageLabel ?? 'Workspace' }}</strong></div>

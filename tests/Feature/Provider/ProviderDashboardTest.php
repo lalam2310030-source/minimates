@@ -97,6 +97,22 @@ class ProviderDashboardTest extends TestCase
             ->assertSee('data-dashboard-menu', false)->assertSee('data-dashboard-backdrop', false);
     }
 
+    public function test_provider_workspace_pages_share_the_theme_and_responsive_shell(): void
+    {
+        $this->actingAs($this->provider());
+        foreach ([
+            '/provider/dashboard', '/provider/tasks', '/provider/bids', '/provider/assignments',
+            '/provider/profile', '/provider/verification', '/provider/nearby-requests',
+            '/provider/commissions', '/provider/earnings', '/provider/payouts',
+        ] as $url) {
+            $this->get($url)->assertOk()
+                ->assertSee('assets/css/features/dashboard-theme/dashboard-theme.css', false)
+                ->assertSee('dashboard-workspace', false)
+                ->assertSee('data-dashboard-menu', false)
+                ->assertSee('data-dashboard-backdrop', false);
+        }
+    }
+
     public function test_discovery_excludes_unavailable_posts_and_does_not_expose_contact_information(): void
     {
         $customer = User::factory()->create(['email' => 'private@example.test', 'phone' => '01999999999']);

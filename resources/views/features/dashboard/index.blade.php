@@ -9,7 +9,7 @@ How it works: Displays owned booking totals/history, status filtering and catalo
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Your MiniMates customer dashboard.">
     <title>Dashboard | MiniMates</title>
-    @include('components.assets', ['feature' => 'dashboard'])
+    @include('components.assets', ['feature' => 'dashboard', 'workspaceTheme' => true])
 </head>
 
 <body class="customer-page dashboard-workspace">

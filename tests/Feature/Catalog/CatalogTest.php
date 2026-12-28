@@ -7,15 +7,35 @@
 
 namespace Tests\Feature\Catalog;
 
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class CatalogTest extends TestCase
 {
+    use RefreshDatabase;
+
     public function test_public_pages_render(): void
     {
         foreach (['/', '/services', '/services/details?service=home-cleaning', '/login', '/register'] as $url) {
             $this->get($url)->assertOk();
         }
+    }
+
+    public function test_services_keep_public_styling_for_guests_and_use_workspace_theme_for_customers(): void
+    {
+        $this->get('/services')->assertOk()
+            ->assertDontSee('assets/css/features/dashboard-theme/dashboard-theme.css', false)
+            ->assertDontSee('dashboard-workspace', false);
+
+        $customer = User::factory()->create(['account_type' => 'customer']);
+        $this->actingAs($customer)->get('/services')->assertOk()
+            ->assertSee('assets/css/features/dashboard-theme/dashboard-theme.css', false)
+            ->assertSee('dashboard-workspace', false)
+            ->assertSee('data-dashboard-menu', false)->assertSee('data-dashboard-backdrop', false);
+        $this->get('/services/details?service=home-cleaning')->assertOk()
+            ->assertSee('assets/css/features/dashboard-theme/dashboard-theme.css', false)
+            ->assertSee('dashboard-workspace', false);
     }
 
     public function test_catalog_search_filters_and_unknown_service(): void

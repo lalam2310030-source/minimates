@@ -1,5 +1,4 @@
 @extends('layouts.provider')
-@section('dashboard-theme', 'dashboard-workspace')
 @section('title', 'Provider dashboard')
 @section('content')
 <section class="provider-welcome">

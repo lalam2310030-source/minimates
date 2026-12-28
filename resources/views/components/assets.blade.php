@@ -10,12 +10,12 @@ How it works: Loads fonts, shared styles, active-feature styles and declared fea
     <link rel="stylesheet" data-feature-style="{{ $styleFeature }}" href="<?= mmAsset('assets/css/features/'.$styleFeature.'/'.$styleFeature.'.css') ?>">
 @endforeach
 <link rel="stylesheet" href="<?= mmAsset('assets/css/shared/theme.css') ?>">
-@if(in_array($feature, ['dashboard', 'task-assignment', 'admin-dashboard'], true))
-    <link rel="stylesheet" data-feature-style="dashboard-theme" href="<?= mmAsset('assets/css/features/dashboard-theme/dashboard-theme.css') ?>">
-@endif
 @if($feature === 'catalog')
     <link rel="stylesheet" href="{{ mmAsset('assets/css/landing/tokens.css') }}">
     <link rel="stylesheet" href="{{ mmAsset('assets/css/landing/catalog-theme.css') }}">
+@endif
+@if($workspaceTheme ?? false)
+    <link rel="stylesheet" data-feature-style="dashboard-theme" href="<?= mmAsset('assets/css/features/dashboard-theme/dashboard-theme.css') ?>">
 @endif
 <script src="<?= mmAsset('assets/js/shared/interface.js') ?>" defer></script>
 @if(config('frontend.features.'.$feature.'.script'))

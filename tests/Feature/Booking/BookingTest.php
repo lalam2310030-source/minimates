@@ -64,9 +64,14 @@ class BookingTest extends TestCase
         $url = route('bookings.create', ['service' => 'car-wash']);
         $this->get(route('services.show', ['service' => 'car-wash']))->assertOk()
             ->assertSee($url)->assertSee('Request Booking')->assertDontSee('Online booking is not implemented');
+        $this->actingAs($customer)->get(route('bookings.index'))->assertOk()
+            ->assertSee('assets/css/features/dashboard-theme/dashboard-theme.css', false)
+            ->assertSee('dashboard-workspace', false);
         $response = $this->actingAs($customer)->get($url);
         $response->assertOk()->assertViewIs('features.booking.create')->assertSee('Car Wash &amp; Detailing', false)
             ->assertSee('assets/css/features/booking/booking.css')->assertSee('assets/js/features/booking/booking.js')
+            ->assertSee('assets/css/features/dashboard-theme/dashboard-theme.css', false)
+            ->assertSee('class="customer-page dashboard-workspace booking-page"', false)
             ->assertSee('name="_token"', false)->assertSee('form="booking-form"', false)
             ->assertSee($customer->email)->assertSee('Asia/Dhaka')->assertSee('not verified or assigned');
         $this->assertTrue(Str::isUuid($response->viewData('submissionToken')));

@@ -40,7 +40,9 @@ class BiddingPostsTest extends TestCase
     {
         $user = User::factory()->create();
         $post = $this->createPost($user);
-        $this->get('/customer/bidding-posts')->assertOk()->assertSee($post->title);
+        $this->get('/customer/bidding-posts')->assertOk()->assertSee($post->title)
+            ->assertSee('assets/css/features/dashboard-theme/dashboard-theme.css', false)
+            ->assertSee('dashboard-workspace', false)->assertSee('data-dashboard-menu', false);
         $this->get('/customer/bidding-posts?edit='.$post->id)->assertOk();
         $this->post('/customer/bidding-posts', array_replace($this->postData(), [
             'post_id' => $post->id, 'title' => 'Updated cleaning request',
