@@ -58,8 +58,11 @@
             @if($eligiblePosts->isEmpty())<p class="provider-matching-note">You need an eligible open bidding post before you can invite a provider. <a href="{{ route('bidding-posts.index') }}">Manage bidding posts</a>.</p>@endif
             @if($selectedPost && !$selectedPost->canReceiveBids())<p class="provider-matching-note">This request is no longer open for invitations. Choose another open bidding post.</p>@endif
             <aside class="provider-matching-note" aria-label="Matching limits">
-                <strong>Area matches are approximate.</strong> Without coordinates, results do not show distance. With coordinates, distances use approximate provider service centers and are rounded straight-line estimates, not road distances or arrival times. Live availability is not recorded. Your entered area is only used to filter this page.
+                <strong>Area and schedule matches are approximate.</strong> Without coordinates, results do not show distance. With coordinates, distances use approximate provider service centers and are rounded straight-line estimates, not road distances or arrival times. Schedules are Provider-declared and may change; they do not guarantee capacity or reserve a slot. Your entered area is only used to filter this page.
             </aside>
+            @if($selectedPost && $selectedPost->canReceiveBids())
+                <p class="provider-matching-note">Schedule comparison for request #{{ $selectedPost->id }} on {{ $selectedPost->preferred_date->format('d M Y') }}@if($selectedPost->service_start_time && $selectedPost->service_end_time), {{ substr($selectedPost->service_start_time, 0, 5) }}–{{ substr($selectedPost->service_end_time, 0, 5) }}@else (date only)@endif, Bangladesh time. A match does not send an invitation or proposal.</p>
+            @endif
             <div class="listing-results-heading">
                 <h2>Matching provider profiles <span>{{ $providers->total() }}</span></h2>
                 <p>{{ $hasLocation ? 'Nearest first; profiles without coordinates follow as area matches.' : (!empty($filters['area']) ? 'Area name matches; results are alphabetized by listed service area.' : 'Showing active profiles; choose an area to narrow the results.') }}</p>
@@ -83,6 +86,7 @@
                             <p>{{ $provider->service_area }}</p>
                             <p>{{ collect($provider->categories)->map(fn ($key) => $categories[$key] ?? null)->filter()->join(' · ') }}</p>
                             <p>{{ $provider->years_experience }} years of experience</p>
+                            @if($scheduleSummaries->has($provider->user_id))<p class="provider-match-schedule">{{ $scheduleSummaries->get($provider->user_id) }}</p>@endif
                             @if($selectedPost)
                                 @php($invitation = $existingInvitations->get($provider->user_id))
                                 @if($invitation)

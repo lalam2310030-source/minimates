@@ -19,12 +19,14 @@ class BiddingPostController
         // Listing step 1: validate navigation input before finding an owned editable post.
         $request->validate(['edit' => ['nullable', 'integer', 'min:1'], 'page' => ['nullable', 'integer', 'min:1']]);
         $editId = $request->integer('edit') ?: null;
-        $fields = array_fill_keys(['title', 'category', 'description', 'location', 'public_service_area', 'service_latitude', 'service_longitude', 'budget_min', 'budget_max', 'preferred_date', 'bidding_deadline'], '');
+        $fields = array_fill_keys(['title', 'category', 'description', 'location', 'public_service_area', 'service_latitude', 'service_longitude', 'budget_min', 'budget_max', 'preferred_date', 'service_start_time', 'service_end_time', 'bidding_deadline'], '');
         if ($editId) {
             $post = $request->user()->biddingPosts()->findOrFail($editId);
             abort_unless($post->canEdit(), 404);
             $fields = array_merge($fields, $post->only(array_keys($fields)));
             $fields['preferred_date'] = $post->preferred_date->format('Y-m-d');
+            $fields['service_start_time'] = $post->service_start_time ? substr($post->service_start_time, 0, 5) : '';
+            $fields['service_end_time'] = $post->service_end_time ? substr($post->service_end_time, 0, 5) : '';
             $fields['bidding_deadline'] = $post->bidding_deadline->format('Y-m-d\TH:i');
         }
         // Listing step 2: restore submitted values after validation fails.

@@ -41,6 +41,9 @@
 .bidding-wide {
   grid-column:1/-1
 }
+.bidding-time-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.bidding-form fieldset { border:1px solid var(--line); border-radius:8px; min-width:0; padding:16px; }
+.bidding-form fieldset p { margin:0 0 14px; }
 .bidding-actions,.bidding-post-heading {
   display:flex;
   flex-wrap:wrap;
@@ -94,6 +97,7 @@
   margin-top:25px
 }
 @media(max-width:640px) {
+  .bidding-time-fields { grid-template-columns:1fr; }
   .bidding-form,.bidding-meta {
     grid-template-columns:1fr
   }

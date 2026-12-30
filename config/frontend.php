@@ -24,6 +24,7 @@ return [
         'provider' => ['script' => false],
         'provider-matching' => ['script' => false, 'style_dependencies' => ['catalog']],
         'provider-invitations' => ['script' => false, 'style_dependencies' => ['provider']],
+        'provider-availability' => ['script' => false, 'style_dependencies' => ['provider']],
         'task-assignment' => ['script' => true, 'style_dependencies' => ['provider', 'provider-bidding']],
         'provider-bidding' => ['script' => true, 'style_dependencies' => ['provider']],
         'bid-acceptance' => ['script' => true, 'style_dependencies' => ['provider', 'provider-bidding']],
