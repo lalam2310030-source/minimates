@@ -30,6 +30,9 @@ use App\Features\Disputes\DisputeController;
 use App\Features\Disputes\DisputeEvidenceController;
 use App\Features\Disputes\DisputeResponseController;
 use App\Features\Login\LoginController;
+use App\Features\Messaging\ConversationController;
+use App\Features\Messaging\MessageController;
+use App\Features\Notifications\NotificationController;
 use App\Features\PaymentMethods\CashController;
 use App\Features\Payments\PaymentController;
 use App\Features\Profile\ProfileController;
@@ -49,6 +52,7 @@ use App\Features\ProviderVerification\ProviderVerificationController;
 use App\Features\Refunds\RefundController;
 use App\Features\Registration\RegistrationController;
 use App\Features\Reports\ReportController;
+use App\Features\Reviews\ReviewController;
 use App\Features\TaskAssignment\CustomerAssignmentController;
 use App\Features\TaskAssignment\ProviderAssignmentController;
 use App\Features\TaskProgress\CustomerCompletionController;
@@ -80,6 +84,13 @@ Route::middleware('guest')->group(function () {
 });
 Route::get('/register.php', fn () => redirect()->route('register', [], 301));
 Route::post('/logout', LogoutController::class)->middleware('auth')->name('logout');
+Route::middleware('auth')->group(function () {
+    Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+    Route::patch('/notifications/{notification}/read', [NotificationController::class, 'markRead'])->name('notifications.read');
+    Route::get('/messages', [ConversationController::class, 'index'])->name('messages.index');
+    Route::get('/messages/assignments/{assignment}', [ConversationController::class, 'show'])->whereNumber('assignment')->name('messages.show');
+    Route::post('/messages/conversations/{conversation}', [MessageController::class, 'store'])->whereNumber('conversation')->name('messages.store');
+});
 
 Route::middleware(['auth', 'role:customer'])->group(function () {
     Route::post('/payments/{payment}/cash-arrangement', [CashController::class, 'arrange'])->whereNumber('payment')->middleware('throttle:financial-checkout')->name('payments.cash-arrangement');
@@ -137,6 +148,7 @@ Route::middleware('auth')->group(function () {
 Route::get('/services', [CatalogController::class, 'index'])->name('services.index');
 Route::get('/services/details', [CatalogController::class, 'show'])->name('services.show');
 Route::get('/profile-photos/{filename}', [ProfileController::class, 'photo'])->name('profile.photo');
+Route::get('/providers/{provider}/reviews', [ReviewController::class, 'index'])->whereNumber('provider')->name('provider.reviews');
 Route::get('/customer/service-details.php', fn (Request $request) => redirect()->route('services.show', $request->query(), 301));
 Route::get('/customer/profile.php', fn () => redirect()->route('profile.edit', [], 301));
 
@@ -147,6 +159,8 @@ Route::middleware(['auth', 'role:customer'])->group(function () {
     Route::get('/customer/bidding-posts/{post}/bids/{bid}/confirm', [BidAcceptanceController::class, 'confirm'])->whereNumber(['post', 'bid'])->name('customer.bids.confirm');
     Route::post('/customer/bidding-posts/{post}/bids/{bid}/accept', [BidAcceptanceController::class, 'accept'])->whereNumber(['post', 'bid'])->name('customer.bids.accept');
     Route::get('/customer/bidding-posts/{post}/selection', [BidAcceptanceController::class, 'show'])->whereNumber('post')->name('customer.bids.selection');
+    Route::get('/customer/assignments/{assignment}/review', [ReviewController::class, 'create'])->whereNumber('assignment')->name('reviews.create');
+    Route::post('/customer/assignments/{assignment}/review', [ReviewController::class, 'store'])->whereNumber('assignment')->name('reviews.store');
     Route::get('/customer/dashboard', DashboardController::class)->name('dashboard');
     Route::get('/customer/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::post('/customer/profile', [ProfileController::class, 'update'])->name('profile.update');

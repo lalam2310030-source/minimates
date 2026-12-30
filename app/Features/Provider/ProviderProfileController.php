@@ -15,6 +15,9 @@ class ProviderProfileController
     {
         return response()->view('features.provider.profile', [
             'user' => $request->user(), 'profile' => $request->user()->providerProfile,
+            'reviews' => $request->user()->reviews()->with('customer')->latest()->take(5)->get(),
+            'reviewCount' => $request->user()->reviews()->count(),
+            'ratingAverage' => $request->user()->reviews()->avg('rating'),
             'categories' => config('tasks.categories'), 'activePage' => 'profile', 'pageLabel' => 'Professional profile',
         ])->header('Cache-Control', 'no-store');
     }

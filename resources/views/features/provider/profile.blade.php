@@ -26,4 +26,5 @@
     <div class="provider-wide"><button class="button button-primary" type="submit">Save professional profile</button><p class="provider-form-help">Your account email stays {{ $user->email }}. Profile details are self-reported.</p></div>
 </form>
 @include('features.provider-verification.status')
+<section class="provider-panel" aria-labelledby="provider-reviews-title"><h2 id="provider-reviews-title">Customer reviews</h2><p>{{ $reviewCount }} {{ Str::plural('verified review', $reviewCount) }} · {{ $reviewCount ? number_format($ratingAverage, 1).' / 5 average rating' : 'No reviews yet' }}</p><a class="button button-outline" href="{{ route('provider.reviews', $user->id) }}">View all reviews</a>@foreach($reviews as $review)<article><h3>{{ $review->rating }} / 5 stars</h3><p>{{ $review->comment }}</p><small>Completed task review by {{ $review->customer->name }}</small></article>@endforeach</section>
 @endsection
