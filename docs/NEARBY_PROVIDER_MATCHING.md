@@ -216,3 +216,40 @@ F12.2 final results:
   No QA data, migrations, resets or seeders ran against working minimates_db.
 - Browser/responsive: **BLOCKED** (not run). Native MariaDB integration was not
   run; the SQL expression was checked in the isolated test environment as above.
+
+## F12.3: customer-to-provider invitations
+
+On Find providers, a customer chooses one of their eligible open bidding posts.
+Only providers matching that request under F12.2's active account, category,
+service-area, deadline, date, moderation, assignment and prior-bid rules receive
+an Invite to bid action. Server-side ownership and eligibility checks run again
+under the post lock when the form is submitted. The invitation is a request to
+review and optionally submit a proposal, not a booking or availability claim.
+
+Each post/provider pair has one historical invitation record, protected by a
+database unique key. States are pending, accepted, declined and cancelled.
+Pending invitations can be cancelled by the owning customer or accepted/declined
+by the addressed provider while the request remains eligible. Closed or overdue
+pending/accepted invitations display as expired without rewriting their recorded
+state. Declined, cancelled and expired invitations cannot be reactivated or sent
+again for the same pair. Repeated submissions receive a clear validation error.
+There are no invitation emails or SMS: this branch uses the provider dashboard
+inbox and the existing on-page status messages.
+
+Accepting means only that a provider is interested in reviewing or bidding.
+It opens the existing proposal form, which retains its commission terms,
+deadline checks, unique bid constraint and validation. A customer must still
+accept a submitted bid through F4 before an assignment is created. Find tasks
+and nearby discovery continue to work independently of invitations.
+
+The provider inbox passes only request ID, category, public area (or a generic
+legacy-area label), budget, preferred date and invitation status to the view.
+Customer contact details, private address, description and raw coordinates are
+excluded. Responses are private/no-store with no-referrer. As in F12.2, customers
+must keep contact details out of the deliberately public area field.
+
+Deployment: apply the additive `2026_12_31_000000_create_provider_invitations_table.php`
+migration before serving F12.3. It uses restricted foreign keys and a unique
+post/provider pair. Rollback is blocked while history exists; preserve and review
+those records before a deliberate rollback. The migration was verified only by
+the isolated test database, not run against the working database.

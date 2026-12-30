@@ -24,7 +24,16 @@
                 <p>Match active provider profiles by service category and the area they list. Search by a neighborhood or area name; no browser location access is used.</p>
             </header>
             @include('components.form-errors')
+            @if(session('status'))<div class="notice" role="status">{{ session('status') }}</div>@endif
             <form class="provider-matching-filter" action="{{ route('customer.providers.index') }}" method="get" role="search">
+                <label for="invitation-post">Request to invite providers to
+                    <select id="invitation-post" name="post">
+                        <option value="">Choose an open bidding post</option>
+                        @foreach($eligiblePosts as $post)
+                            <option value="{{ $post->id }}" @selected($selectedPost?->id === $post->id)>#{{ $post->id }} — {{ $post->title }}</option>
+                        @endforeach
+                    </select>
+                </label>
                 <label for="provider-category">Service category
                     <select id="provider-category" name="category">
                         <option value="">All categories</option>
@@ -46,6 +55,8 @@
                     <a class="button button-quiet" href="{{ route('customer.providers.index') }}">Clear filters</a>
                 </div>
             </form>
+            @if($eligiblePosts->isEmpty())<p class="provider-matching-note">You need an eligible open bidding post before you can invite a provider. <a href="{{ route('bidding-posts.index') }}">Manage bidding posts</a>.</p>@endif
+            @if($selectedPost && !$selectedPost->canReceiveBids())<p class="provider-matching-note">This request is no longer open for invitations. Choose another open bidding post.</p>@endif
             <aside class="provider-matching-note" aria-label="Matching limits">
                 <strong>Area matches are approximate.</strong> Without coordinates, results do not show distance. With coordinates, distances use approximate provider service centers and are rounded straight-line estimates, not road distances or arrival times. Live availability is not recorded. Your entered area is only used to filter this page.
             </aside>
@@ -72,6 +83,23 @@
                             <p>{{ $provider->service_area }}</p>
                             <p>{{ collect($provider->categories)->map(fn ($key) => $categories[$key] ?? null)->filter()->join(' · ') }}</p>
                             <p>{{ $provider->years_experience }} years of experience</p>
+                            @if($selectedPost)
+                                @php($invitation = $existingInvitations->get($provider->user_id))
+                                @if($invitation)
+                                    <p>Invitation: {{ ucfirst($invitation->displayStatus()) }}</p>
+                                    @if($invitation->displayStatus() === 'pending')
+                                        <form method="post" action="{{ route('customer.invitations.cancel', $invitation->id) }}">@csrf @method('PATCH')<button class="button button-outline" type="submit">Cancel invitation</button></form>
+                                    @endif
+                                @elseif($inviteEligible->get($provider->user_id))
+                                    <form method="post" action="{{ route('customer.invitations.store') }}">@csrf
+                                        <input type="hidden" name="post_id" value="{{ $selectedPost->id }}">
+                                        <input type="hidden" name="provider_id" value="{{ $provider->user_id }}">
+                                        <button class="button button-primary" type="submit">Invite to bid</button>
+                                    </form>
+                                @else
+                                    <p>This provider does not match the selected request.</p>
+                                @endif
+                            @endif
                         </article>
                     @endforeach
                 </div>

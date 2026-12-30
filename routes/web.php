@@ -41,6 +41,7 @@ use App\Features\Provider\TaskDiscoveryController;
 use App\Features\ProviderBidding\ProviderBidController;
 use App\Features\ProviderCommission\CommissionController;
 use App\Features\ProviderEarnings\EarningsController;
+use App\Features\ProviderInvitations\InvitationController;
 use App\Features\ProviderMatching\ProviderMatchingController;
 use App\Features\ProviderPayouts\ProviderPayoutController;
 use App\Features\ProviderVerification\ProviderVerificationController;
@@ -152,6 +153,8 @@ Route::middleware(['auth', 'role:customer'])->group(function () {
     Route::post('/customer/bidding-posts', [BiddingPostController::class, 'store'])->name('bidding-posts.store');
     Route::get('/customer/bidding-posts/{post}', [BiddingPostController::class, 'show'])->whereNumber('post')->name('bidding-posts.show');
     Route::get('/customer/providers', ProviderMatchingController::class)->name('customer.providers.index');
+    Route::post('/customer/provider-invitations', [InvitationController::class, 'invite'])->middleware('throttle:10,1')->name('customer.invitations.store');
+    Route::patch('/customer/provider-invitations/{invitation}/cancel', [InvitationController::class, 'cancel'])->whereNumber('invitation')->name('customer.invitations.cancel');
     Route::get('/customer/bookings/create', [BookingController::class, 'create'])->name('bookings.create');
     Route::get('/customer/bookings', [BookingController::class, 'index'])->name('bookings.index');
     Route::post('/customer/bookings', [BookingController::class, 'store'])->name('bookings.store');
@@ -165,6 +168,9 @@ Route::middleware(['auth', 'role:provider'])->group(function () {
     Route::get('/provider/profile', [ProviderProfileController::class, 'edit'])->name('provider.profile.edit');
     Route::put('/provider/profile', [ProviderProfileController::class, 'update'])->name('provider.profile.update');
     Route::get('/provider/nearby-requests', NearbyRequestController::class)->name('provider.nearby.index');
+    Route::get('/provider/invitations', [InvitationController::class, 'index'])->name('provider.invitations.index');
+    Route::patch('/provider/invitations/{invitation}/accept', [InvitationController::class, 'accept'])->whereNumber('invitation')->name('provider.invitations.accept');
+    Route::patch('/provider/invitations/{invitation}/decline', [InvitationController::class, 'decline'])->whereNumber('invitation')->name('provider.invitations.decline');
     Route::get('/provider/tasks', [TaskDiscoveryController::class, 'index'])->name('provider.tasks.index');
     Route::get('/provider/tasks/{post}', [TaskDiscoveryController::class, 'show'])->whereNumber('post')->name('provider.tasks.show');
     Route::get('/provider/bids', BidHistoryController::class)->name('provider.bids.index');
