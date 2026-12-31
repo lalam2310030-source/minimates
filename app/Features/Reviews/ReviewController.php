@@ -12,7 +12,7 @@ class ReviewController
     public function create(int $assignment): View
     {
         $task = TaskAssignment::with(['post', 'provider'])->whereHas('post', fn ($q) => $q->where('customer_id', auth()->id()))->findOrFail($assignment);
-        abort_unless($task->status === 'completed', 403);
+        abort_unless($task->status === 'completed' && $task->completed_at !== null, 403);
 
         return view('features.reviews.create', compact('task') + ['feature' => 'provider', 'activePage' => 'bidding-posts', 'pageLabel' => 'Reviews']);
     }
@@ -20,7 +20,7 @@ class ReviewController
     public function store(StoreReviewRequest $request, int $assignment): RedirectResponse
     {
         $task = TaskAssignment::with('post')->whereHas('post', fn ($q) => $q->where('customer_id', $request->user()->id))->findOrFail($assignment);
-        abort_unless($task->status === 'completed', 403);
+        abort_unless($task->status === 'completed' && $task->completed_at !== null, 403);
         if (Review::where('assignment_id', $task->id)->exists()) {
             return back()->withErrors(['review' => 'This completed task has already been reviewed.']);
         }

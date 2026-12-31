@@ -9,10 +9,16 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /** Shared data model: Booking. Relationships scope feature queries to their owner. */
 class Booking extends Model
 {
+    public function disputes(): HasMany
+    {
+        return $this->hasMany(Dispute::class);
+    }
+
     protected $guarded = ['id'];
 
     protected $hidden = ['request_key'];

@@ -90,7 +90,27 @@ class ProviderDashboardTest extends TestCase
         $this->task(['bidding_deadline' => now()]);
         $this->actingAs($provider)->get('/provider/dashboard')->assertOk()->assertViewHas('stats', [
             'Available tasks' => 1, 'Total bids' => 2, 'Submitted bids' => 1, 'Withdrawn bids' => 1, 'Accepted selections' => 0,
+            'Total Assignments' => 0, 'Awaiting Acknowledgement' => 0, 'Acknowledged Assignments' => 0,
+            'In Progress' => 0, 'Awaiting Customer Confirmation' => 0, 'Completed Tasks' => 0,
         ])->assertSee('Create profile')->assertDontSee('Private competitor bid');
+        $this->get('/provider/dashboard')->assertSee('assets/css/features/dashboard-theme/dashboard-theme.css', false)
+            ->assertSee('data-dashboard-menu', false)->assertSee('data-dashboard-backdrop', false);
+    }
+
+    public function test_provider_workspace_pages_share_the_theme_and_responsive_shell(): void
+    {
+        $this->actingAs($this->provider());
+        foreach ([
+            '/provider/dashboard', '/provider/tasks', '/provider/bids', '/provider/assignments',
+            '/provider/profile', '/provider/verification', '/provider/nearby-requests',
+            '/provider/commissions', '/provider/earnings', '/provider/payouts',
+        ] as $url) {
+            $this->get($url)->assertOk()
+                ->assertSee('assets/css/features/dashboard-theme/dashboard-theme.css', false)
+                ->assertSee('dashboard-workspace', false)
+                ->assertSee('data-dashboard-menu', false)
+                ->assertSee('data-dashboard-backdrop', false);
+        }
     }
 
     public function test_discovery_excludes_unavailable_posts_and_does_not_expose_contact_information(): void

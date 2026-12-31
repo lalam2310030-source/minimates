@@ -1,5 +1,6 @@
 {{-- Feature: Customer dashboard.
 How it works: Displays owned booking totals/history, status filtering and catalog suggestions. --}}
+@section('dashboard-theme', 'dashboard-workspace')
 <!DOCTYPE html>
 <html lang="en">
 
@@ -8,13 +9,14 @@ How it works: Displays owned booking totals/history, status filtering and catalo
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Your MiniMates customer dashboard.">
     <title>Dashboard | MiniMates</title>
-    @include('components.assets', ['feature' => 'dashboard'])
+    @include('components.assets', ['feature' => 'dashboard', 'workspaceTheme' => true])
 </head>
 
-<body class="customer-page">
+<body class="customer-page dashboard-workspace">
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="customer-shell">
         @include('components.sidebar')
+        <button class="dashboard-nav-backdrop" type="button" aria-label="Close navigation" data-dashboard-backdrop></button>
         <main class="customer-main" id="main">
             @include('components.header')
 
@@ -299,7 +301,14 @@ How it works: Displays owned booking totals/history, status filtering and catalo
                 </section>
 
 
-                <footer class="customer-footer">
+<section class="dashboard-section" aria-labelledby="customer-assignments-title"><div class="dashboard-section-heading"><h2 id="customer-assignments-title">Task assignments</h2></div>
+    @forelse($recentAssignments as $assignment)<article class="dashboard-assignment"><h3>{{ $assignment->post->title }}</h3><p>{{ $assignment->provider->name }} &middot; BDT {{ number_format($assignment->acceptedBid->amount, 2) }}</p><p>{{ $assignment->state_label }}</p>@include('features.provider-commission.assignment-status')<a class="button button-outline" href="{{ route('customer.assignments.show', $assignment->id) }}">View Assignment Details</a><a class="button button-outline" href="{{ route('customer.task-progress.show', $assignment->id) }}">Task Progress</a></article>
+    @empty<p>No task assignments yet. Your selected providers will appear here.</p>@endforelse
+</section>
+
+                @include('features.disputes.recent')
+<section class="dashboard-section"><h2>Simulated payment history</h2><p><a href="{{ route('payments.index') }}">Review payments and refund status</a>. Simulation Only: no real funds move.</p></section>
+<footer class="customer-footer">
 <span>&copy; <?= date('Y') ?> MiniMates</span>
 <span>Everyday Services, Made Easier.</span>
 </footer>

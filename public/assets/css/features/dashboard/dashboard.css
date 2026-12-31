@@ -206,6 +206,14 @@
   font-size:11px;
   min-width:140px
 }
+.dashboard-assignment {
+  padding:24px;
+  margin-block:16px;
+  border:1px solid var(--line);
+  border-radius:var(--radius-card);
+  overflow-wrap:anywhere;
+}
+.dashboard-assignment .button { white-space:normal; }
 .booking-filter-result, .booking-status-guide>p {
   font-size:12px;
   margin-top:18px

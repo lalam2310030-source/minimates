@@ -49,6 +49,8 @@ class TaskDiscoveryController
         $post = BiddingPost::whereKey($task)->where(function ($query) use ($request) {
             $query->where(fn ($available) => $available->available())
                 ->orWhereHas('bids', fn ($bids) => $bids->where('provider_id', $request->user()->id));
+        })->where(function ($q) use ($request) {
+            $q->where('moderation_status', 'visible')->orWhereHas('selection', fn ($selection) => $selection->where('provider_id', $request->user()->id));
         })->with('customer:id,name')->firstOrFail();
 
         return view('features.provider.task', [

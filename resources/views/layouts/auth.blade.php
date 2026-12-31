@@ -9,6 +9,8 @@
     <link rel="stylesheet" href="{{ mmAsset('assets/css/shared/auth.css') }}">
     <script src="{{ mmAsset('assets/js/shared/auth.js') }}" defer></script>
     @include('components.assets', ['feature' => $feature])
+    <link rel="stylesheet" href="{{ mmAsset('assets/css/landing/tokens.css') }}">
+    <link rel="stylesheet" href="{{ mmAsset('assets/css/landing/auth-theme.css') }}">
 </head>
 <body class="mm-auth-page">
     <header class="mm-auth-header">

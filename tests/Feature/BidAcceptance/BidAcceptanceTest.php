@@ -5,6 +5,7 @@ namespace Tests\Feature\BidAcceptance;
 use App\Features\BidAcceptance\BidAcceptanceService;
 use App\Models\Bid;
 use App\Models\BiddingPost;
+use App\Models\PlatformCommissionSetting;
 use App\Models\TaskAssignment;
 use App\Models\User;
 use Illuminate\Database\QueryException;
@@ -144,7 +145,7 @@ class BidAcceptanceTest extends TestCase
         $this->get(route('provider.bids.show', $bid->id))->assertOk()->assertSee('Your bid was accepted')->assertDontSee('Withdraw Bid');
         $this->patch(route('provider.bids.withdraw', $bid->id))->assertSessionHasErrors('bid');
         $this->actingAs($other->provider)->get(route('provider.bids.index'))->assertOk()->assertSee('Not Selected');
-        $this->actingAs(User::factory()->create(['account_type' => 'provider']))->post(route('provider.bids.store', $task->id), ['amount' => 800, 'message' => 'I can do this task with my own tools and experience.'])->assertSessionHasErrors('task');
+        $this->actingAs(User::factory()->create(['account_type' => 'provider']))->post(route('provider.bids.store', $task->id), ['commission_policy_id' => PlatformCommissionSetting::latest('id')->value('id'), 'amount' => 800, 'message' => 'I can do this task with my own tools and experience.'])->assertSessionHasErrors('task');
         $this->assertDatabaseCount('bids', 2);
         $this->assertSame('submitted', $bid->fresh()->status);
     }

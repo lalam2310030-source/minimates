@@ -21,7 +21,9 @@ class ProfileTest extends TestCase
     public function test_customer_can_update_contact_information_and_password(): void
     {
         $user = User::factory()->create();
-        $this->actingAs($user)->get('/customer/profile')->assertOk();
+        $this->actingAs($user)->get('/customer/profile')->assertOk()
+            ->assertSee('assets/css/features/dashboard-theme/dashboard-theme.css', false)
+            ->assertSee('dashboard-workspace', false)->assertSee('data-dashboard-backdrop', false);
         $data = ['name' => 'Updated Customer', 'email' => 'updated@example.com', 'phone' => '01812345678'];
         $this->post('/customer/profile', $data)->assertSessionHasErrors('current_password');
         $this->assertNotSame($data['email'], $user->fresh()->email);

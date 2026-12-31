@@ -1,0 +1,7 @@
+@if($assignment->status === 'completed' && $assignment->completed_at)
+@php($obligation=$assignment->payment)
+<section class="provider-panel"><h2>Payment</h2><p>{{ $assignment->post->title }} &middot; {{ $assignment->provider->name }} &middot; {{ \App\Features\Payments\Money::format($assignment->acceptedBid->amount) }} &middot; Customer-confirmed completed</p>
+@if($obligation && !in_array($obligation->status,['pending','failed'],true))<p>{{ $obligation->status==='pending_cash_confirmation'?'Awaiting Cash Confirmation':ucfirst(str_replace('_',' ',$obligation->status)) }}</p>@if($obligation->refunds()->whereIn('status',['submitted','under_review','approved'])->exists())<p>Refund request awaiting a separate decision or execution.</p>@endif<a class="button button-primary" href="{{ route('payments.show',$obligation->id) }}">{{ $obligation->status==='pending_cash_confirmation'?'Payment Details / Cash Confirmation':'View Receipt' }}</a>
+@else<p>Simulation Only. Choose Cash, Digital Payment, Card or MiniPay.</p><form method="post" action="{{ route('payments.initiate') }}">@csrf<input type="hidden" name="assignment_id" value="{{ $assignment->id }}"><label><input type="checkbox" name="confirmed" value="1" required> I understand this is an educational simulation.</label><button class="button button-primary" type="submit">Pay Now</button></form>@endif</section>
+@include('features.provider-commission.assignment-status')
+@endif

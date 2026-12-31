@@ -23,5 +23,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Verify committed frontend build
+        run: git diff --exit-code -- public/assets/js/features/home/home.js public/assets/fonts
       - name: Validate feature JavaScript syntax
         run: find public/assets/js -name '*.js' -print0 | xargs -0 -n 1 node --check

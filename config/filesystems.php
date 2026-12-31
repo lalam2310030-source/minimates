@@ -33,6 +33,17 @@ return [
     */
 
     'disks' => [
+        'dispute-evidence' => [
+            'driver' => 'local', 'root' => storage_path('app/private/dispute-evidence'),
+            'visibility' => 'private', 'serve' => false, 'throw' => true,
+        ],
+        'verification' => [
+            'driver' => 'local',
+            'root' => storage_path('app/private/provider-verification'),
+            'visibility' => 'private',
+            'serve' => false,
+            'throw' => true,
+        ],
 
         'local' => [
             'driver' => 'local',

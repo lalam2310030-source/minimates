@@ -1,6 +1,8 @@
 <?php
 
 use App\Features\Auth\AccountDestination;
+use App\Http\Middleware\EnsureActiveAccount;
+use App\Http\Middleware\EnsureAdmin;
 use App\Http\Middleware\RoleMiddleware;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -14,12 +16,13 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->alias(['role' => RoleMiddleware::class]);
+        $middleware->web(append: [EnsureActiveAccount::class]);
+        $middleware->alias(['role' => RoleMiddleware::class, 'admin' => EnsureAdmin::class]);
         $middleware->redirectUsersTo(fn (Request $request) => AccountDestination::url($request->user()));
         $middleware->redirectGuestsTo(function (Request $request) {
             $request->session()->flash('status', 'Please log in to continue.');
 
-            return route('login');
+            return route($request->is('admin', 'admin/*') ? 'admin.login' : 'login');
         });
     })
     ->withExceptions(function (Exceptions $exceptions): void {

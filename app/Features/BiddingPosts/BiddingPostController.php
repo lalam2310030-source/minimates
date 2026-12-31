@@ -19,12 +19,14 @@ class BiddingPostController
         // Listing step 1: validate navigation input before finding an owned editable post.
         $request->validate(['edit' => ['nullable', 'integer', 'min:1'], 'page' => ['nullable', 'integer', 'min:1']]);
         $editId = $request->integer('edit') ?: null;
-        $fields = array_fill_keys(['title', 'category', 'description', 'location', 'budget_min', 'budget_max', 'preferred_date', 'bidding_deadline'], '');
+        $fields = array_fill_keys(['title', 'category', 'description', 'location', 'public_service_area', 'service_latitude', 'service_longitude', 'budget_min', 'budget_max', 'preferred_date', 'service_start_time', 'service_end_time', 'bidding_deadline'], '');
         if ($editId) {
             $post = $request->user()->biddingPosts()->findOrFail($editId);
             abort_unless($post->canEdit(), 404);
             $fields = array_merge($fields, $post->only(array_keys($fields)));
             $fields['preferred_date'] = $post->preferred_date->format('Y-m-d');
+            $fields['service_start_time'] = $post->service_start_time ? substr($post->service_start_time, 0, 5) : '';
+            $fields['service_end_time'] = $post->service_end_time ? substr($post->service_end_time, 0, 5) : '';
             $fields['bidding_deadline'] = $post->bidding_deadline->format('Y-m-d\TH:i');
         }
         // Listing step 2: restore submitted values after validation fails.
@@ -33,7 +35,7 @@ class BiddingPostController
             $editId = $request->old('post_id') ? (int) $request->old('post_id') : null;
         }
         // Listing step 3: paginate only this customer's posts with their recorded offer counts.
-        $paginator = $request->user()->biddingPosts()->with('selection.provider')->withCount('bids')->latest('created_at')->latest('id')->paginate(10);
+        $paginator = $request->user()->biddingPosts()->with('selection.provider', 'selection.commissionObligation')->withCount('bids')->latest('created_at')->latest('id')->paginate(10);
         $posts = $paginator->getCollection()->map(fn ($p) => array_merge($p->getAttributes(), ['bid_count' => $p->bids_count, 'selection' => $p->selection]))->all();
 
         return view('features.bidding-posts.index', compact('fields', 'editId', 'posts') + [
@@ -61,7 +63,7 @@ class BiddingPostController
     public function show(Request $request, int $post): View
     {
         $request->validate(['page' => ['nullable', 'integer', 'min:1', 'max:100000']]);
-        $task = $request->user()->biddingPosts()->with('selection.provider')->withCount([
+        $task = $request->user()->biddingPosts()->with('selection.provider', 'selection.acceptedBid')->withCount([
             'bids as submitted_bids_count' => fn ($query) => $query->where('status', 'submitted'),
         ])->findOrFail($post);
         $bids = $task->bids()->with('provider:id,name', 'post.selection')->latest('created_at')->latest('id')

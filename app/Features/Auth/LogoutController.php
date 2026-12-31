@@ -13,10 +13,11 @@ class LogoutController
     public function __invoke(Request $request): RedirectResponse
     {
         // Logout: remove authentication, invalidate session data, and rotate the CSRF token.
+        $isAdmin = $request->user()?->isAdmin();
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('login');
+        return redirect()->route($isAdmin ? 'admin.login' : 'login');
     }
 }

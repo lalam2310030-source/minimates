@@ -1,5 +1,6 @@
 {{-- Feature: Service catalog / Browse.
 How it works: Renders the selected filters and matching service cards supplied by CatalogController. --}}
+@php($workspaceTheme = auth()->check() && auth()->user()->account_type === 'customer')
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,12 +8,13 @@ How it works: Renders the selected filters and matching service cards supplied b
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Explore the MiniMates sample home service catalog.">
 <title>Explore Services | MiniMates</title>
-@include('components.assets', ['feature' => 'catalog'])
+@include('components.assets', ['feature' => 'catalog', 'workspaceTheme' => $workspaceTheme])
 </head>
-<body class="customer-page">
+<body class="customer-page {{ $workspaceTheme ? 'dashboard-workspace' : '' }}">
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="customer-shell">
 @include('components.sidebar')
+@if($workspaceTheme)<button class="dashboard-nav-backdrop" type="button" aria-label="Close navigation" data-dashboard-backdrop></button>@endif
 <main class="customer-main" id="main">
 @include('components.header')
 <div class="customer-content">
@@ -75,6 +77,11 @@ How it works: Renders the selected filters and matching service cards supplied b
     </div>
 </form>
 </section>
+@auth
+<?php if (auth()->user()->isCustomer()): ?>
+<p class="provider-discovery-link"><a class="button button-outline" href="{{ route('customer.providers.index') }}">Find provider profiles by area</a></p>
+<?php endif; ?>
+@endauth
     <nav class="category-pills" aria-label="Service categories">
 <a class="category-pill <?= $category === '' ? 'is-selected' : '' ?>" href="<?= mmEscape($categoryUrl('')) ?>" <?= $category === '' ? 'aria-current="true"' : '' ?>>All services</a>
 <?php foreach ($categories as $key => $label): ?>

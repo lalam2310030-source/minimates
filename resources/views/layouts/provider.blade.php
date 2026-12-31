@@ -1,3 +1,4 @@
+@section('dashboard-theme', 'dashboard-workspace')
 <!DOCTYPE html>
 @php($providerUnreadNotificationCount = auth()->user()->unreadNotifications()->count())
 @php($providerUnreadMessageCount = auth()->user()->unreadNotifications()->where('data->event', 'message_received')->count())
@@ -7,9 +8,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Find customer tasks and manage your MiniMates professional profile.">
     <title>@yield('title') | MiniMates</title>
-    @include('components.assets', ['feature' => $feature ?? 'provider'])
+    @include('components.assets', ['feature' => $feature ?? 'provider', 'workspaceTheme' => true])
 </head>
-<body class="customer-page provider-page">
+<body class="customer-page provider-page @yield('dashboard-theme')">
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="customer-shell">
     <aside class="customer-sidebar" aria-label="Provider workspace">
@@ -17,7 +18,7 @@
         <button class="menu-toggle workspace-menu-toggle" type="button" aria-expanded="false" aria-controls="workspace-menu" data-menu-toggle>Menu</button>
         <span class="sidebar-label">PROVIDER WORKSPACE</span>
         <nav class="sidebar-nav" id="workspace-menu" aria-label="Provider navigation">
-            @foreach(['dashboard' => ['provider.dashboard', 'Overview'], 'tasks' => ['provider.tasks.index', 'Find tasks'], 'bids' => ['provider.bids.index', 'My bids'], 'messages' => ['messages.index', 'Messages'], 'notifications' => ['notifications.index', 'Notifications'], 'profile' => ['provider.profile.edit', 'Professional profile']] as $key => [$routeName, $label])
+            @foreach(['dashboard' => ['provider.dashboard', 'Overview'], 'tasks' => ['provider.tasks.index', 'Find tasks'], 'nearby' => ['provider.nearby.index', 'Nearby requests'], 'invitations' => ['provider.invitations.index', 'Invitations'], 'bids' => ['provider.bids.index', 'My bids'], 'assignments' => ['provider.assignments.index', 'My Assignments'], 'messages' => ['messages.index', 'Messages'], 'notifications' => ['notifications.index', 'Notifications'], 'profile' => ['provider.profile.edit', 'Professional profile'], 'availability' => ['provider.availability.edit', 'Working schedule'], 'verification' => ['provider.verification.index', 'Verification'], 'reports' => ['reports.index', 'My reports'], 'disputes' => ['disputes.index', 'My Disputes'], 'commissions' => ['provider.commissions.index', 'Pay Commission / History'], 'earnings' => ['provider.earnings.index', 'Earnings / Cash'], 'payouts' => ['provider.payouts.index', 'Simulated payouts']] as $key => [$routeName, $label])
                 <a class="sidebar-link {{ $activePage === $key ? 'is-active' : '' }}" href="{{ route($routeName) }}" @if($activePage === $key) aria-current="page" @endif>{{ $label }}@if($key === 'messages' && $providerUnreadMessageCount > 0) <span class="notifications-header-badge">{{ $providerUnreadMessageCount }}</span>@elseif($key === 'notifications' && $providerUnreadNotificationCount > 0) <span class="notifications-header-badge">{{ $providerUnreadNotificationCount }}</span>@endif</a>
             @endforeach
             <a class="sidebar-link" href="{{ route('home') }}">Back to home</a>
@@ -25,6 +26,7 @@
         </nav>
         <div class="sidebar-help"><strong>Make your skills<br>your next opportunity.</strong><p>Keep your profile current and discover work in your area.</p><a class="button button-outline button-small" href="{{ route('provider.profile.edit') }}">Edit profile</a></div>
     </aside>
+    <button class="dashboard-nav-backdrop" type="button" aria-label="Close navigation" data-dashboard-backdrop></button>
     <main class="customer-main" id="main">
         @include('components.header')
         <div class="customer-content provider-content">

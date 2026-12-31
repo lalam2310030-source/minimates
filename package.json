@@ -1,0 +1,15 @@
+{
+  "name": "minimates-frontend",
+  "private": true,
+  "scripts": {
+    "build": "node tools/build-frontend.mjs",
+    "test:browser": "node tests/Browser/landing.cjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.2.8",
+    "gsap": "^3.14.2"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

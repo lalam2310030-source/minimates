@@ -1,0 +1,1 @@
+<div class="finance-notice" role="note"><strong>Simulation Only</strong><p>Academic payment, refund and payout records. No real funds are collected, refunded or transferred. Do not provide card, wallet, PIN, OTP or banking credentials.</p></div>

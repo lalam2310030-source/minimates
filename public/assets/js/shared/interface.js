@@ -57,18 +57,27 @@ window.addEventListener("pageshow", () => {
 });
 
 // Step 3: keep navigation keyboard-accessible and allow Escape to dismiss the mobile menu.
-const menuToggle = document.querySelector('[data-menu-toggle]');
+const menuToggle = document.querySelector('[data-dashboard-menu]') || document.querySelector('[data-menu-toggle]');
 if (menuToggle) {
   const menu = document.getElementById(menuToggle.getAttribute('aria-controls'));
+  const backdrop = document.querySelector('[data-dashboard-backdrop]');
   const closeMenu = () => {
     menu.classList.remove('is-open');
     menuToggle.setAttribute('aria-expanded', 'false');
     menuToggle.textContent = 'Menu';
+    document.body.classList.remove('dashboard-nav-open');
+    backdrop?.classList.remove('is-visible');
   };
   menuToggle.addEventListener('click', () => {
     const open = menu.classList.toggle('is-open');
     menuToggle.setAttribute('aria-expanded', String(open));
     menuToggle.textContent = open ? 'Close' : 'Menu';
+    document.body.classList.toggle('dashboard-nav-open', open);
+    backdrop?.classList.toggle('is-visible', open);
+  });
+  backdrop?.addEventListener('click', () => {
+    closeMenu();
+    menuToggle.focus();
   });
   menu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
   document.addEventListener('keydown', event => {

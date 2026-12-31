@@ -7,6 +7,11 @@
 
 namespace App\Providers;
 
+use App\Models\User;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -24,6 +29,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        Gate::define('manage-platform', fn (User $user) => $user->isAdmin());
+        foreach (['financial-initiate' => 20, 'financial-checkout' => 20, 'financial-refund' => 5, 'financial-cash' => 20, 'provider-commission' => 20] as $name => $maximum) {
+            RateLimiter::for($name, fn (Request $request) => Limit::perHour($maximum)->by($name.':'.$request->user()->id));
+        }
     }
 }

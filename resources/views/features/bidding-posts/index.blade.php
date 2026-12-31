@@ -1,17 +1,19 @@
 {{-- Feature: Bidding posts / Forms and history.
 How it works: Renders create/edit fields, owned post history and eligible close/cancel/reopen controls. --}}
+@section('dashboard-theme', 'dashboard-workspace')
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    @include('components.assets', ['feature' => 'bidding-posts'])
+    @include('components.assets', ['feature' => 'bidding-posts', 'workspaceTheme' => true])
     <title>My bidding posts | MiniMates</title>
 </head>
-<body class="customer-page">
+<body class="customer-page dashboard-workspace">
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="customer-shell">
     @include('components.sidebar')
+    <button class="dashboard-nav-backdrop" type="button" aria-label="Close navigation" data-dashboard-backdrop></button>
     <main class="customer-main" id="main">
         @include('components.header')
         <div class="customer-content">
@@ -45,6 +47,13 @@ How it works: Renders create/edit fields, owned post history and eligible close/
 </label>
                     <label>Service location<input name="location" required minlength="3" maxlength="255" value="<?= mmEscape($fields['location']) ?>" placeholder="Area and city">
 </label>
+                    <fieldset class="bidding-wide"><legend>Nearby discovery location (optional)</legend>
+                        <p>Enter a broad public area and, deliberately, your chosen service coordinates to help providers find this request. Providers see the public area and rounded distance, not these coordinates. Leave coordinates blank if you prefer area matching. Keep personal details and exact addresses out of public titles and descriptions.</p>
+                        <label>Public service area<input name="public_service_area" minlength="3" maxlength="255" value="{{ is_scalar($fields['public_service_area']) ? $fields['public_service_area'] : '' }}" placeholder="e.g. Dhanmondi, Dhaka"></label>
+                        <label>Service latitude<input type="number" name="service_latitude" min="-90" max="90" step="any" value="{{ is_scalar($fields['service_latitude']) ? $fields['service_latitude'] : '' }}"></label>
+                        <label>Service longitude<input type="number" name="service_longitude" min="-180" max="180" step="any" value="{{ is_scalar($fields['service_longitude']) ? $fields['service_longitude'] : '' }}"></label>
+                        <p>Clear both coordinates to remove them while this post is editable. No browser location permission is required.</p>
+                    </fieldset>
                     <label class="bidding-wide">Describe the work<textarea name="description" required minlength="20" maxlength="10000" rows="5"><?= mmEscape($fields['description']) ?>
 </textarea>
 </label>
@@ -54,6 +63,13 @@ How it works: Renders create/edit fields, owned post history and eligible close/
 </label>
                     <label>Preferred service date<input type="date" name="preferred_date" min="<?= $today ?>" max="9999-12-31" required value="<?= mmEscape($fields['preferred_date']) ?>">
 </label>
+                    <fieldset class="bidding-wide"><legend>Preferred service time (optional, Bangladesh time)</legend>
+                        <p>Enter both times for a same-day window, or leave both blank. Providers' declared schedules can then be compared with this window.</p>
+                        <div class="bidding-time-fields">
+                            <label for="service-start-time">Start time<input id="service-start-time" type="time" name="service_start_time" value="{{ is_scalar($fields['service_start_time']) ? $fields['service_start_time'] : '' }}"></label>
+                            <label for="service-end-time">End time<input id="service-end-time" type="time" name="service_end_time" value="{{ is_scalar($fields['service_end_time']) ? $fields['service_end_time'] : '' }}"></label>
+                        </div>
+                    </fieldset>
                     <label>Bidding deadline<input type="datetime-local" name="bidding_deadline" min="<?= now()->modify('+1 minute')->format('Y-m-d\TH:i') ?>" max="9999-12-31T23:59" required value="<?= mmEscape($fields['bidding_deadline']) ?>">
 </label>
                     <div class="bidding-actions bidding-wide">
@@ -111,6 +127,9 @@ How it works: Renders create/edit fields, owned post history and eligible close/
 <dd><?= mmEscape($post['preferred_date']) ?>
 </dd>
 </div>
+                            <?php if ($post['service_start_time'] && $post['service_end_time']): ?>
+                            <div><dt>Service time (Bangladesh)</dt><dd><?= mmEscape(substr($post['service_start_time'], 0, 5)) ?>–<?= mmEscape(substr($post['service_end_time'], 0, 5)) ?></dd></div>
+                            <?php endif; ?>
                             <div>
 <dt>Deadline (Bangladesh)</dt>
 <dd><?= mmEscape($post['bidding_deadline']) ?>
@@ -123,7 +142,7 @@ How it works: Renders create/edit fields, owned post history and eligible close/
 </div>
                         </dl>
                         <a class="button button-outline button-small" href="{{ route('bidding-posts.show', $post['id']) }}">View received proposals</a>
-                        @if($post['selection'])<p>Selected provider: {{ $post['selection']->provider->name }} <a href="{{ route('customer.bids.selection', $post['id']) }}">View accepted selection</a></p>@endif
+                        @if($post['selection'])@include('features.provider-commission.assignment-status',['assignment'=>$post['selection']])<p>Selected provider: {{ $post['selection']->provider->name }} <a href="{{ route('customer.bids.selection', $post['id']) }}">View accepted selection</a></p>@endif
                         <?php if ($post['status'] === 'open' && !$post['selection']): ?>
                             <div class="bidding-actions">
                                 <?php if (!$expired && (int) $post['bid_count'] === 0): ?>

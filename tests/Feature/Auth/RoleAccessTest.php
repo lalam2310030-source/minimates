@@ -22,7 +22,7 @@ class RoleAccessTest extends TestCase
     #[DataProvider('protectedRoutes')]
     public function test_guests_cannot_access_private_routes(string $route, string $role): void
     {
-        $this->get(route($route))->assertRedirect(route('login'));
+        $this->get(route($route))->assertRedirect(route($role === 'admin' ? 'admin.login' : 'login'));
     }
 
     #[DataProvider('protectedRoutes')]

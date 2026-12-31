@@ -1,0 +1,55 @@
+.customer-page {
+  --paper:#f5f1e8;
+  --ink:#151515;
+  --accent:#ff1535;
+  --surface:#eae5dd;
+  --muted:#62605c;
+  --line:#15151530;
+  --font-heading:Manrope,Arial,sans-serif;
+  --timber:#151515;
+}
+.customer-page h1,
+.customer-page h2,
+.customer-page h3 {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  letter-spacing: -.05em;
+}
+.customer-page .button {
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+  border-radius: 30px;
+}
+.customer-page .button-primary {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.customer-page .button-primary:hover {
+  background: #363330;
+  border-color: #363330;
+}
+.customer-page .service-card {
+  border-radius: 0;
+}
+.customer-page .brand-mark {
+  background: var(--accent);
+  color: var(--ink);
+}
+.customer-page .brand {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  letter-spacing: -.05em;
+}
+.customer-page .brand-accent {
+  color: var(--accent);
+}
+.customer-page .customer-sidebar {
+  background: var(--paper);
+}
+.customer-page .customer-topbar {
+  background: var(--paper);
+}
+.customer-page .service-price {
+  color: var(--ink);
+}

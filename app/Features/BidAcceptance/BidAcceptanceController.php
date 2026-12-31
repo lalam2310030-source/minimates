@@ -6,7 +6,6 @@ use App\Models\BiddingPost;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 
 class BidAcceptanceController
 {
@@ -30,7 +29,7 @@ class BidAcceptanceController
             $query->orderBy('amount', $sort === 'lowest' ? 'asc' : 'desc');
         }
         $bids = $query->latest('created_at')->latest('id')->paginate(10)->withQueryString();
-        $eligibleCount = $task->bids()->where('status', 'submitted')->whereHas('provider', fn ($q) => $q->where('account_type', 'provider'))->count();
+        $eligibleCount = $task->bids()->where('status', 'submitted')->whereHas('provider', fn ($q) => $q->where('account_type', 'provider')->where('account_status', 'active'))->count();
 
         return view('features.bid-acceptance.index', compact('task', 'bids', 'sort', 'eligibleCount') + $this->page());
     }
@@ -39,7 +38,7 @@ class BidAcceptanceController
     {
         $task = $this->task($request, $post);
         $proposal = $task->bids()->with('provider.providerProfile')->findOrFail($bid);
-        abort_unless($task->canSelectBid() && $proposal->status === 'submitted' && $proposal->provider?->account_type === 'provider', 409, 'This proposal is no longer available for selection.');
+        abort_unless($task->canSelectBid() && $proposal->status === 'submitted' && $proposal->provider?->account_type === 'provider' && $proposal->provider->isActive(), 409, 'This proposal is no longer available for selection.');
 
         return view('features.bid-acceptance.confirm', ['task' => $task, 'bid' => $proposal] + $this->page());
     }
@@ -59,19 +58,5 @@ class BidAcceptanceController
         $task->load('selection.review');
 
         return view('features.bid-acceptance.show', compact('task') + $this->page());
-    }
-
-    public function complete(Request $request, int $post): RedirectResponse
-    {
-        DB::transaction(function () use ($request, $post): void {
-            $task = $request->user()->biddingPosts()->lockForUpdate()->findOrFail($post);
-            $assignment = $task->selection()->lockForUpdate()->firstOrFail();
-            if ($assignment->status !== 'selected') {
-                abort(409, 'This assignment cannot be marked complete.');
-            }
-            $assignment->update(['status' => 'completed']);
-        });
-
-        return redirect()->route('customer.bids.selection', $post)->with('status', 'Task marked complete. You can now leave a review.');
     }
 }

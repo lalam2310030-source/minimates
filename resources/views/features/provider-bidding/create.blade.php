@@ -12,9 +12,10 @@
         <span class="provider-tag">{{ $categories[$task->category] ?? $task->category }}</span><h2>{{ $task->title }}</h2>
         <p class="provider-description">{{ $task->description }}</p>
         <dl class="proposal-facts">
-            <div><dt>Location</dt><dd>{{ $task->location }}</dd></div>
+            <div><dt>Location</dt><dd>{{ $task->public_service_area ?? $task->location }}</dd></div>
             <div><dt>Customer budget</dt><dd>BDT {{ number_format($task->budget_min, 2) }} &ndash; {{ number_format($task->budget_max, 2) }}</dd></div>
             <div><dt>Preferred service date</dt><dd>{{ $task->preferred_date->format('d M Y') }}</dd></div>
+            @if($task->service_start_time && $task->service_end_time)<div><dt>Service time (Bangladesh)</dt><dd>{{ substr($task->service_start_time, 0, 5) }}–{{ substr($task->service_end_time, 0, 5) }}</dd></div>@endif
             <div><dt>Bidding closes</dt><dd>{{ $task->bidding_deadline->format('d M Y, g:i a') }}<small>Bangladesh time (UTC+6)</small></dd></div>
         </dl>
     </article>
@@ -22,6 +23,9 @@
         <span class="eyebrow">YOUR OFFER</span><h2 id="proposal-form-title">Put your expertise forward.</h2>
         <form method="post" action="{{ route('provider.bids.store', $task->id) }}" id="proposal-form" data-budget-min="{{ $task->budget_min }}" data-budget-max="{{ $task->budget_max }}">
             @csrf
+            @php($commissionPolicy=\App\Models\PlatformCommissionSetting::latest('id')->firstOrFail())
+            <input type="hidden" name="commission_policy_id" value="{{ $commissionPolicy->id }}">
+            <p class="proposal-help">Provider-side commission: {{ \App\Features\Payments\Money::decimal($commissionPolicy->rate_bps) }}% (policy #{{ $commissionPolicy->id }}). Your net is the bid less this commission, rounded half up to paisa. Cash creates outstanding commission; electronic simulations create net payout obligations. Submitting preserves these terms for this proposal.</p>
             <label for="proposal-amount">Your bid amount (BDT)</label>
             <input id="proposal-amount" type="number" name="amount" required min="0.01" max="99999999.99" step="0.01" inputmode="decimal" value="{{ is_scalar($oldAmount) ? $oldAmount : '' }}" aria-describedby="budget-policy budget-feedback">
             <p id="budget-policy" class="proposal-help">You may bid outside the customer's budget. Explain the value and scope of your offer in your proposal.</p>
