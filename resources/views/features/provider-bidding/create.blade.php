@@ -15,6 +15,7 @@
             <div><dt>Location</dt><dd>{{ $task->public_service_area ?? $task->location }}</dd></div>
             <div><dt>Customer budget</dt><dd>BDT {{ number_format($task->budget_min, 2) }} &ndash; {{ number_format($task->budget_max, 2) }}</dd></div>
             <div><dt>Preferred service date</dt><dd>{{ $task->preferred_date->format('d M Y') }}</dd></div>
+            @if($task->service_start_time && $task->service_end_time)<div><dt>Service time (Bangladesh)</dt><dd>{{ substr($task->service_start_time, 0, 5) }}–{{ substr($task->service_end_time, 0, 5) }}</dd></div>@endif
             <div><dt>Bidding closes</dt><dd>{{ $task->bidding_deadline->format('d M Y, g:i a') }}<small>Bangladesh time (UTC+6)</small></dd></div>
         </dl>
     </article>

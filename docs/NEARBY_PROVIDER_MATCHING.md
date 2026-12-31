@@ -253,3 +253,48 @@ migration before serving F12.3. It uses restricted foreign keys and a unique
 post/provider pair. Rollback is blocked while history exists; preserve and review
 those records before a deliberate rollback. The migration was verified only by
 the isolated test database, not run against the working database.
+
+## F12.4: Provider-declared working schedules
+
+Providers manage a private weekly schedule from the Working schedule dashboard
+page. Each weekday accepts up to 12 same-day, non-overlapping `HH:MM-HH:MM`
+intervals; adjacent intervals are allowed. Blank weekdays are non-working days.
+Providers may list up to 50 full-day unavailable dates, which override the
+recurring weekly pattern. There is no date-specific available override in this
+MVP. Saving replaces only the signed-in Provider's schedule in one transaction
+after validation. A provider row lock serializes simultaneous replacements;
+database uniqueness protects duplicate starts and unavailable dates. Portable
+SQL cannot enforce arbitrary interval non-overlap, so server validation handles
+that rule. MariaDB also checks weekday range and start-before-end at the table.
+
+Times are Bangladesh local wall-clock times (`Asia/Dhaka`, UTC+6). Weekly hours
+are stored in SQL `TIME` columns, exceptions in `DATE`, and the Customer request
+has two optional `TIME` columns. Customers must enter both start and end, with
+start before end on the same service date, or leave both blank. Existing posts
+without times remain valid. Existing service-date and bidding-deadline rules
+remain in place. No overnight windows or calendar integrations are supported.
+
+The Customer's Find providers page compares only an owned, eligible open post
+with Providers eligible under F12.2. A full-day unavailable exception yields
+`Schedule conflict`. Otherwise the requested window must fit wholly inside one
+weekly interval to show `Schedule matches`; a time mismatch shows `Schedule
+conflict`. Without a request time window, any interval on that weekday shows
+`Schedule matches (date only)`. No interval on that weekday shows `No schedule
+match for this date`; no declared schedule shows `Availability not provided`.
+Providers without schedules remain in the normal area/category/distance results.
+No raw weekly intervals, exception dates, private notes, precise coordinates or
+Customer addresses enter the public match summary. Existing matching, area
+fallback, distance ordering and invitation actions remain independent.
+
+Schedules are self-declared and can change. A match is not live availability,
+travel time, a reservation or a capacity guarantee. It does not send an
+invitation, create a bid, accept a bid or assign a Provider. Participants must
+confirm through the existing invitation, proposal and Customer selection flow.
+
+Deployment: apply the additive
+`2026_12_31_000001_add_provider_schedules.php` migration after F12.1, F12.2
+and F12.3 migrations. It adds nullable request time columns and two schedule
+tables with restricted Provider foreign keys. No existing records are modified.
+Rollback refuses to discard populated schedule tables or request time windows. Migration behavior was
+tested only in isolated in-memory SQLite; the recovered working database was
+not migrated or used for QA. Browser/responsive verification is **BLOCKED**.

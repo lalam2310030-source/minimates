@@ -80,6 +80,16 @@ class User extends Authenticatable
         return $this->hasOne(ProviderProfile::class);
     }
 
+    public function workIntervals(): HasMany
+    {
+        return $this->hasMany(ProviderWorkInterval::class, 'provider_id');
+    }
+
+    public function unavailableDates(): HasMany
+    {
+        return $this->hasMany(ProviderUnavailableDate::class, 'provider_id');
+    }
+
     public function biddingPosts(): HasMany
     {
         return $this->hasMany(BiddingPost::class, 'customer_id');

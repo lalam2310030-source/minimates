@@ -63,6 +63,13 @@ How it works: Renders create/edit fields, owned post history and eligible close/
 </label>
                     <label>Preferred service date<input type="date" name="preferred_date" min="<?= $today ?>" max="9999-12-31" required value="<?= mmEscape($fields['preferred_date']) ?>">
 </label>
+                    <fieldset class="bidding-wide"><legend>Preferred service time (optional, Bangladesh time)</legend>
+                        <p>Enter both times for a same-day window, or leave both blank. Providers' declared schedules can then be compared with this window.</p>
+                        <div class="bidding-time-fields">
+                            <label for="service-start-time">Start time<input id="service-start-time" type="time" name="service_start_time" value="{{ is_scalar($fields['service_start_time']) ? $fields['service_start_time'] : '' }}"></label>
+                            <label for="service-end-time">End time<input id="service-end-time" type="time" name="service_end_time" value="{{ is_scalar($fields['service_end_time']) ? $fields['service_end_time'] : '' }}"></label>
+                        </div>
+                    </fieldset>
                     <label>Bidding deadline<input type="datetime-local" name="bidding_deadline" min="<?= now()->modify('+1 minute')->format('Y-m-d\TH:i') ?>" max="9999-12-31T23:59" required value="<?= mmEscape($fields['bidding_deadline']) ?>">
 </label>
                     <div class="bidding-actions bidding-wide">
@@ -120,6 +127,9 @@ How it works: Renders create/edit fields, owned post history and eligible close/
 <dd><?= mmEscape($post['preferred_date']) ?>
 </dd>
 </div>
+                            <?php if ($post['service_start_time'] && $post['service_end_time']): ?>
+                            <div><dt>Service time (Bangladesh)</dt><dd><?= mmEscape(substr($post['service_start_time'], 0, 5)) ?>–<?= mmEscape(substr($post['service_end_time'], 0, 5)) ?></dd></div>
+                            <?php endif; ?>
                             <div>
 <dt>Deadline (Bangladesh)</dt>
 <dd><?= mmEscape($post['bidding_deadline']) ?>

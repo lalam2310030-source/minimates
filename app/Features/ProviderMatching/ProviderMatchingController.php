@@ -2,15 +2,18 @@
 
 namespace App\Features\ProviderMatching;
 
+use App\Features\ProviderAvailability\ScheduleMatcher;
 use App\Features\ProviderInvitations\InvitationService;
 use App\Models\BiddingPost;
 use App\Models\ProviderInvitation;
 use App\Models\ProviderProfile;
+use App\Models\ProviderUnavailableDate;
+use App\Models\ProviderWorkInterval;
 use Illuminate\Http\Response;
 
 class ProviderMatchingController
 {
-    public function __invoke(ProviderMatchingRequest $request, InvitationService $invitations): Response
+    public function __invoke(ProviderMatchingRequest $request, InvitationService $invitations, ScheduleMatcher $matcher): Response
     {
         $filters = $request->validated();
         $query = ProviderProfile::query()
@@ -39,6 +42,16 @@ class ProviderMatchingController
             ->whereIn('provider_id', $providers->pluck('user_id'))->with('post.customer')->get()->keyBy('provider_id') : collect();
         $inviteEligible = $selectedPost && $selectedPost->canReceiveBids()
             ? $providers->mapWithKeys(fn ($provider) => [$provider->user_id => $invitations->eligible($provider->user, $selectedPost->id)]) : collect();
+        $scheduleSummaries = collect();
+        $scheduleProviders = $providers->filter(fn ($provider) => $inviteEligible->get($provider->user_id) === true);
+        if ($selectedPost && $selectedPost->canReceiveBids() && $scheduleProviders->isNotEmpty()) {
+            $providerIds = $scheduleProviders->pluck('user_id');
+            $intervals = ProviderWorkInterval::whereIn('provider_id', $providerIds)->get()->groupBy('provider_id');
+            $unavailable = ProviderUnavailableDate::whereIn('provider_id', $providerIds)->get()->groupBy('provider_id');
+            $scheduleSummaries = $scheduleProviders->mapWithKeys(fn ($provider) => [$provider->user_id => $matcher->status(
+                $selectedPost, $intervals->get($provider->user_id, collect()), $unavailable->get($provider->user_id, collect())
+            )]);
+        }
 
         return response()->view('features.provider-matching.index', [
             'providers' => $providers,
@@ -47,6 +60,7 @@ class ProviderMatchingController
             'categories' => config('tasks.categories'),
             'eligiblePosts' => $eligiblePosts, 'selectedPost' => $selectedPost,
             'existingInvitations' => $existing, 'inviteEligible' => $inviteEligible,
+            'scheduleSummaries' => $scheduleSummaries,
             'activePage' => 'services',
             'pageLabel' => 'Find nearby providers',
         ])->header('Cache-Control', 'no-store, private')->header('Referrer-Policy', 'no-referrer');

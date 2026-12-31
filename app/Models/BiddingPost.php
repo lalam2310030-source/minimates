@@ -16,7 +16,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 /** Shared data model: BiddingPost. Relationships scope feature queries to their owner. */
 class BiddingPost extends Model
 {
-    protected $fillable = ['title', 'category', 'description', 'location', 'budget_min', 'budget_max', 'preferred_date', 'bidding_deadline'];
+    protected $fillable = ['title', 'category', 'description', 'location', 'budget_min', 'budget_max', 'preferred_date', 'bidding_deadline', 'service_start_time', 'service_end_time'];
 
     protected $hidden = ['service_latitude', 'service_longitude'];
 

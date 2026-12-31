@@ -38,6 +38,7 @@ use App\Features\Provider\NearbyRequestController;
 use App\Features\Provider\ProviderDashboardController;
 use App\Features\Provider\ProviderProfileController;
 use App\Features\Provider\TaskDiscoveryController;
+use App\Features\ProviderAvailability\ScheduleController;
 use App\Features\ProviderBidding\ProviderBidController;
 use App\Features\ProviderCommission\CommissionController;
 use App\Features\ProviderEarnings\EarningsController;
@@ -166,6 +167,8 @@ Route::middleware(['auth', 'role:provider'])->group(function () {
     Route::post('/provider/assignments/{assignment}/acknowledge', [ProviderAssignmentController::class, 'acknowledge'])->whereNumber('assignment')->name('provider.assignments.acknowledge');
     Route::get('/provider/dashboard', ProviderDashboardController::class)->name('provider.dashboard');
     Route::get('/provider/profile', [ProviderProfileController::class, 'edit'])->name('provider.profile.edit');
+    Route::get('/provider/availability', [ScheduleController::class, 'edit'])->name('provider.availability.edit');
+    Route::put('/provider/availability', [ScheduleController::class, 'update'])->middleware('throttle:10,1')->name('provider.availability.update');
     Route::put('/provider/profile', [ProviderProfileController::class, 'update'])->name('provider.profile.update');
     Route::get('/provider/nearby-requests', NearbyRequestController::class)->name('provider.nearby.index');
     Route::get('/provider/invitations', [InvitationController::class, 'index'])->name('provider.invitations.index');

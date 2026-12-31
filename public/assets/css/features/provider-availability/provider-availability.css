@@ -1,0 +1,5 @@
+.availability-form { max-width: 1000px; display: grid; gap: 1.25rem; }
+.availability-form h2, .availability-form p { margin: 0; }
+.availability-week { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.availability-form textarea { min-height: 6.5rem; }
+@media (max-width: 650px) { .availability-week { grid-template-columns: 1fr; } }

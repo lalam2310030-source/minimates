@@ -10,6 +10,7 @@
 .provider-matching-card form { margin-top: auto; }
 .provider-matching-card button { width: 100%; }
 .provider-matching-card .provider-match-name { color: #40515f; }
+.provider-matching-card .provider-match-schedule { padding: .6rem .75rem; border-radius: .65rem; background: #f2f5f0; font-weight: 600; }
 .provider-match-label { display: inline-flex; align-self: flex-start; padding: .3rem .65rem; border-radius: 99px; background: #edf5f1; color: #285b45; font-size: .85rem; }
 .provider-matching-note { margin-top: 1rem; padding: 1rem; border-left: 3px solid #7796ab; background: #f3f7f9; }
 .provider-matching-empty { margin-top: 1rem; }
