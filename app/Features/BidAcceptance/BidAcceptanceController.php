@@ -22,7 +22,7 @@ class BidAcceptanceController
     public function index(Request $request, int $post): View
     {
         $request->validate(['sort' => ['nullable', 'in:lowest,highest,newest'], 'page' => ['nullable', 'integer', 'min:1', 'max:100000']]);
-        $task = $this->task($request, $post);
+        $task = $this->task($request, $post)->load('selection.review');
         $sort = $request->input('sort', 'newest');
         $query = $task->bids()->with('provider.providerProfile', 'post.selection');
         if (in_array($sort, ['lowest', 'highest'], true)) {
@@ -54,6 +54,8 @@ class BidAcceptanceController
     {
         $task = $this->task($request, $post);
         abort_unless($task->selection, 404);
+
+        $task->load('selection.review');
 
         return view('features.bid-acceptance.show', compact('task') + $this->page());
     }

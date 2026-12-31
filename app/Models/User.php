@@ -12,12 +12,14 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
 
 /** Shared data model: User. Relationships scope feature queries to their owner. */
 class User extends Authenticatable
 {
     use HasFactory;
     use HashesPasswords;
+    use Notifiable;
 
     protected $fillable = ['name', 'email', 'phone', 'password', 'account_type', 'profile_photo'];
 
@@ -73,6 +75,11 @@ class User extends Authenticatable
     public function selections(): HasMany
     {
         return $this->hasMany(TaskAssignment::class, 'provider_id');
+    }
+
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(Review::class, 'provider_id');
     }
 
     public function providerProfile(): HasOne
