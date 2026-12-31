@@ -28,6 +28,7 @@ class ProviderMatchingRequest extends FormRequest
             'latitude' => ['nullable', 'required_with:longitude', 'numeric', 'between:-90,90'],
             'longitude' => ['nullable', 'required_with:latitude', 'numeric', 'between:-180,180'],
             'page' => ['nullable', 'integer', 'min:1', 'max:100000'],
+            'post' => ['nullable', 'integer', 'min:1'],
         ];
     }
 }

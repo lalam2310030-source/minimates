@@ -7,6 +7,8 @@
 .provider-matching-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; margin-top: 1.25rem; }
 .provider-matching-card { display: flex; flex-direction: column; gap: .75rem; padding: 1.25rem; border: 1px solid var(--line, #dce3e9); border-radius: 1rem; background: #fff; }
 .provider-matching-card h2, .provider-matching-card p { margin: 0; }
+.provider-matching-card form { margin-top: auto; }
+.provider-matching-card button { width: 100%; }
 .provider-matching-card .provider-match-name { color: #40515f; }
 .provider-match-label { display: inline-flex; align-self: flex-start; padding: .3rem .65rem; border-radius: 99px; background: #edf5f1; color: #285b45; font-size: .85rem; }
 .provider-matching-note { margin-top: 1rem; padding: 1rem; border-left: 3px solid #7796ab; background: #f3f7f9; }

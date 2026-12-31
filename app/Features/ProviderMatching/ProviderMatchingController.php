@@ -2,12 +2,15 @@
 
 namespace App\Features\ProviderMatching;
 
+use App\Features\ProviderInvitations\InvitationService;
+use App\Models\BiddingPost;
+use App\Models\ProviderInvitation;
 use App\Models\ProviderProfile;
 use Illuminate\Http\Response;
 
 class ProviderMatchingController
 {
-    public function __invoke(ProviderMatchingRequest $request): Response
+    public function __invoke(ProviderMatchingRequest $request, InvitationService $invitations): Response
     {
         $filters = $request->validated();
         $query = ProviderProfile::query()
@@ -28,12 +31,22 @@ class ProviderMatchingController
         $hasLocation = isset($filters['latitude'], $filters['longitude']);
         $ranking = $hasLocation ? new DistanceRanking : new ServiceAreaRanking;
         $providers = $ranking->paginate($query, $request);
+        $eligiblePosts = BiddingPost::available()->where('customer_id', $request->user()->id)
+            ->orderByDesc('id')->get(['id', 'title', 'category']);
+        $selectedPost = isset($filters['post'])
+            ? $request->user()->biddingPosts()->findOrFail($filters['post']) : null;
+        $existing = $selectedPost ? ProviderInvitation::where('post_id', $selectedPost->id)
+            ->whereIn('provider_id', $providers->pluck('user_id'))->with('post.customer')->get()->keyBy('provider_id') : collect();
+        $inviteEligible = $selectedPost && $selectedPost->canReceiveBids()
+            ? $providers->mapWithKeys(fn ($provider) => [$provider->user_id => $invitations->eligible($provider->user, $selectedPost->id)]) : collect();
 
         return response()->view('features.provider-matching.index', [
             'providers' => $providers,
             'hasLocation' => $hasLocation,
             'filters' => $filters,
             'categories' => config('tasks.categories'),
+            'eligiblePosts' => $eligiblePosts, 'selectedPost' => $selectedPost,
+            'existingInvitations' => $existing, 'inviteEligible' => $inviteEligible,
             'activePage' => 'services',
             'pageLabel' => 'Find nearby providers',
         ])->header('Cache-Control', 'no-store, private')->header('Referrer-Policy', 'no-referrer');
